@@ -1,0 +1,33 @@
+header2{
+    background-color: #fffefe;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width 100%;
+}
+
+    header img2{
+        height: 50px;
+    }
+
+nav ul2{
+    list-style-type: none;
+    display: flex;
+    gap: 20px;
+}
+
+    nav ul li2{
+        display: inline;
+    }
+
+        nav ul li a2{
+            color: #000000;
+            text-decoration: none;
+            padding: 10px;
+            transition: background-color 0.3s;
+        }
+
+            nav ul li a:hover2{
+                background-color: #ff3b3f;
+            }
