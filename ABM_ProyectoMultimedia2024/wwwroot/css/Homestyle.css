@@ -1,0 +1,52 @@
+﻿body {
+    font-family: Arial, sans-serif;
+    margin: 0px;
+    background-color: #121212;
+    color: #ffffff;
+}
+
+.Pelicula {
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+    .Pelicula h1 {
+        font-size: 48px;
+        padding: 20px;
+        border-radius: 10px;
+    }
+
+.container {
+    padding: 20px;
+}
+
+.movie-Img {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+    .movie-Img img {
+        width: 100%;
+        border-radius: 10px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        /* Efectos al pasar el cursor sobre la imagen */
+        .movie-Img img:hover {
+            transform: scale(1.05); /* Aumenta el tamaño de la imagen */
+            box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.5); /* Añade una sombra */
+        }
+
+    .movie-Img h2 {
+        font-size: 18px;
+        text-align: center;
+    }
+
+footer {
+    background-color: #1c1c1c;
+    padding: 20px;
+    text-align: center;
+}
