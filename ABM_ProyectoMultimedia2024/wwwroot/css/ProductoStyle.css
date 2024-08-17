@@ -1,138 +1,100 @@
-﻿/* Estilos para el contenedor principal */
-.page-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 20px;
+﻿body {
+    font-family: Arial, sans-serif; /* Fuente de la página */
+    background-color: #000; /* Fondo negro */
+    color: #fff; /* Texto blanco */
 }
 
-/* Estilos para los títulos */
-.page-title {
-    font-size: 2rem;
-    margin-bottom: 20px;
-    color: #333;
-    text-align: center;
+h1 {
+    text-align: center; /* Centrar el título */
+    margin-top: 20px; /* Espacio superior */
+    margin-bottom: 40px; /* Espacio inferior para separar del contenido */
 }
 
-/* Estilos para el contenedor de películas */
-.movies-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
+.movie-store {
+    display: flex; /* Usar flexbox para el diseño */
+    flex-wrap: wrap; /* Permitir que los elementos se envuelvan */
+    gap: 20px; /* Espacio entre los elementos */
+    padding: 20px; /* Espacio interno del contenedor */
+    justify-content: center; /* Centrar los elementos dentro del contenedor */
 }
 
-/* Estilos para cada película */
-.movie-card {
-    width: 30%;
-    margin-bottom: 20px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    overflow: hidden;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-    transition: transform 0.2s;
+.movie {
+    border: 1px solid #ccc; /* Borde gris claro */
+    padding: 10px; /* Espacio interno del contenedor de la película */
+    width: 200px; /* Ancho fijo para cada contenedor de película */
+    text-align: center; /* Centrar el texto */
+    background-color: #fff; /* Fondo blanco para las películas */
+    color: #000; /* Texto negro dentro de los contenedores de películas */
 }
 
-    .movie-card:hover {
-        transform: scale(1.05);
+    .movie img {
+        width: 100%; /* Ancho completo de la imagen */
+        height: auto; /* Altura automática para mantener la proporción */
     }
 
-/* Estilos para la imagen de la película */
-.movie-image {
-    width: 100%;
-    height: 300px;
-    object-fit: cover;
+.details-btn {
+    background-color: #007BFF; /* Color de fondo azul */
+    color: white; /* Texto blanco */
+    border: none; /* Sin borde */
+    padding: 10px; /* Espacio interno del botón */
+    cursor: pointer; /* Cambiar el cursor al pasar sobre el botón */
 }
 
-/* Estilos para el contenido de la película */
-.movie-content {
-    padding: 15px;
-}
-
-.movie-title {
-    font-size: 1.2rem;
-    margin-bottom: 10px;
-    color: #444;
-}
-
-.movie-price {
-    font-size: 1rem;
-    margin-bottom: 15px;
-    color: #888;
-}
-
-/* Estilos para el botón de detalles */
-.details-button {
-    background-color: #007bff;
-    color: #fff;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.2s;
-}
-
-    .details-button:hover {
-        background-color: #0056b3;
+    .details-btn:hover {
+        background-color: #0056b3; /* Color de fondo azul oscuro al pasar el cursor */
     }
 
-/* Estilos para el modal */
-.movie-modal {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+
+
+.modal {
+    display: none; /* Ocultar el modal por defecto */
+    position: fixed; /* Posición fija en la pantalla */
+    z-index: 1; /* Asegurar que el modal esté por encima de otros elementos */
+    left: 0; /* Alinear a la izquierda */
+    top: 0; /* Alinear en la parte superior */
+    width: 100%; /* Ancho completo */
+    height: 100%; /* Altura completa */
+    overflow: auto; /* Permitir el desplazamiento si es necesario */
+    background-color: rgb(0,0,0); /* Fondo negro */
+    background-color: rgba(0,0,0,0.4); /* Fondo negro con transparencia */
 }
 
 .modal-content {
-    border-radius: 8px;
-    padding: 20px;
+    background-color: #333; /* Fondo gris oscuro del contenido del modal */
+    margin: 15% auto; /* Centrar el modal verticalmente */
+    padding: 20px; /* Espacio interno del contenido del modal */
+    border: 1px solid #888; /* Borde gris */
+    width: 80%; /* Ancho del modal */
+    color: #fff; /* Color del texto dentro del modal */
+}
+.buy-btn {
+    background-color: #28a745; /* Color de fondo verde */
+    color: white; /* Texto blanco */
+    border: none; /* Sin borde */
+    padding: 10px 20px; /* Espaciado interno */
+    margin-top: 20px; /* Espacio superior */
+    cursor: pointer; /* Cambiar el cursor al pasar sobre el botón */
+    font-size: 16px; /* Tamaño de fuente */
+    border-radius: 5px; /* Bordes redondeados */
+    display: block; /* Hacer que el botón sea un bloque para ocupar todo el ancho disponible */
+    width: 100%; /* Ancho completo dentro del modal */
+    text-align: center; /* Centrar el texto dentro del botón */
 }
 
-.modal-header {
-    border-bottom: none;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.modal-title {
-    font-size: 1.5rem;
-    color: #333;
-}
-
-.modal-body {
-    padding: 15px 0;
-    font-size: 1rem;
-    color: #555;
-}
-
-.modal-footer {
-    border-top: none;
-    display: flex;
-    justify-content: flex-end;
-}
-
-.close-button {
-    background-color: #ccc;
-    border: none;
-    padding: 8px 15px;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.2s;
-}
-
-    .close-button:hover {
-        background-color: #999;
+    .buy-btn:hover {
+        background-color: #218838; /* Color de fondo verde oscuro al pasar el cursor */
     }
 
-.purchase-button {
-    background-color: #28a745;
-    color: #fff;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.2s;
+.close {
+    color: white; /* Color del botón de cerrar */
+    float: right; /* Alinear el botón de cerrar a la derecha */
+    font-size: 28px; /* Tamaño de fuente del botón de cerrar */
+    font-weight: bold; /* Negrita para el botón de cerrar */
 }
 
-    .purchase-button:hover {
-        background-color: #218838;
+    .close:hover,
+    .close:focus {
+        color: black; /* Color del botón de cerrar al pasar el cursor o enfocarlo */
+        text-decoration: none; /* Sin subrayado */
+        cursor: pointer; /* Cambiar el cursor al pasar sobre el botón de cerrar */
     }
