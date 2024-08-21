@@ -2,35 +2,80 @@
     ViewData["Title"] = "Home Page";
 }
 
+<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SuperCine</title>
-    <link rel="stylesheet" href="~/css/Homestyle.css" asp-append-version="true" />
-
+    <title>Tienda de Películas</title>
+    <link rel="stylesheet" href="~/css/Homestyle.css">
 </head>
-
 <body>
-    <div class="Pelicula">
-        <h1>Películas disponibles</h1>
+    <p></p>
+    <div class="slider">
+        <center>
+            <div id="carousel" class="carousel slide" data-ride="carousel" data-interval="2000">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img class="sliderimg" src="https://blurayperu.com/wp-content/uploads/2021/10/Slider2-4.jpg" alt="First slide">
+                    </div>
+                    <div class="carousel-item">
+                        <img class="sliderimg" src="https://gamersrd.com/wp-content/uploads/2023/11/Ofertas-de-peliculas-en-Blu-ray-del-Black-Friday-2023.jpg" alt="Second slide">
+                    </div>
+                    <div class="carousel-item">
+                        <img class="sliderimg" src="https://elcomercio.pe/resizer/Jq8GztDdlbIMZxZt1Y3QNyZxCbE=/980x528/smart/filters:format(jpeg):quality(75)/arc-anglerfish-arc2-prod-elcomercio.s3.amazonaws.com/public/TRY2CQHRVFDJLIAGVTQHDQBJRM.jpg" alt="Third slide">
+                    </div>
+                </div>
+                <a class="carousel-control-prev" href="#carousel" role="button" data-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                </a>
+                <a class="carousel-control-next" href="#carousel" role="button" data-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                </a>
+            </div>
+        </center>
     </div>
 
-    <div class="container">
-        <h2>Cartelera</h2>
-        <div class="movie-Img">
-            <div>
-                <img src="https://th.bing.com/th/id/OIF.zvqB67ivkyTxQqarCupy5A?rs=1&pid=ImgDetMain" alt="Película 1">
-                <h2>Película 1</h2>
-            </div>
-            <div>
-                <img src="https://cdn.kinocheck.com/i/tuaajk5pq8.jpg" alt="Película 2">
-                <h2>Película 2</h2>
-            </div>
+    
+    <div class="titulo">
+        <center><h1>Películas en oferta</h1></center>
+    </div>
+
+    <div class="movie-store">
+        <div class="movie">
+            <img src="https://www.themoviedb.org/t/p/original/y0ZJpORBt6V0QoC5pUOvLzvScEs.jpg" alt="Póster de Película 1" class="movie-poster">
+            <h3 class="movie-title">1917 </h3>
         </div>
+        <div class="movie">
+            <img src="https://dam.smashmexico.com.mx/wp-content/uploads/2019/12/Poster4.jpg" alt="Póster de Película 2" class="movie-poster">
+            <h3 class="movie-title">Joker</h3>
+        </div>
+        <div class="movie">
+            <img src="https://th.bing.com/th/id/R.4d81802cff7e0c6f4edf1e9a0d290808?rik=fuK250OgdqBSSQ&riu=http%3a%2f%2fwww.tronya.co%2fwp-content%2fuploads%2f2017%2f06%2fposters-4.jpg&ehk=PmtsckhPrLJpzl50%2fRrY8O5AsqiVMaWTD5tjg7o3%2f6k%3d&risl=&pid=ImgRaw&r=0" alt="Póster de Película 3" class="movie-poster">
+            <h3 class="movie-title">Birdman</h3>
+        </div>
+        <!--películas aquí -->
+        <div class="movie">
+            <img src="https://i0.wp.com/hipertextual.com/wp-content/uploads/2016/10/avatar-poster-01-600x886.jpg?resize=600%2C886&quality=50&strip=all&ssl=1" alt="Póster de Película 1" class="movie-poster">
+            <h3 class="movie-title">Avatar</h3>
+        </div>
+        <div class="movie">
+            <img src="https://m.media-amazon.com/images/I/81Ta2C1GeBS._SL1500_.jpg" alt="Póster de Película 1" class="movie-poster">
+            <h3 class="movie-title">Harry Potter: Collection</h3>
+        </div>
+
     </div>
 
+    <!-- jQuery (requerido para Bootstrap JavaScript) -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <!-- Bootstrap JS (para la funcionalidad interactiva de Bootstrap, como el carrusel) -->
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 </body>
 </html>
+
+
+
+
+
 
 
