@@ -1,14 +1,14 @@
 ﻿body {
     font-family: Arial, sans-serif;
     background-color: black;
-    margin: 0;
-    padding: 0;
     color:white;
 }
 .slider {
     background-color: black;
-    height 400px;
-    width 1000px;
+    height: 400px;
+    width: 1000px;
+    
+    
 }
 
 .sliderimg{
@@ -21,7 +21,7 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: space-around;
-    padding: 20px;
+   
    
 }
 
@@ -33,7 +33,7 @@
     padding: 10px;
     text-align: center;
     width: 150px;
-    height: auto;
+    height: 200px;
 }
 
 .movie-poster {
