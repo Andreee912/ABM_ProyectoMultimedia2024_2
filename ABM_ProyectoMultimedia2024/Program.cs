@@ -1,7 +1,18 @@
+using ABM_ProyectoMultimedia2024.Models.Contexts;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddDbContext<SuperCineContext>(
+    options =>
+    {
+        //options => options.UseLazyLoadingProxies().UseSqlServer(Configuration.GetConnectionString("DefaultConnection"))
+        options.UseSqlServer(builder.Configuration.GetConnectionString("BD"));
+
+    });
+
 
 var app = builder.Build();
 

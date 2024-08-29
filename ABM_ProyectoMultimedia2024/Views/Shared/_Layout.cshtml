@@ -23,15 +23,22 @@
                     <li class="nav-item active">
                         <a class="nav-link" asp-controller="Home" asp-action="Index"><b>INICIO</b></a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">Features</a>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Tablas
+                        </a>
+                        <ul class="dropdown-menu">
+                            <a class="nav-link" asp-controller="Peliculas" asp-action="Index"><b>Peliculas</b></a>
+                            <li><a class="dropdown-item" href="#">Another action</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#">Something else here</a></li>
+                        </ul>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">Pricing</a>
-                    </li>
+                 
                     <li class="nav-item">
                         <a class="nav-link" asp-controller="Producto" asp-action="Index"><b>Productos</b></a>
                     </li>
+                    
                 </ul>
             </div>
         </nav>
