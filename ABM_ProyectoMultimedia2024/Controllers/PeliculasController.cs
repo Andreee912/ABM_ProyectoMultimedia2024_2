@@ -26,8 +26,8 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 ThenInclude(D => D.IdDirectorNavigation).ToArrayAsync();
             
 
-            return View(await _context.Pelicula.ToListAsync());
-
+            return View(SuperCineContext);
+            //await _context.Pelicula.ToListAsync()
         }
         
 
@@ -52,6 +52,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         // GET: Peliculas/Create
         public IActionResult Create()
         {
+            
             return View();
         }
 

@@ -34,10 +34,14 @@
                 @Html.DisplayFor(modelItem => item.Apellido)
             </td>
                 <td>
+                    
                     @foreach (var item2 in item.DetalleDirector)
                     {
 
-                        @Html.DisplayFor(modelItem => item2.IdPeliculaNavigation.Titulo)
+                        @Html.DisplayFor(modelItem => item2.IdPeliculaNavigation.Titulo)<ul></ul>
+
+                        
+                        
 
 
                         
