@@ -22,7 +22,10 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         // GET: Peliculas
         public async Task<IActionResult> Index()
         {
-            return View(await _context.Pelicula.ToListAsync());
+            var SuperCineContext = await _context.Pelicula.Include(De => De.DetalleDirector).
+                ThenInclude(D => D.IdDirectorNavigation).ToArrayAsync();
+                       
+                return View(await _context.Pelicula.ToListAsync());
         }
 
         // GET: Peliculas/Details/5
@@ -54,7 +57,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("IdPelicula,Titulo,Agno,Duracion,Sinopsis,Precio,Imagen")] Pelicula pelicula)
+        public async Task<IActionResult> Create([Bind("IdPelicula,Titulo,Agno,Duracion,Sinopsis,Precio,Imagen,Link")] Pelicula pelicula)
         {
             if (ModelState.IsValid)
             {
@@ -86,7 +89,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("IdPelicula,Titulo,Agno,Duracion,Sinopsis,Precio,Imagen")] Pelicula pelicula)
+        public async Task<IActionResult> Edit(int id, [Bind("IdPelicula,Titulo,Agno,Duracion,Sinopsis,Precio,Imagen,Link")] Pelicula pelicula)
         {
             if (id != pelicula.IdPelicula)
             {

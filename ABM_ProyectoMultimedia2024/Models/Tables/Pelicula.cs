@@ -27,6 +27,9 @@ public partial class Pelicula
     [StringLength(500)]
     public string Imagen { get; set; } = null!;
 
+    [StringLength(500)]
+    public string? Link { get; set; }
+
     [InverseProperty("IdPeliculaNavigation")]
     public virtual ICollection<DetalleActor> DetalleActor { get; set; } = new List<DetalleActor>();
 
