@@ -33,7 +33,7 @@
             <th>
                 @Html.DisplayNameFor(model => model.Link)
             </th>
-            <th>
+            <th style="width: 200px;">
                 Director
             </th>
             <th></th>
@@ -64,9 +64,20 @@
                 @Html.DisplayFor(modelItem => item.Link)
             </td>
                 <td>
+                    @{
+                        var totalDirectores = item.DetalleDirector.Count();
+                        var currentIndex = 0;
+                    }
                     @foreach (var item2 in item.DetalleDirector)
                     {
-                        @Html.DisplayFor(modelItem => item2.IdDirectorNavigation.Nombre)
+                        @($"{item2.IdDirectorNavigation.Nombre} {item2.IdDirectorNavigation.Apellido}")
+                       
+                        
+
+                        if (++currentIndex < totalDirectores)
+                        {
+                            @:,
+                        }
                     }
 
 

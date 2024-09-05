@@ -24,9 +24,12 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         {
             var SuperCineContext = await _context.Pelicula.Include(De => De.DetalleDirector).
                 ThenInclude(D => D.IdDirectorNavigation).ToArrayAsync();
-                       
-                return View(await _context.Pelicula.ToListAsync());
+            
+
+            return View(await _context.Pelicula.ToListAsync());
+
         }
+        
 
         // GET: Peliculas/Details/5
         public async Task<IActionResult> Details(int? id)
