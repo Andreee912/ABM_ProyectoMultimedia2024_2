@@ -1,0 +1,41 @@
+﻿@model IEnumerable<ABM_ProyectoMultimedia2024.Models.Tables.DetalleDirector>
+
+@{
+    ViewData["Title"] = "Detalle Director";
+}
+
+<h1>Detalle Director</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.IdDirectorNavigation)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdPeliculaNavigation)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdDirectorNavigation.Nombre)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdPeliculaNavigation.Titulo)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.IdDetalleDirector">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.IdDetalleDirector">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.IdDetalleDirector">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

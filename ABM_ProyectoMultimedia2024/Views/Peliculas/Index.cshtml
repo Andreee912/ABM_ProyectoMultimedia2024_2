@@ -9,6 +9,18 @@
 <p>
     <a asp-action="Create">Create New</a>
 </p>
+<li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+        Tablas
+    </a>
+    <ul class="dropdown-menu">
+        <li><a class="nav-link" asp-controller="DetalleDirectors" asp-action="Index"><b>Detalles Director</b></a></li>
+        <li><a class="nav-link" asp-controller="DetalleActors" asp-action="Index"><b>Detalles Actor</b></a></li>
+        <li><a class="nav-link" asp-controller="DetalleGeneros" asp-action="Index"><b>Detalles Generos</b></a></li>
+        
+        <li><a class="dropdown-item" href="#"></a></li>
+    </ul>
+</li>
 <table class="table">
     <thead>
         <tr>
