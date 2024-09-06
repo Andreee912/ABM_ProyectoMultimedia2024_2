@@ -22,6 +22,9 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         // GET: Generoes
         public async Task<IActionResult> Index()
         {
+            var SuperCineContext = await _context.Genero.
+                Include(g => g.DetalleGenero).
+                ThenInclude(Dg => Dg.IdPeliculaNavigation).ToListAsync();
             return View(await _context.Genero.ToListAsync());
         }
 

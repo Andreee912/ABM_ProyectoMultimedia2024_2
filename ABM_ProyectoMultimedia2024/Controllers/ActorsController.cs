@@ -22,6 +22,9 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         // GET: Actors
         public async Task<IActionResult> Index()
         {
+            var SuperCineContext = await _context.Actor.
+                Include(A => A.DetalleActor).
+                ThenInclude(A => A.IdPeliculaNavigation).ToListAsync();
             return View(await _context.Actor.ToListAsync());
         }
 

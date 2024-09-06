@@ -15,6 +15,9 @@
             <th>
                 @Html.DisplayNameFor(model => model.NombreGenero)
             </th>
+            <th>
+                Peliculas
+            </th>
             <th></th>
         </tr>
     </thead>
@@ -24,6 +27,16 @@
             <td>
                 @Html.DisplayFor(modelItem => item.NombreGenero)
             </td>
+                <td>
+                    @foreach (var item2 in item.DetalleGenero)
+                    {
+                        @Html.DisplayFor(modelItem => item2.IdPeliculaNavigation.Titulo)
+
+                        <ul></ul>
+
+
+                    }
+                </td>
             <td>
                 <a asp-action="Edit" asp-route-id="@item.IdGenero">Edit</a> |
                 <a asp-action="Details" asp-route-id="@item.IdGenero">Details</a> |

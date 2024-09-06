@@ -67,7 +67,10 @@
 
                     @foreach (var item2 in item.DetalleDirector)
                     {
-                        @Html.DisplayFor(modelItem => item2.IdDirectorNavigation.Nombre)<ul></ul>
+                        @Html.DisplayFor(modelItem => item2.IdDirectorNavigation.Nombre) 
+                        <b></b> 
+                        @Html.DisplayFor(modelItem => item2.IdDirectorNavigation.Apellido)
+                        <ul></ul>
                     }
 
                         
