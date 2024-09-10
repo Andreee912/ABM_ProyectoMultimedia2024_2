@@ -1,0 +1,72 @@
+﻿.Crear {
+    padding: 10px 20px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    
+}
+
+    .Crear:hover {
+        background-color: #45a049;
+    }
+
+    .Crear:active {
+        background-color: #3e8e41;
+    }
+
+.Editar {
+    padding: 10px 20px;
+    background-color: #2819b3fb;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin:10px;
+}
+
+    .Editar:hover {
+        background-color: #5c62cc;
+    }
+
+    .Editar:active {
+        background-color: #5c62cc;
+    }
+
+.Borrar {
+
+    padding: 10px 20px;
+    background-color: #ef1e1e;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+    .Borrar:hover {
+        background-color: #f87272;
+    }
+
+    .Borrar:active {
+        background-color: #f87272;
+    }
+
+.Detalle {
+    padding: 10px 20px;
+    background-color: #ebb41f;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin:10px;
+}
+
+    .Detalle:hover {
+        background-color: #f8ed72;
+    }
+
+    .Detalle:active {
+        background-color: #f8ed72;
+    }

@@ -5,9 +5,9 @@
 }
 
 <h1>Pedidos</h1>
-
+<link rel="stylesheet" href="~/css/Tablas.css">
 <p>
-    <a asp-action="Create">Create New</a>
+    <a asp-action="Create"class="Crear">Create New</a>
 </p>
 <table class="table">
     <thead>
@@ -43,9 +43,9 @@
                 @Html.DisplayFor(modelItem => item.IdClienteNavigation.IdCliente)
             </td>
             <td>
-                <a asp-action="Edit" asp-route-id="@item.IdPedido">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.IdPedido">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.IdPedido">Delete</a>
+                <a asp-action="Edit" asp-route-id="@item.IdPedido"class="Editar">Edit</a> 
+                <a asp-action="Details" asp-route-id="@item.IdPedido"class="Detalle">Details</a> 
+                <a asp-action="Delete" asp-route-id="@item.IdPedido"class="Borrar">Delete</a>
             </td>
         </tr>
 }

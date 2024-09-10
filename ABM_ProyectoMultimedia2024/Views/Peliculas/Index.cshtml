@@ -5,9 +5,9 @@
 }
 
 <h1>Peliculas</h1>
-
+<link rel="stylesheet" href="~/css/Tablas.css">
 <p>
-    <a asp-action="Create">Create New</a>
+    <a asp-action="Create"class="Crear">Create New</a>
 </p>
 <li class="nav-item dropdown">
     <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -93,9 +93,15 @@
 
                 </td>
             <td>
-                <a asp-action="Edit" asp-route-id="@item.IdPelicula">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.IdPelicula">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.IdPelicula">Delete</a>
+                <a asp-action="Edit" asp-route-id="@item.IdPelicula"class="Editar">Edit</a> 
+               
+               
+            </td>
+            <td>
+                    <a asp-action="Details" asp-route-id="@item.IdPelicula" class="Detalle">Details</a>
+            </td>
+            <td>
+                    <a asp-action="Delete" asp-route-id="@item.IdPelicula" class="Borrar">Delete</a>
             </td>
         </tr>
 }

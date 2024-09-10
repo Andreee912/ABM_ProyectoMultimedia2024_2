@@ -3,20 +3,20 @@
 @{
     ViewData["Title"] = "Detalle Genero";
 }
-
+<link rel="stylesheet" href="~/css/Tablas.css">
 <h1>Detalle Genero</h1>
-
+<li><a class="nav-link" asp-controller="Peliculas" asp-action="Index"><b>Peliculas</b></a></li>
 <p>
-    <a asp-action="Create">Create New</a>
+    <a asp-action="Create"class="Crear">Create New</a>
 </p>
 <table class="table">
     <thead>
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.IdGeneroNavigation)
+                @Html.DisplayNameFor(model => model.IdGeneroNavigation.NombreGenero)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.IdPeliculaNavigation)
+                @Html.DisplayNameFor(model => model.IdPeliculaNavigation.Titulo)
             </th>
             <th></th>
         </tr>
@@ -31,9 +31,9 @@
                 @Html.DisplayFor(modelItem => item.IdPeliculaNavigation.Titulo)
             </td>
             <td>
-                <a asp-action="Edit" asp-route-id="@item.IdDetalleGenero">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.IdDetalleGenero">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.IdDetalleGenero">Delete</a>
+                <a asp-action="Edit" asp-route-id="@item.IdDetalleGenero"class="Editar">Edit</a> 
+                <a asp-action="Details" asp-route-id="@item.IdDetalleGenero"class="Detalle">Details</a> 
+                <a asp-action="Delete" asp-route-id="@item.IdDetalleGenero"class="Borrar">Delete</a>
             </td>
         </tr>
 }
