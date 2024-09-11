@@ -7,27 +7,28 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using ABM_ProyectoMultimedia2024.Models.Contexts;
 using ABM_ProyectoMultimedia2024.Models.Tables;
+using ABM_ProyectoMultimedia2024.Services.Interfaces;
 
 namespace ABM_ProyectoMultimedia2024.Controllers
 {
     public class PeliculasController : Controller
     {
         private readonly SuperCineContext _context;
+        private readonly IPelicula _Pelicula;
 
-        public PeliculasController(SuperCineContext context)
+        public PeliculasController(SuperCineContext context, IPelicula pelicula)
         {
             _context = context;
+            _Pelicula = pelicula;
         }
+
 
         // GET: Peliculas
         public async Task<IActionResult> Index()
         {
-            var SuperCineContext = await _context.Pelicula.
-                Include(De => De.DetalleDirector).
-                ThenInclude(D => D.IdDirectorNavigation).ToListAsync();
-            
+            var a = await _Pelicula.GetPeliculaAsync();
 
-            return View(SuperCineContext);
+            return View(a);
             //await _context.Pelicula.ToListAsync()
         }
         

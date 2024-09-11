@@ -1,10 +1,15 @@
 using ABM_ProyectoMultimedia2024.Models.Contexts;
+using ABM_ProyectoMultimedia2024.Services.Interfaces;
+using ABM_ProyectoMultimedia2024.Services.Repository;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddScoped<IPelicula, PeliculaRepository>();
+
 builder.Services.AddDbContext<SuperCineContext>(
     options =>
     {
