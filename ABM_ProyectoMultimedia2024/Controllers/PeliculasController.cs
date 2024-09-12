@@ -41,8 +41,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            var pelicula = await _context.Pelicula
-                .FirstOrDefaultAsync(m => m.IdPelicula == id);
+            var pelicula = await _Pelicula.GetPeliculaDetallsAsync(id.Value);
             if (pelicula == null)
             {
                 return NotFound();
@@ -67,8 +66,8 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         {
             if (ModelState.IsValid)
             {
-                _context.Add(pelicula);
-                await _context.SaveChangesAsync();
+                
+                await _Pelicula.createPelicula(pelicula);
                 return RedirectToAction(nameof(Index));
             }
             return View(pelicula);

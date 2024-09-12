@@ -13,10 +13,13 @@ namespace ABM_ProyectoMultimedia2024.Services.Repository
         {
             _context = context;
         }
+       
 
-        public Task<bool> createPelicula(Pelicula p)
+        public async Task<bool> createPelicula(Pelicula p)
         {
-            throw new NotImplementedException();
+            _context.Pelicula.Add(p);
+            await _context.SaveChangesAsync();
+            return true;
         }
 
         public async Task<List<Pelicula>> GetPeliculaAsync()
@@ -29,9 +32,11 @@ namespace ABM_ProyectoMultimedia2024.Services.Repository
             return SuperCinetContex;
         }
 
-        public Task<Pelicula> GetPeliculaDetallsAsync(int id)
+        public async Task<Pelicula> GetPeliculaDetallsAsync(int id)
         {
-            throw new NotImplementedException();
+            var pelicula = await _context.Pelicula
+                .FirstOrDefaultAsync(m => m.IdPelicula == id);
+            return pelicula;
         }
     }
 }
