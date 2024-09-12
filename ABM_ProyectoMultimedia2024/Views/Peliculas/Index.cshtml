@@ -70,7 +70,7 @@
                 @Html.DisplayFor(modelItem => item.Precio)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.Imagen)
+                    <img src="~/images/@item.Imagen" alt="Imagen de @item.Titulo" style="width:100px;height:auto;" />
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.Link)

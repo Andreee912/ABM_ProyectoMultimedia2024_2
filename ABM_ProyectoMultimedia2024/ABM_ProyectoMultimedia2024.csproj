@@ -7,6 +7,13 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="wwwroot\Imagen\**" />
+    <Content Remove="wwwroot\Imagen\**" />
+    <EmbeddedResource Remove="wwwroot\Imagen\**" />
+    <None Remove="wwwroot\Imagen\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Compile Remove="Views\Home\Style.cs" />
   </ItemGroup>
 
