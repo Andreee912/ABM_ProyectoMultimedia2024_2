@@ -9,6 +9,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 
 builder.Services.AddScoped<IPelicula, PeliculaRepository>();
+builder.Services.AddScoped<IDirector, DirectorRepository>();
 
 builder.Services.AddDbContext<SuperCineContext>(
     options =>

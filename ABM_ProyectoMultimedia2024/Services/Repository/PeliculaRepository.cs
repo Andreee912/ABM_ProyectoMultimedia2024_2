@@ -22,6 +22,25 @@ namespace ABM_ProyectoMultimedia2024.Services.Repository
             return true;
         }
 
+        public async Task<bool> DeletePeliculaAsync(int id)
+        {
+            var pelicula = await _context.Pelicula.FindAsync(id);
+            if (pelicula != null)
+            {
+                var peliculaDirectores = _context.DetalleDirector
+                .Where(pd => pd.IdPelicula == id);
+
+                _context.DetalleDirector.RemoveRange(peliculaDirectores);
+
+
+                _context.Pelicula.Remove(pelicula);
+                await _context.SaveChangesAsync();
+                return true;
+            }
+
+            return false;
+        }
+
         public async Task<List<Pelicula>> GetPeliculaAsync()
         {
             var SuperCinetContex = await _context.Pelicula.
@@ -37,6 +56,20 @@ namespace ABM_ProyectoMultimedia2024.Services.Repository
             var pelicula = await _context.Pelicula
                 .FirstOrDefaultAsync(m => m.IdPelicula == id);
             return pelicula;
+        }
+
+        public async Task<bool> updatePelicula(Pelicula pelicula)
+        {
+            try
+            {
+                _context.Pelicula.Update(pelicula);
+                await _context.SaveChangesAsync();
+                return true;  // Retorna true si la actualización es exitosa.
+            }
+            catch (DbUpdateConcurrencyException)
+            {
+                return false;  // Retorna false en caso de error, como conflictos de concurrencia.
+            }
         }
     }
 }

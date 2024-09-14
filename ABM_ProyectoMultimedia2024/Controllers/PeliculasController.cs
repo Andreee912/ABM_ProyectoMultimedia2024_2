@@ -81,7 +81,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            var pelicula = await _context.Pelicula.FindAsync(id);
+            var pelicula = await _Pelicula.GetPeliculaDetallsAsync(id.Value);
             if (pelicula == null)
             {
                 return NotFound();
@@ -103,23 +103,16 @@ namespace ABM_ProyectoMultimedia2024.Controllers
 
             if (ModelState.IsValid)
             {
-                try
+                var result = await _Pelicula.updatePelicula(pelicula);
+
+                if (result) // Si la actualización fue exitosa
                 {
-                    _context.Update(pelicula);
-                    await _context.SaveChangesAsync();
+                    return RedirectToAction(nameof(Index));
                 }
-                catch (DbUpdateConcurrencyException)
+                else
                 {
-                    if (!PeliculaExists(pelicula.IdPelicula))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
+                    return NotFound();
                 }
-                return RedirectToAction(nameof(Index));
             }
             return View(pelicula);
         }
@@ -132,8 +125,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            var pelicula = await _context.Pelicula
-                .FirstOrDefaultAsync(m => m.IdPelicula == id);
+            var pelicula = await _Pelicula.GetPeliculaDetallsAsync(id.Value);
             if (pelicula == null)
             {
                 return NotFound();
@@ -147,13 +139,13 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var pelicula = await _context.Pelicula.FindAsync(id);
-            if (pelicula != null)
+            bool isDeleted = await _Pelicula.DeletePeliculaAsync(id);
+
+            if (!isDeleted)
             {
-                _context.Pelicula.Remove(pelicula);
+                return NotFound();
             }
 
-            await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 

@@ -7,25 +7,29 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using ABM_ProyectoMultimedia2024.Models.Contexts;
 using ABM_ProyectoMultimedia2024.Models.Tables;
+using ABM_ProyectoMultimedia2024.Services.Interfaces;
 
 namespace ABM_ProyectoMultimedia2024.Controllers
 {
     public class DirectorsController : Controller
     {
         private readonly SuperCineContext _context;
+        private readonly IDirector _Director;
 
-        public DirectorsController(SuperCineContext context)
+        public DirectorsController(SuperCineContext context, IDirector director)
         {
             _context = context;
+            _Director = director;
         }
+
+
 
         // GET: Directors
         public async Task<IActionResult> Index()
         {
-            var SuperCineContext = await _context.Director.
-                Include(De => De.DetalleDirector).
-                ThenInclude(P => P.IdPeliculaNavigation).ToArrayAsync(); 
-            return View(await _context.Director.ToListAsync());
+            var a = await _Director.GetDirectorAsync();
+
+            return View(a);
         }
 
         // GET: Directors/Details/5
@@ -36,8 +40,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            var director = await _context.Director
-                .FirstOrDefaultAsync(m => m.IdDirector == id);
+            var director = await _Director.GetDirectorDetallsAsync(id.Value);
             if (director == null)
             {
                 return NotFound();
@@ -61,8 +64,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         {
             if (ModelState.IsValid)
             {
-                _context.Add(director);
-                await _context.SaveChangesAsync();
+                await _Director.createDirector(director);
                 return RedirectToAction(nameof(Index));
             }
             return View(director);
@@ -76,7 +78,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            var director = await _context.Director.FindAsync(id);
+            var director = await _Director.GetDirectorDetallsAsync(id.Value);
             if (director == null)
             {
                 return NotFound();
@@ -98,23 +100,16 @@ namespace ABM_ProyectoMultimedia2024.Controllers
 
             if (ModelState.IsValid)
             {
-                try
+                var result = await _Director.updateDirector(director);
+
+                if (result) // Si la actualización fue exitosa
                 {
-                    _context.Update(director);
-                    await _context.SaveChangesAsync();
+                    return RedirectToAction(nameof(Index));
                 }
-                catch (DbUpdateConcurrencyException)
+                else
                 {
-                    if (!DirectorExists(director.IdDirector))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
+                    return NotFound();
                 }
-                return RedirectToAction(nameof(Index));
             }
             return View(director);
         }
@@ -127,8 +122,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            var director = await _context.Director
-                .FirstOrDefaultAsync(m => m.IdDirector == id);
+            var director = await _Director.GetDirectorDetallsAsync(id.Value);
             if (director == null)
             {
                 return NotFound();
@@ -142,13 +136,13 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var director = await _context.Director.FindAsync(id);
-            if (director != null)
+            bool isDeleted = await _Director.DeleteDirectorAsync(id);
+
+            if (!isDeleted)
             {
-                _context.Director.Remove(director);
+                return NotFound();
             }
 
-            await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 
