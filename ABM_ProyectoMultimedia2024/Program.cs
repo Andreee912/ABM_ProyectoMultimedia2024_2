@@ -10,6 +10,8 @@ builder.Services.AddControllersWithViews();
 
 builder.Services.AddScoped<IPelicula, PeliculaRepository>();
 builder.Services.AddScoped<IDirector, DirectorRepository>();
+builder.Services.AddScoped<IActor, ActorRepository>();
+builder.Services.AddScoped<IGenero, GeneroRepository>();
 
 builder.Services.AddDbContext<SuperCineContext>(
     options =>

@@ -7,25 +7,29 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using ABM_ProyectoMultimedia2024.Models.Contexts;
 using ABM_ProyectoMultimedia2024.Models.Tables;
+using ABM_ProyectoMultimedia2024.Services.Interfaces;
+using System.IO;
 
 namespace ABM_ProyectoMultimedia2024.Controllers
 {
     public class ActorsController : Controller
     {
         private readonly SuperCineContext _context;
+        private readonly IActor _Actor;
 
-        public ActorsController(SuperCineContext context)
+        public ActorsController(SuperCineContext context, IActor actor)
         {
             _context = context;
+            _Actor = actor;
         }
+
+
 
         // GET: Actors
         public async Task<IActionResult> Index()
         {
-            var SuperCineContext = await _context.Actor.
-                Include(A => A.DetalleActor).
-                ThenInclude(A => A.IdPeliculaNavigation).ToListAsync();
-            return View(await _context.Actor.ToListAsync());
+            var a = await _Actor.GetActorAsync();
+            return View(a);
         }
 
         // GET: Actors/Details/5
@@ -36,8 +40,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            var actor = await _context.Actor
-                .FirstOrDefaultAsync(m => m.IdActor == id);
+            var actor = await _Actor.GetActorDetallsAsync(id.Value);
             if (actor == null)
             {
                 return NotFound();
@@ -61,8 +64,8 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         {
             if (ModelState.IsValid)
             {
-                _context.Add(actor);
-                await _context.SaveChangesAsync();
+                
+                await _Actor.createActor(actor);
                 return RedirectToAction(nameof(Index));
             }
             return View(actor);
@@ -76,7 +79,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            var actor = await _context.Actor.FindAsync(id);
+            var actor = await _Actor.GetActorDetallsAsync(id.Value);
             if (actor == null)
             {
                 return NotFound();
@@ -98,23 +101,16 @@ namespace ABM_ProyectoMultimedia2024.Controllers
 
             if (ModelState.IsValid)
             {
-                try
+                var result = await _Actor.updateActor(actor);
+
+                if (result) // Si la actualización fue exitosa
                 {
-                    _context.Update(actor);
-                    await _context.SaveChangesAsync();
+                    return RedirectToAction(nameof(Index));
                 }
-                catch (DbUpdateConcurrencyException)
+                else
                 {
-                    if (!ActorExists(actor.IdActor))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
+                    return NotFound();
                 }
-                return RedirectToAction(nameof(Index));
             }
             return View(actor);
         }
@@ -127,8 +123,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            var actor = await _context.Actor
-                .FirstOrDefaultAsync(m => m.IdActor == id);
+            var actor = await _Actor.GetActorDetallsAsync(id.Value);
             if (actor == null)
             {
                 return NotFound();
@@ -142,13 +137,13 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var actor = await _context.Actor.FindAsync(id);
-            if (actor != null)
+            bool isDeleted = await _Actor.DeleteActorAsync(id);
+
+            if (!isDeleted)
             {
-                _context.Actor.Remove(actor);
+                return NotFound();
             }
 
-            await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 

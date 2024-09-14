@@ -7,25 +7,28 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using ABM_ProyectoMultimedia2024.Models.Contexts;
 using ABM_ProyectoMultimedia2024.Models.Tables;
+using ABM_ProyectoMultimedia2024.Services.Interfaces;
+using System.Numerics;
 
 namespace ABM_ProyectoMultimedia2024.Controllers
 {
     public class GeneroesController : Controller
     {
         private readonly SuperCineContext _context;
+        private readonly IGenero _Genero;
 
-        public GeneroesController(SuperCineContext context)
+        public GeneroesController(SuperCineContext context, IGenero genero)
         {
             _context = context;
+            _Genero = genero;
         }
+
 
         // GET: Generoes
         public async Task<IActionResult> Index()
         {
-            var SuperCineContext = await _context.Genero.
-                Include(g => g.DetalleGenero).
-                ThenInclude(Dg => Dg.IdPeliculaNavigation).ToListAsync();
-            return View(await _context.Genero.ToListAsync());
+            var a = await _Genero.GetGeneroAsync();
+            return View(a);
         }
 
         // GET: Generoes/Details/5
@@ -36,8 +39,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            var genero = await _context.Genero
-                .FirstOrDefaultAsync(m => m.IdGenero == id);
+            var genero = await _Genero.GetGeneroDetallsAsync(id.Value);
             if (genero == null)
             {
                 return NotFound();
@@ -61,8 +63,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         {
             if (ModelState.IsValid)
             {
-                _context.Add(genero);
-                await _context.SaveChangesAsync();
+                await _Genero.createGenero(genero);
                 return RedirectToAction(nameof(Index));
             }
             return View(genero);
@@ -76,7 +77,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            var genero = await _context.Genero.FindAsync(id);
+            var genero = await _Genero.GetGeneroDetallsAsync(id.Value);
             if (genero == null)
             {
                 return NotFound();
@@ -98,23 +99,16 @@ namespace ABM_ProyectoMultimedia2024.Controllers
 
             if (ModelState.IsValid)
             {
-                try
+                var result = await _Genero.updateGenero(genero);
+
+                if (result) // Si la actualización fue exitosa
                 {
-                    _context.Update(genero);
-                    await _context.SaveChangesAsync();
+                    return RedirectToAction(nameof(Index));
                 }
-                catch (DbUpdateConcurrencyException)
+                else
                 {
-                    if (!GeneroExists(genero.IdGenero))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
+                    return NotFound();
                 }
-                return RedirectToAction(nameof(Index));
             }
             return View(genero);
         }
@@ -127,8 +121,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            var genero = await _context.Genero
-                .FirstOrDefaultAsync(m => m.IdGenero == id);
+            var genero = await _Genero.GetGeneroDetallsAsync(id.Value);
             if (genero == null)
             {
                 return NotFound();
@@ -142,13 +135,13 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var genero = await _context.Genero.FindAsync(id);
-            if (genero != null)
+            bool isDeleted = await _Genero.DeleteGeneroAsync(id);
+
+            if (!isDeleted)
             {
-                _context.Genero.Remove(genero);
+                return NotFound();
             }
 
-            await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 
