@@ -32,6 +32,16 @@ namespace ABM_ProyectoMultimedia2024.Services.Repository
 
                 _context.DetalleDirector.RemoveRange(peliculaDirectores);
 
+                var peliculaActores = _context.DetalleActor
+                .Where(pd => pd.IdPelicula == id);
+
+                _context.DetalleActor.RemoveRange(peliculaActores);
+
+                var peliculaGenero = _context.DetalleGenero
+                .Where(pd => pd.IdPelicula == id);
+
+                _context.DetalleGenero.RemoveRange(peliculaGenero);
+
 
                 _context.Pelicula.Remove(pelicula);
                 await _context.SaveChangesAsync();

@@ -7,23 +7,27 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using ABM_ProyectoMultimedia2024.Models.Contexts;
 using ABM_ProyectoMultimedia2024.Models.Tables;
+using ABM_ProyectoMultimedia2024.Services.Interfaces;
 
 namespace ABM_ProyectoMultimedia2024.Controllers
 {
     public class DetalleActorsController : Controller
     {
         private readonly SuperCineContext _context;
+        private readonly IDetalleActor _DetalleActor;
 
-        public DetalleActorsController(SuperCineContext context)
+        public DetalleActorsController(SuperCineContext context, IDetalleActor detalleActor)
         {
             _context = context;
+            _DetalleActor = detalleActor;
         }
+
 
         // GET: DetalleActors
         public async Task<IActionResult> Index()
         {
-            var superCineContext = _context.DetalleActor.Include(d => d.IdActorNavigation).Include(d => d.IdPeliculaNavigation);
-            return View(await superCineContext.ToListAsync());
+            var a = await _DetalleActor.GetDetalleActorAsync();
+            return View(a);
         }
 
         // GET: DetalleActors/Details/5
@@ -34,10 +38,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            var detalleActor = await _context.DetalleActor
-                .Include(d => d.IdActorNavigation)
-                .Include(d => d.IdPeliculaNavigation)
-                .FirstOrDefaultAsync(m => m.IdDetalleActor == id);
+            var detalleActor = await _DetalleActor.GetDetalleActorDetallsAsync(id.Value);
             if (detalleActor == null)
             {
                 return NotFound();
@@ -63,8 +64,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         {
             if (ModelState.IsValid)
             {
-                _context.Add(detalleActor);
-                await _context.SaveChangesAsync();
+                await _DetalleActor.createDetalleActor(detalleActor);
                 return RedirectToAction(nameof(Index));
             }
             ViewData["IdActor"] = new SelectList(_context.Actor, "IdActor", "Nombre", detalleActor.IdActor);
@@ -80,13 +80,13 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            var detalleActor = await _context.DetalleActor.FindAsync(id);
+            var detalleActor = await _DetalleActor.GetDetalleActorDetallsAsync(id.Value);
             if (detalleActor == null)
             {
                 return NotFound();
             }
-            ViewData["IdActor"] = new SelectList(_context.Actor, "IdActor", "IdActor", detalleActor.IdActor);
-            ViewData["IdPelicula"] = new SelectList(_context.Pelicula, "IdPelicula", "IdPelicula", detalleActor.IdPelicula);
+            ViewData["IdActor"] = new SelectList(_context.Actor, "IdActor", "Nombre", detalleActor.IdActor);
+            ViewData["IdPelicula"] = new SelectList(_context.Pelicula, "IdPelicula", "Titulo", detalleActor.IdPelicula);
             return View(detalleActor);
         }
 
@@ -104,26 +104,20 @@ namespace ABM_ProyectoMultimedia2024.Controllers
 
             if (ModelState.IsValid)
             {
-                try
+                var result = await _DetalleActor.updateDetalleActor(detalleActor);
+
+                if (result) // Si la actualización fue exitosa
                 {
-                    _context.Update(detalleActor);
-                    await _context.SaveChangesAsync();
+                    return RedirectToAction(nameof(Index));
                 }
-                catch (DbUpdateConcurrencyException)
+                else
                 {
-                    if (!DetalleActorExists(detalleActor.IdDetalleActor))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
+                    return NotFound();
                 }
-                return RedirectToAction(nameof(Index));
+                
             }
-            ViewData["IdActor"] = new SelectList(_context.Actor, "IdActor", "IdActor", detalleActor.IdActor);
-            ViewData["IdPelicula"] = new SelectList(_context.Pelicula, "IdPelicula", "IdPelicula", detalleActor.IdPelicula);
+            ViewData["IdActor"] = new SelectList(_context.Actor, "IdActor", "Nombre", detalleActor.IdActor);
+            ViewData["IdPelicula"] = new SelectList(_context.Pelicula, "IdPelicula", "Titulo", detalleActor.IdPelicula);
             return View(detalleActor);
         }
 
@@ -135,10 +129,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            var detalleActor = await _context.DetalleActor
-                .Include(d => d.IdActorNavigation)
-                .Include(d => d.IdPeliculaNavigation)
-                .FirstOrDefaultAsync(m => m.IdDetalleActor == id);
+            var detalleActor = await _DetalleActor.GetDetalleActorDetallsAsync(id.Value);
             if (detalleActor == null)
             {
                 return NotFound();
@@ -152,13 +143,13 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var detalleActor = await _context.DetalleActor.FindAsync(id);
-            if (detalleActor != null)
+            bool isDeleted = await _DetalleActor.DeleteDetalleActorAsync(id);
+
+            if (!isDeleted)
             {
-                _context.DetalleActor.Remove(detalleActor);
+                return NotFound();
             }
 
-            await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 

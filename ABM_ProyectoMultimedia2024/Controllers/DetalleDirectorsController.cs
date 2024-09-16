@@ -7,23 +7,31 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using ABM_ProyectoMultimedia2024.Models.Contexts;
 using ABM_ProyectoMultimedia2024.Models.Tables;
+using ABM_ProyectoMultimedia2024.Services.Repository;
+using ABM_ProyectoMultimedia2024.Services.Interfaces;
 
 namespace ABM_ProyectoMultimedia2024.Controllers
 {
     public class DetalleDirectorsController : Controller
     {
         private readonly SuperCineContext _context;
+        private readonly IDetalleDirector _detalleDirector;
 
-        public DetalleDirectorsController(SuperCineContext context)
+        public DetalleDirectorsController(SuperCineContext context, IDetalleDirector detalleDirector)
         {
             _context = context;
+            _detalleDirector = detalleDirector;
         }
+
+
+
+
 
         // GET: DetalleDirectors
         public async Task<IActionResult> Index()
         {
-            var superCineContext = _context.DetalleDirector.Include(d => d.IdDirectorNavigation).Include(d => d.IdPeliculaNavigation);
-            return View(await superCineContext.ToListAsync());
+            var a = await _detalleDirector.GetDetalleDirectorAsync();
+            return View(a);
         }
 
         // GET: DetalleDirectors/Details/5
@@ -34,10 +42,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            var detalleDirector = await _context.DetalleDirector
-                .Include(d => d.IdDirectorNavigation)
-                .Include(d => d.IdPeliculaNavigation)
-                .FirstOrDefaultAsync(m => m.IdDetalleDirector == id);
+            var detalleDirector = await _detalleDirector.GetDetalleDirectorDetallsAsync(id.Value);
             if (detalleDirector == null)
             {
                 return NotFound();
@@ -63,8 +68,8 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         {
             if (ModelState.IsValid)
             {
-                _context.Add(detalleDirector);
-                await _context.SaveChangesAsync();
+
+                await _detalleDirector.createDetalleDirector(detalleDirector);
                 return RedirectToAction(nameof(Index));
             }
             ViewData["IdDirector"] = new SelectList(_context.Director, "IdDirector", "Nombre", detalleDirector.IdDirector);
@@ -80,13 +85,13 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            var detalleDirector = await _context.DetalleDirector.FindAsync(id);
+            var detalleDirector = await _detalleDirector.GetDetalleDirectorDetallsAsync(id.Value);
             if (detalleDirector == null)
             {
                 return NotFound();
             }
-            ViewData["IdDirector"] = new SelectList(_context.Director, "IdDirector", "IdDirector", detalleDirector.IdDirector);
-            ViewData["IdPelicula"] = new SelectList(_context.Pelicula, "IdPelicula", "IdPelicula", detalleDirector.IdPelicula);
+            ViewData["IdDirector"] = new SelectList(_context.Director, "IdDirector", "Nombre", detalleDirector.IdDirector);
+            ViewData["IdPelicula"] = new SelectList(_context.Pelicula, "IdPelicula", "Titulo", detalleDirector.IdPelicula);
             return View(detalleDirector);
         }
 
@@ -104,26 +109,19 @@ namespace ABM_ProyectoMultimedia2024.Controllers
 
             if (ModelState.IsValid)
             {
-                try
+                var result = await _detalleDirector.updateDetalleDirector(detalleDirector);
+
+                if (result) // Si la actualización fue exitosa
                 {
-                    _context.Update(detalleDirector);
-                    await _context.SaveChangesAsync();
+                    return RedirectToAction(nameof(Index));
                 }
-                catch (DbUpdateConcurrencyException)
+                else
                 {
-                    if (!DetalleDirectorExists(detalleDirector.IdDetalleDirector))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
+                    return NotFound();
                 }
-                return RedirectToAction(nameof(Index));
             }
-            ViewData["IdDirector"] = new SelectList(_context.Director, "IdDirector", "IdDirector", detalleDirector.IdDirector);
-            ViewData["IdPelicula"] = new SelectList(_context.Pelicula, "IdPelicula", "IdPelicula", detalleDirector.IdPelicula);
+            ViewData["IdDirector"] = new SelectList(_context.Director, "IdDirector", "Nombre", detalleDirector.IdDirector);
+            ViewData["IdPelicula"] = new SelectList(_context.Pelicula, "IdPelicula", "Titulo", detalleDirector.IdPelicula);
             return View(detalleDirector);
         }
 
@@ -135,10 +133,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            var detalleDirector = await _context.DetalleDirector
-                .Include(d => d.IdDirectorNavigation)
-                .Include(d => d.IdPeliculaNavigation)
-                .FirstOrDefaultAsync(m => m.IdDetalleDirector == id);
+            var detalleDirector = await _detalleDirector.GetDetalleDirectorDetallsAsync(id.Value);
             if (detalleDirector == null)
             {
                 return NotFound();
@@ -152,13 +147,13 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var detalleDirector = await _context.DetalleDirector.FindAsync(id);
-            if (detalleDirector != null)
+            bool isDeleted = await _detalleDirector.DeleteDetalleDirectorAsync(id);
+
+            if (!isDeleted)
             {
-                _context.DetalleDirector.Remove(detalleDirector);
+                return NotFound();
             }
 
-            await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 

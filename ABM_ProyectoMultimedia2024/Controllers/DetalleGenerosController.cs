@@ -7,23 +7,28 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using ABM_ProyectoMultimedia2024.Models.Contexts;
 using ABM_ProyectoMultimedia2024.Models.Tables;
+using ABM_ProyectoMultimedia2024.Services.Interfaces;
 
 namespace ABM_ProyectoMultimedia2024.Controllers
 {
     public class DetalleGenerosController : Controller
     {
         private readonly SuperCineContext _context;
+        private readonly IDetalleGenero _detalleGenero;
 
-        public DetalleGenerosController(SuperCineContext context)
+        public DetalleGenerosController(SuperCineContext context, IDetalleGenero detalleGenero)
         {
             _context = context;
+            _detalleGenero = detalleGenero;
         }
+
+
 
         // GET: DetalleGeneros
         public async Task<IActionResult> Index()
         {
-            var superCineContext = _context.DetalleGenero.Include(d => d.IdGeneroNavigation).Include(d => d.IdPeliculaNavigation);
-            return View(await superCineContext.ToListAsync());
+            var a = await _detalleGenero.GetDetalleGeneroAsync();
+            return View(a);
         }
 
         // GET: DetalleGeneros/Details/5
@@ -34,10 +39,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            var detalleGenero = await _context.DetalleGenero
-                .Include(d => d.IdGeneroNavigation)
-                .Include(d => d.IdPeliculaNavigation)
-                .FirstOrDefaultAsync(m => m.IdDetalleGenero == id);
+            var detalleGenero = await _detalleGenero.GetDetalleGeneroDetallsAsync(id.Value);
             if (detalleGenero == null)
             {
                 return NotFound();
@@ -63,8 +65,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         {
             if (ModelState.IsValid)
             {
-                _context.Add(detalleGenero);
-                await _context.SaveChangesAsync();
+                await _detalleGenero.createDetalleGenero(detalleGenero);
                 return RedirectToAction(nameof(Index));
             }
             ViewData["IdGenero"] = new SelectList(_context.Genero, "IdGenero", "NombreGenero", detalleGenero.IdGenero);
@@ -80,13 +81,13 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            var detalleGenero = await _context.DetalleGenero.FindAsync(id);
+            var detalleGenero = await _detalleGenero.GetDetalleGeneroDetallsAsync(id.Value);
             if (detalleGenero == null)
             {
                 return NotFound();
             }
-            ViewData["IdGenero"] = new SelectList(_context.Genero, "IdGenero", "IdGenero", detalleGenero.IdGenero);
-            ViewData["IdPelicula"] = new SelectList(_context.Pelicula, "IdPelicula", "IdPelicula", detalleGenero.IdPelicula);
+            ViewData["IdGenero"] = new SelectList(_context.Genero, "IdGenero", "NombreGenero", detalleGenero.IdGenero);
+            ViewData["IdPelicula"] = new SelectList(_context.Pelicula, "IdPelicula", "Titulo", detalleGenero.IdPelicula);
             return View(detalleGenero);
         }
 
@@ -104,23 +105,16 @@ namespace ABM_ProyectoMultimedia2024.Controllers
 
             if (ModelState.IsValid)
             {
-                try
+                var result = await _detalleGenero.updateDetalleGenero(detalleGenero);
+
+                if (result) // Si la actualización fue exitosa
                 {
-                    _context.Update(detalleGenero);
-                    await _context.SaveChangesAsync();
+                    return RedirectToAction(nameof(Index));
                 }
-                catch (DbUpdateConcurrencyException)
+                else
                 {
-                    if (!DetalleGeneroExists(detalleGenero.IdDetalleGenero))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
+                    return NotFound();
                 }
-                return RedirectToAction(nameof(Index));
             }
             ViewData["IdGenero"] = new SelectList(_context.Genero, "IdGenero", "IdGenero", detalleGenero.IdGenero);
             ViewData["IdPelicula"] = new SelectList(_context.Pelicula, "IdPelicula", "IdPelicula", detalleGenero.IdPelicula);
@@ -135,10 +129,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            var detalleGenero = await _context.DetalleGenero
-                .Include(d => d.IdGeneroNavigation)
-                .Include(d => d.IdPeliculaNavigation)
-                .FirstOrDefaultAsync(m => m.IdDetalleGenero == id);
+            var detalleGenero = await _detalleGenero.GetDetalleGeneroDetallsAsync(id.Value);
             if (detalleGenero == null)
             {
                 return NotFound();
@@ -152,13 +143,13 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var detalleGenero = await _context.DetalleGenero.FindAsync(id);
-            if (detalleGenero != null)
+            bool isDeleted = await _detalleGenero.DeleteDetalleGeneroAsync(id);
+
+            if (!isDeleted)
             {
-                _context.DetalleGenero.Remove(detalleGenero);
+                return NotFound();
             }
 
-            await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 

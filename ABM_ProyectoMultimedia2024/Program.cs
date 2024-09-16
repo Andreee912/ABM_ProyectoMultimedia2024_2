@@ -12,6 +12,9 @@ builder.Services.AddScoped<IPelicula, PeliculaRepository>();
 builder.Services.AddScoped<IDirector, DirectorRepository>();
 builder.Services.AddScoped<IActor, ActorRepository>();
 builder.Services.AddScoped<IGenero, GeneroRepository>();
+builder.Services.AddScoped<IDetalleActor, DetalleActorRepository>();
+builder.Services.AddScoped<IDetalleDirector, DetalleDirectorRepository>();
+builder.Services.AddScoped<IDetalleGenero, DetalleGeneroRepository>();
 
 builder.Services.AddDbContext<SuperCineContext>(
     options =>
