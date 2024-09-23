@@ -12,23 +12,26 @@ public partial class Pelicula
     [Column("id_pelicula")]
     public int IdPelicula { get; set; }
 
+    [Required]
     [StringLength(500)]
-    public string Titulo { get; set; } = null!;
+    public string Titulo { get; set; }
 
     public int Agno { get; set; }
 
     public int Duracion { get; set; }
 
+    [Required]
     [StringLength(600)]
-    public string Sinopsis { get; set; } = null!;
+    public string Sinopsis { get; set; }
 
     public int Precio { get; set; }
 
+    [Required]
     [StringLength(500)]
-    public string Imagen { get; set; } = null!;
+    public string Imagen { get; set; }
 
     [StringLength(500)]
-    public string? Link { get; set; }
+    public string Link { get; set; }
 
     [InverseProperty("IdPeliculaNavigation")]
     public virtual ICollection<DetalleActor> DetalleActor { get; set; } = new List<DetalleActor>();

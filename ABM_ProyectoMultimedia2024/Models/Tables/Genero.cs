@@ -12,9 +12,10 @@ public partial class Genero
     [Column("id_genero")]
     public int IdGenero { get; set; }
 
+    [Required]
     [Column("Nombre_genero")]
     [StringLength(50)]
-    public string NombreGenero { get; set; } = null!;
+    public string NombreGenero { get; set; }
 
     [InverseProperty("IdGeneroNavigation")]
     public virtual ICollection<DetalleGenero> DetalleGenero { get; set; } = new List<DetalleGenero>();

@@ -21,9 +21,9 @@ public partial class DetallePedido
 
     [ForeignKey("IdPedido")]
     [InverseProperty("DetallePedido")]
-    public virtual Pedido IdPedidoNavigation { get; set; } = null!;
+    public virtual Pedido IdPedidoNavigation { get; set; }
 
     [ForeignKey("IdPelicula")]
     [InverseProperty("DetallePedido")]
-    public virtual Pelicula IdPeliculaNavigation { get; set; } = null!;
+    public virtual Pelicula IdPeliculaNavigation { get; set; }
 }

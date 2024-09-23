@@ -7,23 +7,27 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using ABM_ProyectoMultimedia2024.Models.Contexts;
 using ABM_ProyectoMultimedia2024.Models.Tables;
+using ABM_ProyectoMultimedia2024.Services.Interfaces;
 
 namespace ABM_ProyectoMultimedia2024.Controllers
 {
     public class PedidoesController : Controller
     {
         private readonly SuperCineContext _context;
+        private readonly IPedido _pedido;
 
-        public PedidoesController(SuperCineContext context)
+        public PedidoesController(SuperCineContext context, IPedido pedido)
         {
             _context = context;
+            _pedido = pedido;
         }
+
 
         // GET: Pedidoes
         public async Task<IActionResult> Index()
         {
-            var superCineContext = _context.Pedido.Include(p => p.IdClienteNavigation);
-            return View(await superCineContext.ToListAsync());
+            var a = await _pedido.GetPedidoAsync();
+            return View(a);
         }
 
         // GET: Pedidoes/Details/5
@@ -34,9 +38,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            var pedido = await _context.Pedido
-                .Include(p => p.IdClienteNavigation)
-                .FirstOrDefaultAsync(m => m.IdPedido == id);
+            var pedido = await _pedido.GetPedidoDetallsAsync(id.Value);
             if (pedido == null)
             {
                 return NotFound();
@@ -48,7 +50,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         // GET: Pedidoes/Create
         public IActionResult Create()
         {
-            ViewData["IdCliente"] = new SelectList(_context.Cliente, "IdCliente", "IdCliente");
+            ViewData["IdCliente"] = new SelectList(_context.Cliente, "IdCliente", "Nombre");
             return View();
         }
 
@@ -61,11 +63,11 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         {
             if (ModelState.IsValid)
             {
-                _context.Add(pedido);
-                await _context.SaveChangesAsync();
+               
+                await _pedido.createPedido(pedido);
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["IdCliente"] = new SelectList(_context.Cliente, "IdCliente", "IdCliente", pedido.IdCliente);
+            ViewData["IdCliente"] = new SelectList(_context.Cliente, "IdCliente", "Nombre", pedido.IdCliente);
             return View(pedido);
         }
 
@@ -77,12 +79,12 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            var pedido = await _context.Pedido.FindAsync(id);
+            var pedido = await _pedido.GetPedidoDetallsAsync(id.Value);
             if (pedido == null)
             {
                 return NotFound();
             }
-            ViewData["IdCliente"] = new SelectList(_context.Cliente, "IdCliente", "IdCliente", pedido.IdCliente);
+            ViewData["IdCliente"] = new SelectList(_context.Cliente, "IdCliente", "Nombre", pedido.IdCliente);
             return View(pedido);
         }
 
@@ -100,25 +102,18 @@ namespace ABM_ProyectoMultimedia2024.Controllers
 
             if (ModelState.IsValid)
             {
-                try
+                var result = await _pedido.updatePedido(pedido);
+
+                if (result) // Si la actualización fue exitosa
                 {
-                    _context.Update(pedido);
-                    await _context.SaveChangesAsync();
+                    return RedirectToAction(nameof(Index));
                 }
-                catch (DbUpdateConcurrencyException)
+                else
                 {
-                    if (!PedidoExists(pedido.IdPedido))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
+                    return NotFound();
                 }
-                return RedirectToAction(nameof(Index));
             }
-            ViewData["IdCliente"] = new SelectList(_context.Cliente, "IdCliente", "IdCliente", pedido.IdCliente);
+            ViewData["IdCliente"] = new SelectList(_context.Cliente, "IdCliente", "Nombre", pedido.IdCliente);
             return View(pedido);
         }
 
@@ -130,9 +125,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            var pedido = await _context.Pedido
-                .Include(p => p.IdClienteNavigation)
-                .FirstOrDefaultAsync(m => m.IdPedido == id);
+            var pedido = await _pedido.GetPedidoDetallsAsync(id.Value);
             if (pedido == null)
             {
                 return NotFound();
@@ -146,13 +139,13 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var pedido = await _context.Pedido.FindAsync(id);
-            if (pedido != null)
+            bool isDeleted = await _pedido.DeletePedidoAsync(id);
+
+            if (!isDeleted)
             {
-                _context.Pedido.Remove(pedido);
+                return NotFound();
             }
 
-            await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 

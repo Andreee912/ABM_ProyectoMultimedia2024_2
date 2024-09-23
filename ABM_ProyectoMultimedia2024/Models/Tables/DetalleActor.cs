@@ -21,9 +21,9 @@ public partial class DetalleActor
 
     [ForeignKey("IdActor")]
     [InverseProperty("DetalleActor")]
-    public virtual Actor IdActorNavigation { get; set; } = null!;
+    public virtual Actor IdActorNavigation { get; set; }
 
     [ForeignKey("IdPelicula")]
     [InverseProperty("DetalleActor")]
-    public virtual Pelicula IdPeliculaNavigation { get; set; } = null!;
+    public virtual Pelicula IdPeliculaNavigation { get; set; }
 }

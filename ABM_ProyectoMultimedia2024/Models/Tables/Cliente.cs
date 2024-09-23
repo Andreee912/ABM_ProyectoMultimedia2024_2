@@ -12,23 +12,29 @@ public partial class Cliente
     [Column("id_cliente")]
     public int IdCliente { get; set; }
 
+    [Required]
     [StringLength(50)]
-    public string Nombre { get; set; } = null!;
+    public string Nombre { get; set; }
 
+    [Required]
     [StringLength(50)]
-    public string Apellido1 { get; set; } = null!;
+    public string Apellido1 { get; set; }
 
+    [Required]
     [StringLength(50)]
-    public string Apellido2 { get; set; } = null!;
+    public string Apellido2 { get; set; }
 
+    [Required]
     [StringLength(50)]
-    public string Correo { get; set; } = null!;
+    public string Correo { get; set; }
 
+    [Required]
     [StringLength(20)]
-    public string Telefeno { get; set; } = null!;
+    public string Telefeno { get; set; }
 
+    [Required]
     [StringLength(10)]
-    public string Password { get; set; } = null!;
+    public string Password { get; set; }
 
     [InverseProperty("IdClienteNavigation")]
     public virtual ICollection<Pedido> Pedido { get; set; } = new List<Pedido>();

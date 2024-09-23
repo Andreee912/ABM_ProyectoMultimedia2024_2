@@ -21,9 +21,9 @@ public partial class DetalleGenero
 
     [ForeignKey("IdGenero")]
     [InverseProperty("DetalleGenero")]
-    public virtual Genero IdGeneroNavigation { get; set; } = null!;
+    public virtual Genero IdGeneroNavigation { get; set; }
 
     [ForeignKey("IdPelicula")]
     [InverseProperty("DetalleGenero")]
-    public virtual Pelicula IdPeliculaNavigation { get; set; } = null!;
+    public virtual Pelicula IdPeliculaNavigation { get; set; }
 }

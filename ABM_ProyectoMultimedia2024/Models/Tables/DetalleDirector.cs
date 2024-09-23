@@ -21,9 +21,9 @@ public partial class DetalleDirector
 
     [ForeignKey("IdDirector")]
     [InverseProperty("DetalleDirector")]
-    public virtual Director IdDirectorNavigation { get; set; } = null!;
+    public virtual Director IdDirectorNavigation { get; set; }
 
     [ForeignKey("IdPelicula")]
     [InverseProperty("DetalleDirector")]
-    public virtual Pelicula IdPeliculaNavigation { get; set; } = null!;
+    public virtual Pelicula IdPeliculaNavigation { get; set; }
 }

@@ -12,11 +12,13 @@ public partial class Actor
     [Column("id_actor")]
     public int IdActor { get; set; }
 
+    [Required]
     [StringLength(50)]
-    public string Nombre { get; set; } = null!;
+    public string Nombre { get; set; }
 
+    [Required]
     [StringLength(50)]
-    public string Apellido { get; set; } = null!;
+    public string Apellido { get; set; }
 
     [InverseProperty("IdActorNavigation")]
     public virtual ICollection<DetalleActor> DetalleActor { get; set; } = new List<DetalleActor>();

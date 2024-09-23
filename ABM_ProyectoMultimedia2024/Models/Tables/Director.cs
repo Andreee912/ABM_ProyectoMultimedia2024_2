@@ -12,11 +12,13 @@ public partial class Director
     [Column("id_director")]
     public int IdDirector { get; set; }
 
+    [Required]
     [StringLength(50)]
-    public string Nombre { get; set; } = null!;
+    public string Nombre { get; set; }
 
+    [Required]
     [StringLength(50)]
-    public string Apellido { get; set; } = null!;
+    public string Apellido { get; set; }
 
     [InverseProperty("IdDirectorNavigation")]
     public virtual ICollection<DetalleDirector> DetalleDirector { get; set; } = new List<DetalleDirector>();

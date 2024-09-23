@@ -7,22 +7,28 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using ABM_ProyectoMultimedia2024.Models.Contexts;
 using ABM_ProyectoMultimedia2024.Models.Tables;
+using ABM_ProyectoMultimedia2024.Services.Interfaces;
 
 namespace ABM_ProyectoMultimedia2024.Controllers
 {
     public class ClientesController : Controller
     {
         private readonly SuperCineContext _context;
+        private readonly ICliente _cliente;
 
-        public ClientesController(SuperCineContext context)
+        public ClientesController(SuperCineContext context, ICliente cliente)
         {
             _context = context;
+            _cliente = cliente;
         }
+
+
 
         // GET: Clientes
         public async Task<IActionResult> Index()
         {
-            return View(await _context.Cliente.ToListAsync());
+            var a = await _cliente.GetClienteAsync();
+            return View(a);
         }
 
         // GET: Clientes/Details/5
@@ -33,8 +39,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            var cliente = await _context.Cliente
-                .FirstOrDefaultAsync(m => m.IdCliente == id);
+            var cliente = await _cliente.GetClienteDetallsAsync(id.Value);
             if (cliente == null)
             {
                 return NotFound();
@@ -58,8 +63,8 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         {
             if (ModelState.IsValid)
             {
-                _context.Add(cliente);
-                await _context.SaveChangesAsync();
+                
+                await _cliente.createCliente(cliente);
                 return RedirectToAction(nameof(Index));
             }
             return View(cliente);
@@ -73,7 +78,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            var cliente = await _context.Cliente.FindAsync(id);
+            var cliente = await _cliente.GetClienteDetallsAsync(id.Value);
             if (cliente == null)
             {
                 return NotFound();
@@ -95,23 +100,16 @@ namespace ABM_ProyectoMultimedia2024.Controllers
 
             if (ModelState.IsValid)
             {
-                try
+                var result = await _cliente.updateCliente(cliente);
+
+                if (result) // Si la actualización fue exitosa
                 {
-                    _context.Update(cliente);
-                    await _context.SaveChangesAsync();
+                    return RedirectToAction(nameof(Index));
                 }
-                catch (DbUpdateConcurrencyException)
+                else
                 {
-                    if (!ClienteExists(cliente.IdCliente))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
+                    return NotFound();
                 }
-                return RedirectToAction(nameof(Index));
             }
             return View(cliente);
         }
@@ -124,8 +122,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            var cliente = await _context.Cliente
-                .FirstOrDefaultAsync(m => m.IdCliente == id);
+            var cliente = await _cliente.GetClienteDetallsAsync(id.Value);
             if (cliente == null)
             {
                 return NotFound();
@@ -139,13 +136,13 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var cliente = await _context.Cliente.FindAsync(id);
-            if (cliente != null)
+            bool isDeleted = await _cliente.DeleteClienteAsync(id);
+
+            if (!isDeleted)
             {
-                _context.Cliente.Remove(cliente);
+                return NotFound();
             }
 
-            await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 

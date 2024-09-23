@@ -12,13 +12,14 @@ public partial class Pedido
     [Column("id_pedido")]
     public int IdPedido { get; set; }
 
-    [Column("Fecha_pedido")]
-    public DateOnly FechaPedido { get; set; }
+    [Column("Fecha_pedido", TypeName = "datetime")]
+    public DateTime FechaPedido { get; set; }
 
     public int Total { get; set; }
 
+    [Required]
     [StringLength(500)]
-    public string Descripcion { get; set; } = null!;
+    public string Descripcion { get; set; }
 
     [Column("id_cliente")]
     public int IdCliente { get; set; }
@@ -28,5 +29,5 @@ public partial class Pedido
 
     [ForeignKey("IdCliente")]
     [InverseProperty("Pedido")]
-    public virtual Cliente IdClienteNavigation { get; set; } = null!;
+    public virtual Cliente IdClienteNavigation { get; set; }
 }
