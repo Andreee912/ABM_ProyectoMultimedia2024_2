@@ -8,6 +8,7 @@ using Microsoft.EntityFrameworkCore;
 using ABM_ProyectoMultimedia2024.Models.Contexts;
 using ABM_ProyectoMultimedia2024.Models.Tables;
 using ABM_ProyectoMultimedia2024.Services.Interfaces;
+using ABM_ProyectoMultimedia2024.Models.DTOs;
 
 namespace ABM_ProyectoMultimedia2024.Controllers
 {
@@ -64,7 +65,8 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("IdPelicula,Titulo,Agno,Duracion,Sinopsis,Precio,Imagen,Link")] Pelicula pelicula)
         {
-            if (ModelState.IsValid)
+            var dto = pelicula.ToDto();
+            if (TryValidateModel(dto))
             {
                 
                 await _Pelicula.createPelicula(pelicula);
