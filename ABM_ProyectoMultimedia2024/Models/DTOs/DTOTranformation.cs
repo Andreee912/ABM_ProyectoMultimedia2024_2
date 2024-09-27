@@ -7,7 +7,14 @@ namespace ABM_ProyectoMultimedia2024.Models.DTOs
         {
             return new()
             {
-
+                IdPelicula = dto.IdPelicula,
+                Sinopsis = dto.Sinopsis,
+                Precio = dto.Precio,
+                Titulo = dto.Titulo,
+                Duracion = dto.Duracion,
+                Agno = dto.Agno,
+                Imagen = dto.Imagen,
+                Link = dto.Link
             };
         }
 
@@ -15,11 +22,14 @@ namespace ABM_ProyectoMultimedia2024.Models.DTOs
         {
             return new()
             {
+                IdPelicula = original.IdPelicula,
                 Sinopsis = original.Sinopsis,
                 Precio = original.Precio,
                 Titulo = original.Titulo,
-                Duracion = original.Duracion
-
+                Duracion = original.Duracion,
+                Agno = original.Agno,
+                Imagen = original.Imagen,
+                Link = original.Link
             };
         }
     }

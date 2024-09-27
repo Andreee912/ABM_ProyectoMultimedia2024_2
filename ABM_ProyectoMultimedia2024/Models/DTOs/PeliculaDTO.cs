@@ -6,6 +6,9 @@ namespace ABM_ProyectoMultimedia2024.Models.DTOs
 {
     public class PeliculaDTO
     {
+        [Key]
+        [Column("id_pelicula")]
+        public int IdPelicula { get; set; }
 
 
         [Required(ErrorMessage = "el campo titulo es obligatorio")]
@@ -21,7 +24,14 @@ namespace ABM_ProyectoMultimedia2024.Models.DTOs
         [Required(ErrorMessage = "el campo precio es obligatorio" )]
         public int Precio { get; set; }
 
+        [Required(ErrorMessage = "el campo Agno es obligatorio")]
+        public int Agno { get; set; }
 
+        [Required(ErrorMessage = "el campo imagen es obligatorio")]
+        [StringLength(500)]
+        public string Imagen { get; set; }
+
+        [Required(ErrorMessage = "el campo Link es obligatorio")]
         [StringLength(500)]
         public string Link { get; set; }
 

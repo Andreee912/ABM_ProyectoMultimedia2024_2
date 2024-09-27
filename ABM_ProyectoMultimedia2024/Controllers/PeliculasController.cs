@@ -63,13 +63,13 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("IdPelicula,Titulo,Agno,Duracion,Sinopsis,Precio,Imagen,Link")] Pelicula pelicula)
+        public async Task<IActionResult> Create(PeliculaDTO pelicula)
         {
-            var dto = pelicula.ToDto();
-            if (TryValidateModel(dto))
+           
+            if (ModelState.IsValid)
             {
-                
-                await _Pelicula.createPelicula(pelicula);
+                var dto = pelicula.ToOriginal();
+                await _Pelicula.createPelicula(dto);
                 return RedirectToAction(nameof(Index));
             }
             return View(pelicula);
@@ -88,7 +88,8 @@ namespace ABM_ProyectoMultimedia2024.Controllers
             {
                 return NotFound();
             }
-            return View(pelicula);
+            var dto = pelicula.ToDto();
+            return View(dto);
         }
 
         // POST: Peliculas/Edit/5
@@ -96,16 +97,17 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("IdPelicula,Titulo,Agno,Duracion,Sinopsis,Precio,Imagen,Link")] Pelicula pelicula)
+        public async Task<IActionResult> Edit(int id, PeliculaDTO pelicula)
         {
             if (id != pelicula.IdPelicula)
             {
                 return NotFound();
             }
-
+            
             if (ModelState.IsValid)
             {
-                var result = await _Pelicula.updatePelicula(pelicula);
+                var dto = pelicula.ToOriginal();
+                var result = await _Pelicula.updatePelicula(dto);
 
                 if (result) // Si la actualización fue exitosa
                 {
