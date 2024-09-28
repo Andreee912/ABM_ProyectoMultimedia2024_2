@@ -68,8 +68,8 @@ namespace ABM_ProyectoMultimedia2024.Controllers
            
             if (ModelState.IsValid)
             {
-                var dto = pelicula.ToOriginal();
-                await _Pelicula.createPelicula(dto);
+                var peliculadto = pelicula.ToOriginal();
+                await _Pelicula.createPelicula(peliculadto);
                 return RedirectToAction(nameof(Index));
             }
             return View(pelicula);
@@ -88,8 +88,8 @@ namespace ABM_ProyectoMultimedia2024.Controllers
             {
                 return NotFound();
             }
-            var dto = pelicula.ToDto();
-            return View(dto);
+            var peliculadto = pelicula.ToDto();
+            return View(peliculadto);
         }
 
         // POST: Peliculas/Edit/5
@@ -106,8 +106,8 @@ namespace ABM_ProyectoMultimedia2024.Controllers
             
             if (ModelState.IsValid)
             {
-                var dto = pelicula.ToOriginal();
-                var result = await _Pelicula.updatePelicula(dto);
+                var peliculadto = pelicula.ToOriginal();
+                var result = await _Pelicula.updatePelicula(peliculadto);
 
                 if (result) // Si la actualización fue exitosa
                 {

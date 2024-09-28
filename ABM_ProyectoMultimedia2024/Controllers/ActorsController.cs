@@ -9,6 +9,7 @@ using ABM_ProyectoMultimedia2024.Models.Contexts;
 using ABM_ProyectoMultimedia2024.Models.Tables;
 using ABM_ProyectoMultimedia2024.Services.Interfaces;
 using System.IO;
+using ABM_ProyectoMultimedia2024.Models.DTOs;
 
 namespace ABM_ProyectoMultimedia2024.Controllers
 {
@@ -60,12 +61,12 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("IdActor,Nombre,Apellido")] Actor actor)
+        public async Task<IActionResult> Create(ActorDTO actor)
         {
             if (ModelState.IsValid)
             {
-                
-                await _Actor.createActor(actor);
+                var actordto = actor.ToOriginal();
+                await _Actor.createActor(actordto);
                 return RedirectToAction(nameof(Index));
             }
             return View(actor);
@@ -84,7 +85,8 @@ namespace ABM_ProyectoMultimedia2024.Controllers
             {
                 return NotFound();
             }
-            return View(actor);
+            var actordto = actor.ToDto();
+            return View(actordto);
         }
 
         // POST: Actors/Edit/5
@@ -92,7 +94,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("IdActor,Nombre,Apellido")] Actor actor)
+        public async Task<IActionResult> Edit(int id, ActorDTO actor)
         {
             if (id != actor.IdActor)
             {
@@ -101,7 +103,8 @@ namespace ABM_ProyectoMultimedia2024.Controllers
 
             if (ModelState.IsValid)
             {
-                var result = await _Actor.updateActor(actor);
+                var actordto = actor.ToOriginal();
+                var result = await _Actor.updateActor(actordto);
 
                 if (result) // Si la actualización fue exitosa
                 {

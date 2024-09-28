@@ -8,6 +8,7 @@ using Microsoft.EntityFrameworkCore;
 using ABM_ProyectoMultimedia2024.Models.Contexts;
 using ABM_ProyectoMultimedia2024.Models.Tables;
 using ABM_ProyectoMultimedia2024.Services.Interfaces;
+using ABM_ProyectoMultimedia2024.Models.DTOs;
 
 namespace ABM_ProyectoMultimedia2024.Controllers
 {
@@ -60,11 +61,12 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("IdDirector,Nombre,Apellido")] Director director)
+        public async Task<IActionResult> Create(DirectorDTO director)
         {
             if (ModelState.IsValid)
             {
-                await _Director.createDirector(director);
+                var directordto = director.ToOriginal();
+                await _Director.createDirector(directordto);
                 return RedirectToAction(nameof(Index));
             }
             return View(director);
@@ -83,7 +85,8 @@ namespace ABM_ProyectoMultimedia2024.Controllers
             {
                 return NotFound();
             }
-            return View(director);
+            var directordto = director.ToDto();
+            return View(directordto);
         }
 
         // POST: Directors/Edit/5
@@ -91,7 +94,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("IdDirector,Nombre,Apellido")] Director director)
+        public async Task<IActionResult> Edit(int id,  DirectorDTO director)
         {
             if (id != director.IdDirector)
             {
@@ -100,7 +103,8 @@ namespace ABM_ProyectoMultimedia2024.Controllers
 
             if (ModelState.IsValid)
             {
-                var result = await _Director.updateDirector(director);
+                var directordto = director.ToOriginal();
+                var result = await _Director.updateDirector(directordto);
 
                 if (result) // Si la actualización fue exitosa
                 {
