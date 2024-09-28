@@ -76,6 +76,55 @@ namespace ABM_ProyectoMultimedia2024.Models.DTOs
 
             };
         }
+        public static Genero ToOriginal(this GeneroDTO dto)
+        {
+            return new()
+            {
+               IdGenero = dto.IdGenero,
+               NombreGenero = dto.NombreGenero
+
+            };
+        }
+
+        public static GeneroDTO ToDto(this Genero original)
+        {
+            return new()
+            {
+                IdGenero= original.IdGenero,
+                NombreGenero= original.NombreGenero
+
+            };
+        }
+        public static Cliente ToOriginal(this ClienteDTO dto)
+        {
+            return new()
+            {
+                IdCliente = dto.IdCliente,
+                Nombre = dto.Nombre,
+                Apellido1 = dto.Apellido1,
+                Apellido2 = dto.Apellido2,
+                Correo = dto.Correo,
+                Telefeno = dto.Telefeno,
+                Password = dto.Password
+                
+
+            };
+        }
+
+        public static ClienteDTO ToDto(this Cliente original)
+        {
+            return new()
+            {
+                IdCliente= original.IdCliente,
+                Nombre= original.Nombre,
+                Apellido1= original.Apellido1,
+                Apellido2= original.Apellido2,
+                Correo= original.Correo,
+                Telefeno= original.Telefeno,
+                Password= original.Password
+
+            };
+        }
     }
 }
 

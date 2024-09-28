@@ -8,6 +8,7 @@ using Microsoft.EntityFrameworkCore;
 using ABM_ProyectoMultimedia2024.Models.Contexts;
 using ABM_ProyectoMultimedia2024.Models.Tables;
 using ABM_ProyectoMultimedia2024.Services.Interfaces;
+using ABM_ProyectoMultimedia2024.Models.DTOs;
 
 namespace ABM_ProyectoMultimedia2024.Controllers
 {
@@ -59,12 +60,12 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("IdCliente,Nombre,Apellido1,Apellido2,Correo,Telefeno,Password")] Cliente cliente)
+        public async Task<IActionResult> Create(ClienteDTO cliente)
         {
             if (ModelState.IsValid)
             {
-                
-                await _cliente.createCliente(cliente);
+                var clientedto = cliente.ToOriginal();
+                await _cliente.createCliente(clientedto);
                 return RedirectToAction(nameof(Index));
             }
             return View(cliente);
@@ -83,7 +84,8 @@ namespace ABM_ProyectoMultimedia2024.Controllers
             {
                 return NotFound();
             }
-            return View(cliente);
+            var clientedto = cliente.ToDto();
+            return View(clientedto);
         }
 
         // POST: Clientes/Edit/5
@@ -91,7 +93,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("IdCliente,Nombre,Apellido1,Apellido2,Correo,Telefeno,Password")] Cliente cliente)
+        public async Task<IActionResult> Edit(int id,ClienteDTO cliente)
         {
             if (id != cliente.IdCliente)
             {
@@ -100,7 +102,8 @@ namespace ABM_ProyectoMultimedia2024.Controllers
 
             if (ModelState.IsValid)
             {
-                var result = await _cliente.updateCliente(cliente);
+                var clientedto = cliente.ToOriginal();
+                var result = await _cliente.updateCliente(clientedto);
 
                 if (result) // Si la actualización fue exitosa
                 {
