@@ -8,6 +8,7 @@ using Microsoft.EntityFrameworkCore;
 using ABM_ProyectoMultimedia2024.Models.Contexts;
 using ABM_ProyectoMultimedia2024.Models.Tables;
 using ABM_ProyectoMultimedia2024.Services.Interfaces;
+using ABM_ProyectoMultimedia2024.Models.DTOs;
 
 namespace ABM_ProyectoMultimedia2024.Controllers
 {
@@ -59,12 +60,12 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("IdPedido,FechaPedido,Total,Descripcion,IdCliente")] Pedido pedido)
+        public async Task<IActionResult> Create(PedidoDTO pedido)
         {
             if (ModelState.IsValid)
             {
-               
-                await _pedido.createPedido(pedido);
+               var pedidodto = pedido.ToOriginal();
+                await _pedido.createPedido(pedidodto);
                 return RedirectToAction(nameof(Index));
             }
             ViewData["IdCliente"] = new SelectList(_context.Cliente, "IdCliente", "Nombre", pedido.IdCliente);
@@ -85,7 +86,8 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
             ViewData["IdCliente"] = new SelectList(_context.Cliente, "IdCliente", "Nombre", pedido.IdCliente);
-            return View(pedido);
+            var pedidodto= pedido.ToDto();
+            return View(pedidodto);
         }
 
         // POST: Pedidoes/Edit/5
@@ -93,7 +95,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("IdPedido,FechaPedido,Total,Descripcion,IdCliente")] Pedido pedido)
+        public async Task<IActionResult> Edit(int id, PedidoDTO pedido)
         {
             if (id != pedido.IdPedido)
             {
@@ -102,7 +104,8 @@ namespace ABM_ProyectoMultimedia2024.Controllers
 
             if (ModelState.IsValid)
             {
-                var result = await _pedido.updatePedido(pedido);
+                var pedidodto = pedido.ToOriginal();
+                var result = await _pedido.updatePedido(pedidodto);
 
                 if (result) // Si la actualización fue exitosa
                 {

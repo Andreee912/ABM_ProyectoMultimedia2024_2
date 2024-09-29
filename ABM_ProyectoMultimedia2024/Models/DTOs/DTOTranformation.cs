@@ -125,6 +125,33 @@ namespace ABM_ProyectoMultimedia2024.Models.DTOs
 
             };
         }
+
+        public static Pedido ToOriginal(this PedidoDTO dto)
+        {
+            return new()
+            {
+                IdPedido= dto.IdPedido,
+                FechaPedido= dto.FechaPedido,
+                Total= dto.Total,
+                Descripcion= dto.Descripcion,
+                IdCliente= dto.IdCliente
+
+
+            };
+        }
+
+        public static PedidoDTO ToDto(this Pedido original)
+        {
+            return new()
+            {
+                IdPedido= original.IdPedido,
+                FechaPedido=original.FechaPedido,
+                Total= original.Total,
+                Descripcion= original.Descripcion,
+                IdCliente= original.IdCliente
+
+            };
+        }
     }
 }
 
