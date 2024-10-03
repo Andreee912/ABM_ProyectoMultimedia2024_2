@@ -5,7 +5,7 @@
 }
 
 <h1>Peliculas</h1>
-<link rel="stylesheet" href="~/css/Tablas.css">
+
 <p>
     <a asp-action="Create"class="Crear">Create New</a>
 </p>
@@ -21,7 +21,7 @@
         <li><a class="dropdown-item" href="#"></a></li>
     </ul>
 </li>
-<table class="table">
+<table class="table" id="mitabla">
     <thead>
         <tr>
             <th>
@@ -93,17 +93,22 @@
 
                 </td>
             <td>
-                <a asp-action="Edit" asp-route-id="@item.IdPelicula"class="Editar">Edit</a> 
-               
-               
+                    <a asp-action="Edit" asp-route-id="@item.IdPelicula" class="btn btn-primary btn-sm">Editar</a>
+                    <a asp-action="Details" asp-route-id="@item.IdPelicula" class="btn btn-warning btn-sm">Detalles</a>
+                    <a asp-action="Delete" asp-route-id="@item.IdPelicula" class="btn btn-danger btn-sm">Eliminar</a>
             </td>
-            <td>
-                    <a asp-action="Details" asp-route-id="@item.IdPelicula" class="Detalle">Details</a>
-            </td>
-            <td>
-                    <a asp-action="Delete" asp-route-id="@item.IdPelicula" class="Borrar">Delete</a>
-            </td>
+           
         </tr>
 }
     </tbody>
 </table>
+@section Scripts
+{
+    <script>
+        $(document).ready(function () {
+            new DataTable('#mitabla');
+        });
+        
+    </script>
+    
+}
