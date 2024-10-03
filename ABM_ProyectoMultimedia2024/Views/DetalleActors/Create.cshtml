@@ -13,21 +13,21 @@
        
             
             <div class="form-group">
-                <label asp-for="IdPelicula" class="control-label"></label>
-                <select asp-for="IdPelicula" class ="form-control from-select" asp-items="ViewBag.IdPelicula"></select>
+                <label asp-for="IdPelicula" class="control-label">Pelicula</label>
+                <select asp-for="IdPelicula" class ="form-control form-select" asp-items="ViewBag.IdPelicula"></select>
             </div>
         </div>
         <div class="col-md-4">
 
             <div class="form-group">
-                <label asp-for="IdActor" class="control-label"></label>
+                <label asp-for="IdActor" class="control-label">Actor</label>
                 <select asp-for="IdActor" class="form-control form-select" asp-items="ViewBag.IdActor"></select>
             </div>
             </div>
         <div class="row mt-4    text-end">
             <div class="col-12">
-                <input type="submit" value="Create" class="btn btn-success" />
-                <a class="btn btn-primary" asp-action="Index">Back to List</a>
+                <input type="submit" value="Crear" class="btn btn-success" />
+                <a class="btn btn-primary" asp-action="Index">Volver</a>
             </div>
             </div>
         
