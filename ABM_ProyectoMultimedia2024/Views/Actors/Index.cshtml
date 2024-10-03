@@ -5,11 +5,11 @@
 }
 
 <h1>Actores</h1>
-<link rel="stylesheet" href="~/css/Tablas.css">
+
 <p>
-    <a asp-action="Create"class="Crear">Create New</a>
+    <a asp-action="Create" class="btn btn-success">Create New</a>
 </p>
-<table class="table">
+<table class="table" id="tablaActores">
     <thead>
         <tr>
             <th>
@@ -44,11 +44,23 @@
                     }
                 </td>
             <td>
-                <a asp-action="Edit" asp-route-id="@item.IdActor"class="Editar">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.IdActor"class="Detalle">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.IdActor"class="Borrar">Delete</a>
+                <div class="text-end">
+                    <a asp-action="Edit" asp-route-id="@item.IdActor" class="btn btn-primary btn-sm">Editar</a>
+                    <a asp-action="Details" asp-route-id="@item.IdActor" class="btn btn-warning btn-sm">Detalles</a>
+                    <a asp-action="Delete" asp-route-id="@item.IdActor" class="btn btn-danger btn-sm">Eliminar</a>
+                    </div>
             </td>
         </tr>
 }
     </tbody>
 </table>
+@section Scripts
+{
+    <script>
+        $(document).ready(function () {
+            new DataTable('#tablaActores');
+        });
+
+    </script>
+
+}

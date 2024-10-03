@@ -3,13 +3,13 @@
 @{
     ViewData["Title"] = "Detalle Actor";
 }
-<link rel="stylesheet" href="~/css/Tablas.css">
+
 <h1>Detalle Actor</h1>
 <li><a class="nav-link" asp-controller="Peliculas" asp-action="Index"><b>Peliculas</b></a></li>
 <p>
-    <a asp-action="Create"class="Crear">Create New</a>
+    <a asp-action="Create" class="btn btn-success">Create New</a>
 </p>
-<table class="table">
+<table class="table" id="tablaDetalleActor">
     <thead>
         <tr>
             <th>
@@ -31,11 +31,23 @@
                 @Html.DisplayFor(modelItem => item.IdPeliculaNavigation.Titulo)
             </td>
             <td>
-                <a asp-action="Edit" asp-route-id="@item.IdDetalleActor"class="Editar">Edit</a> 
-                <a asp-action="Details" asp-route-id="@item.IdDetalleActor"class="Detalle">Details</a> 
-                <a asp-action="Delete" asp-route-id="@item.IdDetalleActor"class="Borrar">Delete</a>
+                <div class="text-end">
+                    <a asp-action="Edit" asp-route-id="@item.IdDetalleActor" class="btn btn-primary btn-sm">Editar</a>
+                    <a asp-action="Details" asp-route-id="@item.IdDetalleActor" class="btn btn-warning btn-sm">Detalles</a>
+                    <a asp-action="Delete" asp-route-id="@item.IdDetalleActor" class="btn btn-danger btn-sm">Borrar</a>
+                    </div>
             </td>
         </tr>
 }
     </tbody>
 </table>
+@section Scripts
+{
+    <script>
+        $(document).ready(function () {
+            new DataTable('#tablaDetalleActor');
+        });
+
+    </script>
+
+}

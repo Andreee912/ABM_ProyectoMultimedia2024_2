@@ -7,7 +7,7 @@
 <h1>Peliculas</h1>
 
 <p>
-    <a asp-action="Create"class="Crear">Create New</a>
+    <a asp-action="Create" class="btn btn-success">Crear nueva Pelicula</a>
 </p>
 <li class="nav-item dropdown">
     <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -21,7 +21,7 @@
         <li><a class="dropdown-item" href="#"></a></li>
     </ul>
 </li>
-<table class="table" id="mitabla">
+<table class="table" id="tablapelicula">
     <thead>
         <tr>
             <th>
@@ -93,9 +93,11 @@
 
                 </td>
             <td>
+                    <div class=" text-end">
                     <a asp-action="Edit" asp-route-id="@item.IdPelicula" class="btn btn-primary btn-sm">Editar</a>
                     <a asp-action="Details" asp-route-id="@item.IdPelicula" class="btn btn-warning btn-sm">Detalles</a>
                     <a asp-action="Delete" asp-route-id="@item.IdPelicula" class="btn btn-danger btn-sm">Eliminar</a>
+                    </div>
             </td>
            
         </tr>
@@ -106,7 +108,7 @@
 {
     <script>
         $(document).ready(function () {
-            new DataTable('#mitabla');
+            new DataTable('#tablapelicula');
         });
         
     </script>
