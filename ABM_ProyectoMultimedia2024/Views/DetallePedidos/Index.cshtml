@@ -7,7 +7,7 @@
 <h1>Detalles Pedidos</h1>
 
 <p>
-    <a asp-action="Create" class="btn btn-success">Create New</a>
+    <a asp-action="Create" class="btn btn-success">Crear nueva relacion Pelicula-Pedido</a>
 </p>
 <table class="table" id="tablaDetallePedido">
     <thead>
@@ -31,8 +31,8 @@
                 @Html.DisplayFor(modelItem => item.IdPeliculaNavigation.Titulo)
             </td>
             <td>
-                    <a asp-action="Edit" asp-route-id="@item.IdDetallePedido" class="btn btn-primary btn-sm">Editar</a> |
-                    <a asp-action="Details" asp-route-id="@item.IdDetallePedido" class="btn btn-warning btn-sm">Detalles</a> |
+                    <a asp-action="Edit" asp-route-id="@item.IdDetallePedido" class="btn btn-primary btn-sm">Editar</a> 
+                    <a asp-action="Details" asp-route-id="@item.IdDetallePedido" class="btn btn-warning btn-sm">Detalles</a> 
                     <a asp-action="Delete" asp-route-id="@item.IdDetallePedido" class="btn btn-danger btn-sm">Eliminar</a>
             </td>
         </tr>
