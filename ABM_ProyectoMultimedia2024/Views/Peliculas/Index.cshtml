@@ -9,7 +9,7 @@
 <p>
     <a asp-action="Create" class="btn btn-success">Crear nueva Pelicula</a>
 </p>
-<li class="nav-item dropdown">
+<div class="nav-item dropdown">
     <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
         Tablas
     </a>
@@ -20,7 +20,7 @@
         
         <li><a class="dropdown-item" href="#"></a></li>
     </ul>
-</li>
+</div>
 <table class="table" id="tablapelicula">
     <thead>
         <tr>
@@ -28,7 +28,7 @@
                 @Html.DisplayNameFor(model => model.Titulo)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Agno)
+                Año
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.Duracion)
@@ -108,7 +108,25 @@
 {
     <script>
         $(document).ready(function () {
-            new DataTable('#tablapelicula');
+            new DataTable('#tablapelicula', {
+                language: {
+                    "processing": "Procesando...",
+                    "search": "Buscar:",
+                    "lengthMenu": "Mostrar _MENU_ registros",
+                    "info": "Mostrando _START_ a _END_ de _TOTAL_ registros",
+                    "infoEmpty": "Mostrando 0 a 0 de 0 registros",
+                    "infoFiltered": "(filtrado de _MAX_ registros en total)",
+                    "loadingRecords": "Cargando...",
+                    "zeroRecords": "No se encontraron registros coincidentes",
+                    "emptyTable": "No hay datos disponibles en la tabla",
+                    "paginate": {
+                        "first": "Primero",
+                        "previous": "Anterior",
+                        "next": "Siguiente",
+                        "last": "Último"
+                    }
+                }
+            });
         });
         
     </script>
