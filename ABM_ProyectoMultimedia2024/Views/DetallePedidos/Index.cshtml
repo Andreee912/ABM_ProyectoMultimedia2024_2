@@ -6,17 +6,17 @@
 
 <h1>Detalles Pedidos</h1>
 
-<p>
+<p class="text-end">
     <a asp-action="Create" class="btn btn-success">Crear nueva relacion Pelicula-Pedido</a>
 </p>
 <table class="table" id="tablaDetallePedido">
     <thead>
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.IdPedidoNavigation)
+                Numero del Pedido
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.IdPeliculaNavigation)
+                Nombre de Pelicula
             </th>
             <th></th>
         </tr>

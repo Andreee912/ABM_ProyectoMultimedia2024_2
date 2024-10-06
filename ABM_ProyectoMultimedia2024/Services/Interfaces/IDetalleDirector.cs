@@ -12,5 +12,7 @@ namespace ABM_ProyectoMultimedia2024.Services.Interfaces
         Task<bool> updateDetalleDirector(DetalleDirector DetalleDirector);
 
         Task<bool> DeleteDetalleDirectorAsync(int id);
+        Task<List<Director>> GetDirectoresAsync();
+        Task<List<Pelicula>> GetPeliculasAsync();
     }
 }

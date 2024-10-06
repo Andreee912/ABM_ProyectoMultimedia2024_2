@@ -12,5 +12,10 @@ namespace ABM_ProyectoMultimedia2024.Services.Interfaces
         Task<bool> updatePedido(Pedido Pedido);
 
         Task<bool> DeletePedidoAsync(int id);
+
+        Task<List<Cliente>> GetClientesAsync();
+        
+        
+
     }
 }

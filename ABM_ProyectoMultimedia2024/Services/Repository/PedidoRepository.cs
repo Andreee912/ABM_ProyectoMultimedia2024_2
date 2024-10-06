@@ -69,6 +69,10 @@ namespace ABM_ProyectoMultimedia2024.Services.Repository
                 return false;  // Retorna false en caso de error, como conflictos de concurrencia.
             }
         }
-        
+        public async Task<List<Cliente>> GetClientesAsync()
+        {
+            return await _context.Cliente.ToListAsync();
+        }
+
     }
 }

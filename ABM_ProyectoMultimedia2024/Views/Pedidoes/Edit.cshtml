@@ -11,11 +11,11 @@
 <form asp-action="Edit">
     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 <div class="row">
-    <div class="col-md-4">
+        <div class="col-md-4 mt-4">
         
             <input type="hidden" asp-for="IdPedido" />
             <div class="form-group">
-                <label asp-for="FechaPedido" class="control-label"></label>
+                <label asp-for="FechaPedido" class="control-label">Fecha de pedido</label>
                 <input asp-for="FechaPedido" class="form-control" />
                 <span asp-validation-for="FechaPedido" class="text-danger"></span>
             </div>
@@ -33,7 +33,9 @@
                 <input asp-for="Descripcion" class="form-control" />
                 <span asp-validation-for="Descripcion" class="text-danger"></span>
             </div>
+            </div>
         </div>
+    <div class="row">
         <center>
             <div class="col-md-4 mt-4">
                 <div class="form-group">

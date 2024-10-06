@@ -20,7 +20,7 @@
         </div>
      <div class="col-md-4">
             <div class="form-group">
-                <label asp-for="IdPedido" class="control-label">Numero Pedido</label>
+                <label asp-for="IdPedido" class="control-label">Numero del Pedido</label>
                 <select asp-for="IdPedido" class="form-control form-select" asp-items="ViewBag.IdPedido"></select>
                 <span asp-validation-for="IdPedido" class="text-danger"></span>
             </div>
@@ -28,7 +28,7 @@
     </div>
     <div class="row mt-4  text-end">
         <div class="col-12">
-                <input type="submit" value="Guardad" class="btn btn-success" />
+                <input type="submit" value="Guardar" class="btn btn-success" />
             <a class="btn btn-primary" asp-action="Index">Volver</a>
             </div>
     </div>

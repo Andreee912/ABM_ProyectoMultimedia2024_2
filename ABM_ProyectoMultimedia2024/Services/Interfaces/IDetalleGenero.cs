@@ -12,5 +12,7 @@ namespace ABM_ProyectoMultimedia2024.Services.Interfaces
         Task<bool> updateDetalleGenero(DetalleGenero DetalleGenero);
 
         Task<bool> DeleteDetalleGeneroAsync(int id);
+        Task<List<Genero>> GetGenerosAsync();
+        Task<List<Pelicula>> GetPeliculasAsync();
     }
 }

@@ -49,10 +49,14 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         }
 
         // GET: DetalleGeneros/Create
-        public IActionResult Create()
+        public async Task<IActionResult> Create()
         {
-            ViewData["IdGenero"] = new SelectList(_context.Genero, "IdGenero", "NombreGenero");
-            ViewData["IdPelicula"] = new SelectList(_context.Pelicula, "IdPelicula", "Titulo");
+            var generos = await _detalleGenero.GetGenerosAsync();
+            var peliculas = await _detalleGenero.GetPeliculasAsync();
+
+            ViewData["IdGenero"] = new SelectList(generos, "IdGenero", "NombreGenero");
+            ViewData["IdPelicula"] = new SelectList(peliculas, "IdPelicula", "Titulo");
+
             return View();
         }
 
@@ -68,8 +72,12 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 await _detalleGenero.createDetalleGenero(detalleGenero);
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["IdGenero"] = new SelectList(_context.Genero, "IdGenero", "NombreGenero", detalleGenero.IdGenero);
-            ViewData["IdPelicula"] = new SelectList(_context.Pelicula, "IdPelicula", "Titulo", detalleGenero.IdPelicula);
+            var generos = await _detalleGenero.GetGenerosAsync();
+            var peliculas = await _detalleGenero.GetPeliculasAsync();
+
+            ViewData["IdGenero"] = new SelectList(generos, "IdGenero", "NombreGenero", detalleGenero.IdGenero);
+            ViewData["IdPelicula"] = new SelectList(peliculas, "IdPelicula", "Titulo", detalleGenero.IdPelicula);
+
             return View(detalleGenero);
         }
 
@@ -86,8 +94,12 @@ namespace ABM_ProyectoMultimedia2024.Controllers
             {
                 return NotFound();
             }
-            ViewData["IdGenero"] = new SelectList(_context.Genero, "IdGenero", "NombreGenero", detalleGenero.IdGenero);
-            ViewData["IdPelicula"] = new SelectList(_context.Pelicula, "IdPelicula", "Titulo", detalleGenero.IdPelicula);
+            var generos = await _detalleGenero.GetGenerosAsync();
+            var peliculas = await _detalleGenero.GetPeliculasAsync();
+
+            ViewData["IdGenero"] = new SelectList(generos, "IdGenero", "NombreGenero", detalleGenero.IdGenero);
+            ViewData["IdPelicula"] = new SelectList(peliculas, "IdPelicula", "Titulo", detalleGenero.IdPelicula);
+
             return View(detalleGenero);
         }
 
@@ -116,8 +128,12 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                     return NotFound();
                 }
             }
-            ViewData["IdGenero"] = new SelectList(_context.Genero, "IdGenero", "IdGenero", detalleGenero.IdGenero);
-            ViewData["IdPelicula"] = new SelectList(_context.Pelicula, "IdPelicula", "IdPelicula", detalleGenero.IdPelicula);
+            var generos = await _detalleGenero.GetGenerosAsync();
+            var peliculas = await _detalleGenero.GetPeliculasAsync();
+
+            ViewData["IdGenero"] = new SelectList(generos, "IdGenero", "NombreGenero", detalleGenero.IdGenero);
+            ViewData["IdPelicula"] = new SelectList(peliculas, "IdPelicula", "Titulo", detalleGenero.IdPelicula);
+
             return View(detalleGenero);
         }
 

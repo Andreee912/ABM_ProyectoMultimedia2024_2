@@ -6,7 +6,7 @@
 
 <h1>Pedidos</h1>
 
-<p>
+<p class="text-end">
     <a asp-action="Create" class="btn btn-success">Crear nuevo pedido</a>
 </p>
 <p>
@@ -16,7 +16,7 @@
     <thead>
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.FechaPedido)
+                Fecha de pedido
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.Total)
@@ -25,7 +25,7 @@
                 @Html.DisplayNameFor(model => model.Descripcion)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.IdClienteNavigation)
+                Nombre del cliente
             </th>
             <th></th>
         </tr>

@@ -49,9 +49,10 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         }
 
         // GET: Pedidoes/Create
-        public IActionResult Create()
+        public async Task<IActionResult> Create()
         {
-            ViewData["IdCliente"] = new SelectList(_context.Cliente, "IdCliente", "Nombre");
+            var clientes = await _pedido.GetClientesAsync();
+            ViewData["IdCliente"] = new SelectList(clientes, "IdCliente", "Nombre");
             return View();
         }
 
@@ -68,7 +69,8 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 await _pedido.createPedido(pedidodto);
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["IdCliente"] = new SelectList(_context.Cliente, "IdCliente", "Nombre", pedido.IdCliente);
+            var clientes = await _pedido.GetClientesAsync();
+            ViewData["IdCliente"] = new SelectList(clientes, "IdCliente", "Nombre", pedido.IdCliente);
             return View(pedido);
         }
 
@@ -85,7 +87,10 @@ namespace ABM_ProyectoMultimedia2024.Controllers
             {
                 return NotFound();
             }
-            ViewData["IdCliente"] = new SelectList(_context.Cliente, "IdCliente", "Nombre", pedido.IdCliente);
+
+            var clientes = await _pedido.GetClientesAsync();
+            ViewData["IdCliente"] = new SelectList(clientes, "IdCliente", "Nombre", pedido.IdCliente);
+
             var pedidodto= pedido.ToDto();
             return View(pedidodto);
         }
@@ -116,7 +121,9 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                     return NotFound();
                 }
             }
-            ViewData["IdCliente"] = new SelectList(_context.Cliente, "IdCliente", "Nombre", pedido.IdCliente);
+
+            var clientes = await _pedido.GetClientesAsync();
+            ViewData["IdCliente"] = new SelectList(clientes, "IdCliente", "Nombre", pedido.IdCliente);
             return View(pedido);
         }
 

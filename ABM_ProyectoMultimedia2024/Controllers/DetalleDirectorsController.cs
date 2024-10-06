@@ -52,10 +52,14 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         }
 
         // GET: DetalleDirectors/Create
-        public IActionResult Create()
+        public async Task<IActionResult> Create()
         {
-            ViewData["IdDirector"] = new SelectList(_context.Director, "IdDirector", "Nombre");
-            ViewData["IdPelicula"] = new SelectList(_context.Pelicula, "IdPelicula", "Titulo");
+            var directores = await _detalleDirector.GetDirectoresAsync();
+            var peliculas = await _detalleDirector.GetPeliculasAsync();
+
+            ViewData["IdDirector"] = new SelectList(directores, "IdDirector", "Nombre");
+            ViewData["IdPelicula"] = new SelectList(peliculas, "IdPelicula", "Titulo");
+
             return View();
         }
 
@@ -72,8 +76,12 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 await _detalleDirector.createDetalleDirector(detalleDirector);
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["IdDirector"] = new SelectList(_context.Director, "IdDirector", "Nombre", detalleDirector.IdDirector);
-            ViewData["IdPelicula"] = new SelectList(_context.Pelicula, "IdPelicula", "Titulo", detalleDirector.IdPelicula);
+            var directores = await _detalleDirector.GetDirectoresAsync();
+            var peliculas = await _detalleDirector.GetPeliculasAsync();
+
+            ViewData["IdDirector"] = new SelectList(directores, "IdDirector", "Nombre", detalleDirector.IdDirector);
+            ViewData["IdPelicula"] = new SelectList(peliculas, "IdPelicula", "Titulo", detalleDirector.IdPelicula);
+
             return View(detalleDirector);
         }
 
@@ -90,8 +98,12 @@ namespace ABM_ProyectoMultimedia2024.Controllers
             {
                 return NotFound();
             }
-            ViewData["IdDirector"] = new SelectList(_context.Director, "IdDirector", "Nombre", detalleDirector.IdDirector);
-            ViewData["IdPelicula"] = new SelectList(_context.Pelicula, "IdPelicula", "Titulo", detalleDirector.IdPelicula);
+            var directores = await _detalleDirector.GetDirectoresAsync();
+            var peliculas = await _detalleDirector.GetPeliculasAsync();
+
+            ViewData["IdDirector"] = new SelectList(directores, "IdDirector", "Nombre", detalleDirector.IdDirector);
+            ViewData["IdPelicula"] = new SelectList(peliculas, "IdPelicula", "Titulo", detalleDirector.IdPelicula);
+
             return View(detalleDirector);
         }
 
@@ -120,8 +132,12 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                     return NotFound();
                 }
             }
-            ViewData["IdDirector"] = new SelectList(_context.Director, "IdDirector", "Nombre", detalleDirector.IdDirector);
-            ViewData["IdPelicula"] = new SelectList(_context.Pelicula, "IdPelicula", "Titulo", detalleDirector.IdPelicula);
+            var directores = await _detalleDirector.GetDirectoresAsync();
+            var peliculas = await _detalleDirector.GetPeliculasAsync();
+
+            ViewData["IdDirector"] = new SelectList(directores, "IdDirector", "Nombre", detalleDirector.IdDirector);
+            ViewData["IdPelicula"] = new SelectList(peliculas, "IdPelicula", "Titulo", detalleDirector.IdPelicula);
+
             return View(detalleDirector);
         }
 

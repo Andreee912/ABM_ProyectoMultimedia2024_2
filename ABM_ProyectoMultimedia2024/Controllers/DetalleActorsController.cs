@@ -48,10 +48,14 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         }
 
         // GET: DetalleActors/Create
-        public IActionResult Create()
+        public async Task<IActionResult> Create()
         {
-            ViewData["IdActor"] = new SelectList(_context.Actor, "IdActor", "Nombre");
-            ViewData["IdPelicula"] = new SelectList(_context.Pelicula, "IdPelicula", "Titulo");
+            var actores = await _DetalleActor.GetActoresAsync();
+            var peliculas = await _DetalleActor.GetPeliculasAsync();
+
+            ViewData["IdActor"] = new SelectList(actores, "IdActor", "Nombre");
+            ViewData["IdPelicula"] = new SelectList(peliculas, "IdPelicula", "Titulo");
+
             return View();
         }
 
@@ -67,8 +71,12 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 await _DetalleActor.createDetalleActor(detalleActor);
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["IdActor"] = new SelectList(_context.Actor, "IdActor", "Nombre", detalleActor.IdActor);
-            ViewData["IdPelicula"] = new SelectList(_context.Pelicula, "IdPelicula", "Titulo", detalleActor.IdPelicula);
+            var actores = await _DetalleActor.GetActoresAsync();
+            var peliculas = await _DetalleActor.GetPeliculasAsync();
+
+            ViewData["IdActor"] = new SelectList(actores, "IdActor", "Nombre", detalleActor.IdActor);
+            ViewData["IdPelicula"] = new SelectList(peliculas, "IdPelicula", "Titulo", detalleActor.IdPelicula);
+
             return View(detalleActor);
         }
 
@@ -85,8 +93,12 @@ namespace ABM_ProyectoMultimedia2024.Controllers
             {
                 return NotFound();
             }
-            ViewData["IdActor"] = new SelectList(_context.Actor, "IdActor", "Nombre", detalleActor.IdActor);
-            ViewData["IdPelicula"] = new SelectList(_context.Pelicula, "IdPelicula", "Titulo", detalleActor.IdPelicula);
+            var actores = await _DetalleActor.GetActoresAsync();
+            var peliculas = await _DetalleActor.GetPeliculasAsync();
+
+            ViewData["IdActor"] = new SelectList(actores, "IdActor", "Nombre", detalleActor.IdActor);
+            ViewData["IdPelicula"] = new SelectList(peliculas, "IdPelicula", "Titulo", detalleActor.IdPelicula);
+
             return View(detalleActor);
         }
 
@@ -116,8 +128,12 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 }
                 
             }
-            ViewData["IdActor"] = new SelectList(_context.Actor, "IdActor", "Nombre", detalleActor.IdActor);
-            ViewData["IdPelicula"] = new SelectList(_context.Pelicula, "IdPelicula", "Titulo", detalleActor.IdPelicula);
+            var actores = await _DetalleActor.GetActoresAsync();
+            var peliculas = await _DetalleActor.GetPeliculasAsync();
+
+            ViewData["IdActor"] = new SelectList(actores, "IdActor", "Nombre", detalleActor.IdActor);
+            ViewData["IdPelicula"] = new SelectList(peliculas, "IdPelicula", "Titulo", detalleActor.IdPelicula);
+
             return View(detalleActor);
         }
 
