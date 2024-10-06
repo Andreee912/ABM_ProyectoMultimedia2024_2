@@ -12,5 +12,7 @@ namespace ABM_ProyectoMultimedia2024.Services.Interfaces
         Task<bool> updateCliente(Cliente Cliente);
 
         Task<bool> DeleteClienteAsync(int id);
+
+        Task<bool> ClienteExistsAsync(int id);
     }
 }

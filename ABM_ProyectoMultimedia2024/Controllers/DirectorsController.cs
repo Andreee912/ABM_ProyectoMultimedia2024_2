@@ -150,9 +150,9 @@ namespace ABM_ProyectoMultimedia2024.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        private bool DirectorExists(int id)
+        private async Task<bool> DirectorExists(int id)
         {
-            return _context.Director.Any(e => e.IdDirector == id);
+            return await _Director.DirectorExistsAsync(id);
         }
     }
 }

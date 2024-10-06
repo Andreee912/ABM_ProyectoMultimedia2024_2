@@ -81,5 +81,9 @@ namespace ABM_ProyectoMultimedia2024.Services.Repository
                 return false;  // Retorna false en caso de error, como conflictos de concurrencia.
             }
         }
+        public async Task<bool> PeliculaExistsAsync(int id)
+        {
+            return await _context.Pelicula.AnyAsync(e => e.IdPelicula == id);
+        }
     }
 }

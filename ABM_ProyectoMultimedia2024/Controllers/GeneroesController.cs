@@ -149,9 +149,9 @@ namespace ABM_ProyectoMultimedia2024.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        private bool GeneroExists(int id)
+        private async Task<bool> GeneroExists(int id)
         {
-            return _context.Genero.Any(e => e.IdGenero == id);
+            return await _Genero.GeneroExistsAsync(id);
         }
     }
 }

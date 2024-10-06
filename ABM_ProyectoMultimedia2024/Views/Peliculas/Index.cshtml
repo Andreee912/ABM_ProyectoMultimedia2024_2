@@ -9,17 +9,17 @@
 <p class="text-end">
     <a asp-action="Create" class="btn btn-success ">Crear nueva Pelicula</a>
 </p>
-<div class="nav-item dropdown">
-    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-        Tablas
-    </a>
-    <ul class="dropdown-menu">
-        <li><a class="nav-link" asp-controller="DetalleDirectors" asp-action="Index"><b>Detalles Director</b></a></li>
-        <li><a class="nav-link" asp-controller="DetalleActors" asp-action="Index"><b>Detalles Actor</b></a></li>
-        <li><a class="nav-link" asp-controller="DetalleGeneros" asp-action="Index"><b>Detalles Generos</b></a></li>
-        
-        <li><a class="dropdown-item" href="#"></a></li>
-    </ul>
+<div class=" col-xs-6 dropdown">
+    <div class="btn-group dropend">
+        <button type="button" class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+            Tablas
+        </button>
+        <ul class="dropdown-menu">
+            <li><a class="nav-link" asp-controller="DetalleDirectors" asp-action="Index"><b>Detalles Director</b></a></li>
+            <li><a class="nav-link" asp-controller="DetalleActors" asp-action="Index"><b>Detalles Actor</b></a></li>
+            <li><a class="nav-link" asp-controller="DetalleGeneros" asp-action="Index"><b>Detalles Generos</b></a></li>
+        </ul>
+    </div>
 </div>
 <table class="table" id="tablapelicula">
     <thead>

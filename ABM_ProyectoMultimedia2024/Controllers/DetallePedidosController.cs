@@ -153,9 +153,9 @@ namespace ABM_ProyectoMultimedia2024.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        private bool DetallePedidoExists(int id)
+        private async Task<bool> DetallePedidoExists(int id)
         {
-            return _context.DetallePedido.Any(e => e.IdDetallePedido == id);
+            return await _detallePedidos.DetallePedidoExistsAsync(id);
         }
     }
 }

@@ -74,5 +74,10 @@ namespace ABM_ProyectoMultimedia2024.Services.Repository
             return await _context.Cliente.ToListAsync();
         }
 
+        public async Task<bool> PedidoExistsAsync(int id)
+        {
+            return await _context.Pedido.AnyAsync(e => e.IdPedido == id);
+        }
+
     }
 }

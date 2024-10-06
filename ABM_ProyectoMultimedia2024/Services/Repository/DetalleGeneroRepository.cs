@@ -74,5 +74,9 @@ namespace ABM_ProyectoMultimedia2024.Services.Repository
         {
             return await _context.Pelicula.ToListAsync();
         }
+        public async Task<bool> DetalleGeneroExistsAsync(int id)
+        {
+            return await _context.DetalleGenero.AnyAsync(e => e.IdDetalleGenero == id);
+        }
     }
 }
