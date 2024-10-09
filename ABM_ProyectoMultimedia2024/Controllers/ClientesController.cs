@@ -14,12 +14,12 @@ namespace ABM_ProyectoMultimedia2024.Controllers
 {
     public class ClientesController : Controller
     {
-        private readonly SuperCineContext _context;
+        
         private readonly ICliente _cliente;
 
-        public ClientesController(SuperCineContext context, ICliente cliente)
+        public ClientesController(ICliente cliente)
         {
-            _context = context;
+            
             _cliente = cliente;
         }
 

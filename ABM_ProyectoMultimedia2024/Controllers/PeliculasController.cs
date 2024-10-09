@@ -14,12 +14,12 @@ namespace ABM_ProyectoMultimedia2024.Controllers
 {
     public class PeliculasController : Controller
     {
-        private readonly SuperCineContext _context;
+        
         private readonly IPelicula _Pelicula;
 
-        public PeliculasController(SuperCineContext context, IPelicula pelicula)
+        public PeliculasController( IPelicula pelicula)
         {
-            _context = context;
+            
             _Pelicula = pelicula;
         }
 

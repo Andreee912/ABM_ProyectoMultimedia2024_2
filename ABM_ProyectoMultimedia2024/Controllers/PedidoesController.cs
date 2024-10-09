@@ -14,12 +14,12 @@ namespace ABM_ProyectoMultimedia2024.Controllers
 {
     public class PedidoesController : Controller
     {
-        private readonly SuperCineContext _context;
+        
         private readonly IPedido _pedido;
 
-        public PedidoesController(SuperCineContext context, IPedido pedido)
+        public PedidoesController(IPedido pedido)
         {
-            _context = context;
+            
             _pedido = pedido;
         }
 

@@ -19,7 +19,7 @@
                 <span asp-validation-for="Titulo" class="text-danger"></span>
             </div>
     </div>
-        <div class="col-md-5">
+        <div class="col-md-4">
             
             <div class="form-group">
                 <label asp-for="Link" class="control-label"></label>
@@ -27,12 +27,12 @@
                 <span asp-validation-for="Link" class="text-danger"></span>
             </div>
         </div>
-        <div class="col-md-3">
+        <div class="col-md-4">
             <div class="form-group">
                 <label asp-for="Precio" class="control-label"></label>
-                <div class="col-md-5">
+                
                     <input asp-for="Precio" class="form-control" />
-                </div>
+                
                 <span asp-validation-for="Precio" class="text-danger"></span>
             </div>
 
@@ -48,7 +48,7 @@
             </div>
         </div>
         
-        <div class="col-md-3">
+        <div class="col-md-4">
             <div class="form-group">
                 <label asp-for="Imagen" class="control-label"></label>
                 <input asp-for="Imagen" class="form-control" />
@@ -56,31 +56,33 @@
             </div>
         </div>
         
-        <div class="col-md-2">
+        <div class="col-md-4">
             <div class="form-group">
                 <label asp-for="Duracion" class="control-label"></label>
-                <div class="col-md-10">
+                
                     <input asp-for="Duracion" class="form-control" />
-                </div>
+                
                 <span asp-validation-for="Duracion" class="text-danger"></span>
             </div>
         </div>
-        <div class="col-md-3">
+        <div class="row  mt-4 justify-content-center">
+        <div class="col-md-4 text-center">
             <div class="form-group">
                 <label asp-for="Agno" class="control-label">Año</label>
-                <div class="col-md-7">
+                
                     <input asp-for="Agno" class="form-control" />
-                </div>
+                
                 <span asp-validation-for="Agno" class="text-danger"></span>
             </div>
         </div>
-        
+        </div>
     </div>
     
     <div class="row mt-4    text-end">
                 <div class="col-12">
+            <a class="btn btn-primary" asp-action="Index">Volver</a>
             <input type="submit" value="Crear" class="btn btn-success" />
-                <a class="btn btn-primary" asp-action="Index">Volver</a>
+                
                 </div>
             </div>
         

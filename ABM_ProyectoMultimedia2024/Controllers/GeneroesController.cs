@@ -15,12 +15,12 @@ namespace ABM_ProyectoMultimedia2024.Controllers
 {
     public class GeneroesController : Controller
     {
-        private readonly SuperCineContext _context;
+        
         private readonly IGenero _Genero;
 
-        public GeneroesController(SuperCineContext context, IGenero genero)
+        public GeneroesController(IGenero genero)
         {
-            _context = context;
+            
             _Genero = genero;
         }
 

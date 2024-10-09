@@ -15,12 +15,12 @@ namespace ABM_ProyectoMultimedia2024.Controllers
 {
     public class ActorsController : Controller
     {
-        private readonly SuperCineContext _context;
+        
         private readonly IActor _Actor;
 
-        public ActorsController(SuperCineContext context, IActor actor)
+        public ActorsController(IActor actor)
         {
-            _context = context;
+            
             _Actor = actor;
         }
 

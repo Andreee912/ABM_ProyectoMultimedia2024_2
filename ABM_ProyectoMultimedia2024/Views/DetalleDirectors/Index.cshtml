@@ -3,11 +3,16 @@
 @{
     ViewData["Title"] = "Detalle Director";
 }
-<h1>Relacion Pelicula-Director</h1>
-<div><a class="btn btn-primary" asp-controller="Peliculas" asp-action="Index"><b>Peliculas</b></a></div>
-<p class="text-end">
+<div class="row">
+    <div class="col">
+    <h1>Relacion Pelicula-Director</h1>
+    </div>
+    <div class="col-auto ms-auto">
+    <a class="btn btn-primary btn-lg" asp-controller="Peliculas" asp-action="Index"><b>Peliculas</b></a>
     <a asp-action="Create" class="btn btn-success btn-lg">Crear nueva relacion Pelicula-Director</a>
-</p>
+
+</div>
+</div>
 <table class="table" id="tablaDetalleDirector">
     <thead>
         <tr>

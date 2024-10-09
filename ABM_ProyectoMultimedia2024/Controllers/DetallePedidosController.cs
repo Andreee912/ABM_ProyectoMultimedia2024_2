@@ -13,12 +13,12 @@ namespace ABM_ProyectoMultimedia2024.Controllers
 {
     public class DetallePedidosController : Controller
     {
-        private readonly SuperCineContext _context;
+        
         private readonly IDetallePedidos _detallePedidos;
 
-        public DetallePedidosController(SuperCineContext context, IDetallePedidos detallePedidos)
+        public DetallePedidosController(IDetallePedidos detallePedidos)
         {
-            _context = context;
+            
             _detallePedidos = detallePedidos;
         }
 

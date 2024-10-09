@@ -14,12 +14,12 @@ namespace ABM_ProyectoMultimedia2024.Controllers
 {
     public class DirectorsController : Controller
     {
-        private readonly SuperCineContext _context;
+        
         private readonly IDirector _Director;
 
-        public DirectorsController(SuperCineContext context, IDirector director)
+        public DirectorsController(IDirector director)
         {
-            _context = context;
+            
             _Director = director;
         }
 
