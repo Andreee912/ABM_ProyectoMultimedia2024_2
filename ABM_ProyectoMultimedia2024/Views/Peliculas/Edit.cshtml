@@ -10,7 +10,7 @@
  <div asp-validation-summary="ModelOnly" class="text-danger"></div>
     <div class="row mt-4">
 
-        <div class="col-md-4    ">
+        <div class="col-md-4 ">
             <input type="hidden" asp-for="IdPelicula" />
             <div class="form-group">
                 <label asp-for="Titulo" class="control-label"></label>
@@ -18,7 +18,7 @@
                 <span asp-validation-for="Titulo" class="text-danger"></span>
             </div>
         </div>
-        <div class="col-md-4">
+        <div class="col-md-5">
 
             <div class="form-group">
                 <label asp-for="Link" class="control-label"></label>
@@ -26,23 +26,15 @@
                 <span asp-validation-for="Link" class="text-danger"></span>
             </div>
         </div>
-        <div class="col-md-2">
+        <div class="col-md-3">
             <div class="form-group">
-                <label asp-for="Duracion" class="control-label"></label>
-                <div class="col-md-6">
-                    <input asp-for="Duracion" class="form-control" />
+                <label asp-for="Precio" class="control-label"></label>
+                <div class="col-md-5">
+                    <input asp-for="Precio" class="form-control" />
                 </div>
-                <span asp-validation-for="Duracion" class="text-danger"></span>
+                <span asp-validation-for="Precio" class="text-danger"></span>
             </div>
-        </div>
-        <div class="col-md-2">
-            <div class="form-group">
-                <label asp-for="Agno" class="control-label">Año</label>
-                <div class="col-md-7">
-                    <input asp-for="Agno" class="form-control" />
-                </div>
-                <span asp-validation-for="Agno" class="text-danger"></span>
-            </div>
+
         </div>
     </div>
     <div class="row  mt-4">
@@ -54,7 +46,7 @@
             </div>
         </div>
 
-        <div class="col-md-4">
+        <div class="col-md-3">
             <div class="form-group">
                 <label asp-for="Imagen" class="control-label"></label>
                 <input asp-for="Imagen" class="form-control" />
@@ -63,11 +55,20 @@
         </div>
         <div class="col-md-2">
             <div class="form-group">
-                <label asp-for="Precio" class="control-label"></label>
-                <div class="col-md-12">
-                    <input asp-for="Precio" class="form-control" />
+                <label asp-for="Duracion" class="control-label"></label>
+                <div class="col-md-10">
+                    <input asp-for="Duracion" class="form-control" />
                 </div>
-                <span asp-validation-for="Precio" class="text-danger"></span>
+                <span asp-validation-for="Duracion" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                <label asp-for="Agno" class="control-label">Año</label>
+                <div class="col-md-7">
+                    <input asp-for="Agno" class="form-control" />
+                </div>
+                <span asp-validation-for="Agno" class="text-danger"></span>
             </div>
         </div>
 

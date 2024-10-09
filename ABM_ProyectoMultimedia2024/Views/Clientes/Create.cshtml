@@ -4,7 +4,7 @@
     ViewData["Title"] = "Create";
 }
 
-<h4>Crear Nuevo cliente</h4>
+<h4>Ingrese un nuevo Cliente</h4>
 <hr />
 <form asp-action="Create">
     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
@@ -42,7 +42,7 @@
             </div>
         <div class="col-md-4 mt-4">
             <div class="form-group">
-                <label asp-for="Telefeno" class="control-label"></label>
+                <label asp-for="Telefeno" class="control-label">Contacto</label>
                 <input asp-for="Telefeno" class="form-control" />
                 <span asp-validation-for="Telefeno" class="text-danger"></span>
             </div>
