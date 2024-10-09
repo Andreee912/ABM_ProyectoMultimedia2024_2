@@ -48,10 +48,14 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         }
 
         // GET: DetallePedidos/Create
-        public IActionResult Create()
+        public async Task<IActionResult> Create()
         {
-            ViewData["IdPedido"] = new SelectList(_context.Pedido, "IdPedido", "IdPedido");
-            ViewData["IdPelicula"] = new SelectList(_context.Pelicula, "IdPelicula", "Titulo");
+            var pedidos = await _detallePedidos.GetPedidosAsync();
+            var peliculas = await _detallePedidos.GetPeliculasAsync();
+
+            ViewData["IdPedido"] = new SelectList(pedidos, "IdPedido", "IdPedido");
+            ViewData["IdPelicula"] = new SelectList(peliculas, "IdPelicula", "Titulo");
+
             return View();
         }
 
@@ -68,8 +72,12 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 await _detallePedidos.createDetallePedido(detallePedido);
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["IdPedido"] = new SelectList(_context.Pedido, "IdPedido", "IdPedido", detallePedido.IdPedido);
-            ViewData["IdPelicula"] = new SelectList(_context.Pelicula, "IdPelicula", "Titulo", detallePedido.IdPelicula);
+            var pedidos = await _detallePedidos.GetPedidosAsync();
+            var peliculas = await _detallePedidos.GetPeliculasAsync();
+
+            ViewData["IdPedido"] = new SelectList(pedidos, "IdPedido", "IdPedido", detallePedido.IdPedido);
+            ViewData["IdPelicula"] = new SelectList(peliculas, "IdPelicula", "Titulo", detallePedido.IdPelicula);
+
             return View(detallePedido);
         }
 
@@ -86,8 +94,12 @@ namespace ABM_ProyectoMultimedia2024.Controllers
             {
                 return NotFound();
             }
-            ViewData["IdPedido"] = new SelectList(_context.Pedido, "IdPedido", "IdPedido", detallePedido.IdPedido);
-            ViewData["IdPelicula"] = new SelectList(_context.Pelicula, "IdPelicula", "Titulo", detallePedido.IdPelicula);
+            var pedidos = await _detallePedidos.GetPedidosAsync();
+            var peliculas = await _detallePedidos.GetPeliculasAsync();
+
+            ViewData["IdPedido"] = new SelectList(pedidos, "IdPedido", "IdPedido", detallePedido.IdPedido);
+            ViewData["IdPelicula"] = new SelectList(peliculas, "IdPelicula", "Titulo", detallePedido.IdPelicula);
+
             return View(detallePedido);
         }
 
@@ -116,8 +128,12 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                     return NotFound();
                 }
             }
-            ViewData["IdPedido"] = new SelectList(_context.Pedido, "IdPedido", "IdPedido", detallePedido.IdPedido);
-            ViewData["IdPelicula"] = new SelectList(_context.Pelicula, "IdPelicula", "Titulo", detallePedido.IdPelicula);
+            var pedidos = await _detallePedidos.GetPedidosAsync();
+            var peliculas = await _detallePedidos.GetPeliculasAsync();
+
+            ViewData["IdPedido"] = new SelectList(pedidos, "IdPedido", "IdPedido", detallePedido.IdPedido);
+            ViewData["IdPelicula"] = new SelectList(peliculas, "IdPelicula", "Titulo", detallePedido.IdPelicula);
+
             return View(detallePedido);
         }
 

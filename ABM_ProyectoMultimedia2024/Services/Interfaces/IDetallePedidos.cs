@@ -13,6 +13,8 @@ namespace ABM_ProyectoMultimedia2024.Services.Interfaces
 
         Task<bool> DeleteDetallePedidoAsync(int id);
         Task<bool> DetallePedidoExistsAsync(int id);
+        Task<List<Pedido>> GetPedidosAsync();
+        Task<List<Pelicula>> GetPeliculasAsync();
 
     }
 }
