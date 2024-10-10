@@ -1,0 +1,145 @@
+﻿@model IEnumerable<ABM_ProyectoMultimedia2024.Models.Tables.Pelicula>
+
+@{
+    ViewData["Title"] = "Index";
+}
+<div class="row">
+
+   <div class="col-auto">
+<h1>Peliculas</h1>
+</div>
+
+    <div class="col-auto ms-auto">
+        
+        <div class="dropdown">
+            <button class="btn  btn-primary btn-lg dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+                Tablas
+            </button>
+            <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+                <li><a class="nav-link" asp-controller="DetalleDirectors" asp-action="Index"><b>Detalles Director</b></a></li>
+                <li><a class="nav-link" asp-controller="DetalleActors" asp-action="Index"><b>Detalles Actor</b></a></li>
+                <li><a class="nav-link" asp-controller="DetalleGeneros" asp-action="Index"><b>Detalles Generos</b></a></li>
+            </ul>
+        </div>
+
+    </div>
+     <div class="col-auto">
+
+        <a asp-action="Create" class="btn btn-success btn-lg">Crear nueva Pelicula</a>
+    </div>
+    
+    
+
+</div>
+<br />
+
+<table class="table" id="tablapelicula">
+    <thead>
+        <tr>
+            <th>
+                Título
+            </th>
+            <th>
+                Año
+            </th>
+            <th>
+                Duracion
+            </th>
+            <th>
+                Sinopsis
+            </th>
+            <th>
+                Precio
+            </th>
+            <th>
+                Póster
+            </th>
+            <th>
+                Link
+            </th>
+            <th style="width: 200px;">
+                Director
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Titulo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Agno)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Duracion)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Sinopsis)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Precio)
+            </td>
+            <td>
+                    <img src="~/images/@item.Imagen" alt="Imagen de @item.Titulo" style="width:100px;height:auto;" />
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Link)
+            </td>
+                <td>
+
+                    @foreach (var item2 in item.DetalleDirector)
+                    {
+                        @Html.DisplayFor(modelItem => item2.IdDirectorNavigation.Nombre) 
+                        <b></b> 
+                        @Html.DisplayFor(modelItem => item2.IdDirectorNavigation.Apellido)
+                        <ul></ul>
+                    }
+
+                        
+                       
+                        
+
+
+
+                </td>
+            <td>
+                    <div class=" text-end">
+                    <a asp-action="Edit" asp-route-id="@item.IdPelicula" class="btn btn-primary btn-sm">Editar</a>
+                        <a asp-action="Details" asp-route-id="@item.IdPelicula" class="btn btn-warning btn-sm mt-1">Detalles</a>
+                        <a asp-action="Delete" asp-route-id="@item.IdPelicula" class="btn btn-danger btn-sm mt-1">Eliminar</a>
+                    </div>
+            </td>
+           
+        </tr>
+}
+    </tbody>
+</table>
+
+
+    <script>
+        $(document).ready(function () {
+            new DataTable('#tablapelicula', {
+                language: {
+                    "processing": "Procesando...",
+                    "search": "Buscar:",
+                    "lengthMenu": "Mostrar _MENU_ registros",
+                    "info": "Mostrando _START_ a _END_ de _TOTAL_ registros",
+                    "infoEmpty": "Mostrando 0 a 0 de 0 registros",
+                    "infoFiltered": "(filtrado de _MAX_ registros en total)",
+                    "loadingRecords": "Cargando...",
+                    "zeroRecords": "No se encontraron registros coincidentes",
+                    "emptyTable": "No hay datos disponibles en la tabla",
+                    "paginate": {
+                        "first": "Primero",
+                        "previous": "Anterior",
+                        "next": "Siguiente",
+                        "last": "Último"
+                    }
+                }
+            });
+        });
+        
+    </script>
+    

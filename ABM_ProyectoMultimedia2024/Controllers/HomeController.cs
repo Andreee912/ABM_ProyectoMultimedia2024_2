@@ -23,6 +23,11 @@ namespace ABM_ProyectoMultimedia2024.Controllers
             return View();
         }
 
+        public IActionResult Mantenedores()
+        {
+            return View();
+        }
+
         public IActionResult Producto()
         {
             return View();

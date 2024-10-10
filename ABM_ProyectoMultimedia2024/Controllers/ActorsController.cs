@@ -32,6 +32,11 @@ namespace ABM_ProyectoMultimedia2024.Controllers
             var a = await _Actor.GetActorAsync();
             return View(a);
         }
+        public async Task<IActionResult> ListaActores()
+        {
+            var a = await _Actor.GetActorAsync();
+            return PartialView(a);
+        }
 
         // GET: Actors/Details/5
         public async Task<IActionResult> Details(int? id)

@@ -32,7 +32,16 @@ namespace ABM_ProyectoMultimedia2024.Controllers
             return View(a);
             //await _context.Pelicula.ToListAsync()
         }
-        
+
+        public async Task<IActionResult> ListaPeliculas()
+        {
+            var a = await _Pelicula.GetPeliculaAsync();
+
+            return PartialView(a);
+            //await _context.Pelicula.ToListAsync()
+        }
+
+
 
         // GET: Peliculas/Details/5
         public async Task<IActionResult> Details(int? id)
