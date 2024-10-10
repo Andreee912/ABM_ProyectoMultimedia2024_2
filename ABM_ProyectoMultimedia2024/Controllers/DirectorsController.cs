@@ -28,9 +28,15 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         // GET: Directors
         public async Task<IActionResult> Index()
         {
-            var a = await _Director.GetDirectorAsync();
+            var Director = await _Director.GetDirectorAsync();
 
-            return View(a);
+            return View(Director);
+        }
+        public async Task<IActionResult> ListaDirectores()
+        {
+            var Director = await _Director.GetDirectorAsync();
+
+            return PartialView(Director);
         }
 
         // GET: Directors/Details/5

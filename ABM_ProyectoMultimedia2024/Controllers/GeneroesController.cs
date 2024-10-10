@@ -28,8 +28,13 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         // GET: Generoes
         public async Task<IActionResult> Index()
         {
-            var a = await _Genero.GetGeneroAsync();
-            return View(a);
+            var generos = await _Genero.GetGeneroAsync();
+            return View(generos);
+        }
+        public async Task<IActionResult> ListaGeneros()
+        {
+            var generos = await _Genero.GetGeneroAsync();
+            return PartialView(generos);
         }
 
         // GET: Generoes/Details/5
