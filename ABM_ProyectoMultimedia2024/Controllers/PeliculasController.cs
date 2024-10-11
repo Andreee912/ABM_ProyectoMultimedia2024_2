@@ -79,7 +79,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
             {
                 var peliculadto = pelicula.ToOriginal();
                 await _Pelicula.createPelicula(peliculadto);
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction("Mantenedores", "Home");
             }
             return View(pelicula);
         }
@@ -120,7 +120,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
 
                 if (result) // Si la actualización fue exitosa
                 {
-                    return RedirectToAction(nameof(Index));
+                    return RedirectToAction("Mantenedores", "Home");
                 }
                 else
                 {
@@ -159,7 +159,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            return RedirectToAction(nameof(Index));
+            return RedirectToAction("Mantenedores", "Home");
         }
 
         private async Task<bool> PeliculaExists(int id)

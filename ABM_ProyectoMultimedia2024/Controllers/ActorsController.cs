@@ -72,7 +72,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
             {
                 var actordto = actor.ToOriginal();
                 await _Actor.createActor(actordto);
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction("Mantenedores", "Home");
             }
             return View(actor);
         }
@@ -113,7 +113,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
 
                 if (result) // Si la actualización fue exitosa
                 {
-                    return RedirectToAction(nameof(Index));
+                    return RedirectToAction("Mantenedores", "Home");
                 }
                 else
                 {
@@ -152,7 +152,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            return RedirectToAction(nameof(Index));
+            return RedirectToAction("Mantenedores", "Home");
         }
 
         private async Task<bool> ActorExists(int id)

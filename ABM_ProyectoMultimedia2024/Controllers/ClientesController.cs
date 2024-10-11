@@ -28,8 +28,13 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         // GET: Clientes
         public async Task<IActionResult> Index()
         {
-            var a = await _cliente.GetClienteAsync();
-            return View(a);
+            var Cliente = await _cliente.GetClienteAsync();
+            return View(Cliente);
+        }
+        public async Task<IActionResult> ListaClientes()
+        {
+            var Cliente = await _cliente.GetClienteAsync();
+            return PartialView(Cliente);
         }
 
         // GET: Clientes/Details/5
@@ -66,7 +71,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
             {
                 var clientedto = cliente.ToOriginal();
                 await _cliente.createCliente(clientedto);
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction("Mantenedores", "Home");
             }
             return View(cliente);
         }
@@ -107,7 +112,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
 
                 if (result) // Si la actualización fue exitosa
                 {
-                    return RedirectToAction(nameof(Index));
+                    return RedirectToAction("Mantenedores", "Home");
                 }
                 else
                 {
@@ -146,7 +151,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            return RedirectToAction(nameof(Index));
+            return RedirectToAction("Mantenedores", "Home");
         }
 
         private async Task<bool> ClienteExists(int id)

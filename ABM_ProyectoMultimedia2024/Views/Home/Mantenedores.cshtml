@@ -17,6 +17,12 @@
     <li class="nav-item" role="presentation">
         <button class="nav-link" id="List-Generos" data-bs-toggle="tab" data-bs-target="#Genero-tab-pane" type="button" role="tab" aria-controls="Genero-tab-pane" aria-selected="false">Generos</button>
     </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="List-Pedidos" data-bs-toggle="tab" data-bs-target="#Pedidos-tab-pane" type="button" role="tab" aria-controls="Pedidos-tab-pane" aria-selected="false">Pedidos</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="List-Clientes" data-bs-toggle="tab" data-bs-target="#Clientes-tab-pane" type="button" role="tab" aria-controls="Clientes-tab-pane" aria-selected="false">Clientes</button>
+    </li>
 </ul>
 <div class="tab-content" id="myTabContent">
     <div class="tab-pane fade show active" id="home-tab-pane" role="tabpanel" aria-labelledby="home-tab" tabindex="0">
@@ -51,6 +57,22 @@
         </div>
 
     </div>
+    <div class="tab-pane fade" id="Pedidos-tab-pane" role="tabpanel" aria-labelledby="Pedidos-tab" tabindex="0">
+        <div id="Cargar_VPPedidos">
+            <div class="progress" role="progressbar" aria-label="Animated striped example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 75%"></div>
+            </div>
+        </div>
+
+    </div>
+    <div class="tab-pane fade" id="Clientes-tab-pane" role="tabpanel" aria-labelledby="Clientes-tab" tabindex="0">
+        <div id="Cargar_VPClientes">
+            <div class="progress" role="progressbar" aria-label="Animated striped example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 75%"></div>
+            </div>
+        </div>
+
+    </div>
 </div>
 
 @section Scripts
@@ -73,6 +95,14 @@
             $('#List-Generos').click(function () {
                 CargarVPGeneros()
             });
+            CargarVPPedidos();
+            $('#List-Pedidos').click(function () {
+                CargarVPPedidos()
+            });
+            CargarVPClientes();
+            $('#List-Clientes').click(function () {
+                CargarVPClientes()
+            });
         });
 
         function CargarVPPeliculas() 
@@ -90,6 +120,12 @@
 
         function CargarVPGeneros() {
             $("#Cargar_VPGeneros").load('@Url.Action("ListaGeneros", "Generoes")');
+        }
+        function CargarVPPedidos() {
+            $("#Cargar_VPPedidos").load('@Url.Action("ListaPedidos", "Pedidoes")');
+        }
+        function CargarVPClientes() {
+            $("#Cargar_VPClientes").load('@Url.Action("ListaClientes", "Clientes")');
         }
     </script>
 
