@@ -23,6 +23,7 @@
 
   <ItemGroup>
     <_ContentIncludedByDefault Remove="wwwroot\css\Tablas.css" />
+    <_ContentIncludedByDefault Remove="wwwroot\css\VistaParcial.css" />
   </ItemGroup>
 
   <ItemGroup>

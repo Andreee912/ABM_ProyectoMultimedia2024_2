@@ -3,13 +3,17 @@
 @{
     ViewData["Title"] = "Index";
 }
-<div class="row mt-3">
+<div class="container">
+    <div class="row" style="height: 10px;">
+    </div>
+<div class="row">
     <div class="col">
 <h1>Generos de peliculas</h1>
 </div>
     <p class="col-auto ms-auto">
     <a asp-action="Create" class="btn btn-success btn-lg">Crear nuevo genero</a>
 </p>
+</div>
 </div>
 <table class="table table-striped table-hover table-bordered" id="tablaGenero">
     <thead class="table-dark">
