@@ -30,54 +30,54 @@
 
     <div class="tab-content bg-light" id="myTabContent">
         <div class="tab-pane fade show active" id="Peliculas-tab-pane" role="tabpanel" aria-labelledby="Peliculas-tab" tabindex="0">
-        <div id="Cargar_VPPeliculas">
-            <div class="progress" role="progressbar" aria-label="Animated striped example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
-                <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 75%"></div>
+            <div id="Cargar_VPPeliculas">
+                <div class="progress" role="progressbar" aria-label="Animated striped example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 75%"></div>
+                </div>
             </div>
-        </div>
 
-    </div>
+        </div>
         <div class="tab-pane fade" id="Actores-tab-pane" role="tabpanel" aria-labelledby="Actores-tab" tabindex="0">
-        <div id="Cargar_VPActores">
-            <div class="progress" role="progressbar" aria-label="Animated striped example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
-                <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 75%"></div>
+            <div id="Cargar_VPActores">
+                <div class="progress" role="progressbar" aria-label="Animated striped example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 75%"></div>
+                </div>
             </div>
-        </div>
 
-    </div>
+        </div>
         <div class="tab-pane fade" id="Directores-tab-pane" role="tabpanel" aria-labelledby="Directores-tab" tabindex="0">
-        <div id="Cargar_VPDirectores">
-            <div class="progress" role="progressbar" aria-label="Animated striped example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
-                <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 75%"></div>
+            <div id="Cargar_VPDirectores">
+                <div class="progress" role="progressbar" aria-label="Animated striped example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 75%"></div>
+                </div>
             </div>
-        </div>
 
-    </div>
-    <div class="tab-pane fade" id="Genero-tab-pane" role="tabpanel" aria-labelledby="Genero-tab" tabindex="0">
-        <div id="Cargar_VPGeneros">
-            <div class="progress" role="progressbar" aria-label="Animated striped example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
-                <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 75%"></div>
+        </div>
+        <div class="tab-pane fade" id="Genero-tab-pane" role="tabpanel" aria-labelledby="Genero-tab" tabindex="0">
+            <div id="Cargar_VPGeneros">
+                <div class="progress" role="progressbar" aria-label="Animated striped example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 75%"></div>
+                </div>
             </div>
-        </div>
 
-    </div>
-    <div class="tab-pane fade" id="Pedidos-tab-pane" role="tabpanel" aria-labelledby="Pedidos-tab" tabindex="0">
-        <div id="Cargar_VPPedidos">
-            <div class="progress" role="progressbar" aria-label="Animated striped example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
-                <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 75%"></div>
+        </div>
+        <div class="tab-pane fade" id="Pedidos-tab-pane" role="tabpanel" aria-labelledby="Pedidos-tab" tabindex="0">
+            <div id="Cargar_VPPedidos">
+                <div class="progress" role="progressbar" aria-label="Animated striped example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 75%"></div>
+                </div>
             </div>
-        </div>
 
-    </div>
-    <div class="tab-pane fade" id="Clientes-tab-pane" role="tabpanel" aria-labelledby="Clientes-tab" tabindex="0">
-        <div id="Cargar_VPClientes">
-            <div class="progress" role="progressbar" aria-label="Animated striped example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
-                <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 75%"></div>
+        </div>
+        <div class="tab-pane fade" id="Clientes-tab-pane" role="tabpanel" aria-labelledby="Clientes-tab" tabindex="0">
+            <div id="Cargar_VPClientes">
+                <div class="progress" role="progressbar" aria-label="Animated striped example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 75%"></div>
+                </div>
             </div>
-        </div>
 
+        </div>
     </div>
-</div>
 </body>
 @section Scripts
 {
@@ -109,8 +109,7 @@
             });
         });
 
-        function CargarVPPeliculas() 
-        {
+        function CargarVPPeliculas() {
             $("#Cargar_VPPeliculas").load('@Url.Action("ListaPeliculas", "Peliculas")');
         }
 

@@ -72,7 +72,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
             {
                var pedidodto = pedido.ToOriginal();
                 await _pedido.createPedido(pedidodto);
-                return RedirectToAction("Mantenedores", "Home");
+                return RedirectToAction("Index", "Mantenedores");
             }
             var clientes = await _pedido.GetClientesAsync();
             ViewData["IdCliente"] = new SelectList(clientes, "IdCliente", "Nombre", pedido.IdCliente);
@@ -119,7 +119,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
 
                 if (result) // Si la actualización fue exitosa
                 {
-                    return RedirectToAction("Mantenedores", "Home");
+                    return RedirectToAction("Index", "Mantenedores");
                 }
                 else
                 {
@@ -161,7 +161,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            return RedirectToAction("Mantenedores", "Home");
+            return RedirectToAction("Index", "Mantenedores");
         }
 
         private async Task<bool> PedidoExists(int id)

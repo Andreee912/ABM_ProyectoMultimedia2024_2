@@ -71,7 +71,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
             {
                 var generodto = genero.ToOriginal();
                 await _Genero.createGenero(generodto);
-                return RedirectToAction("Mantenedores", "Home");
+                return RedirectToAction("Index", "Mantenedores");
             }
             return View(genero);
         }
@@ -112,7 +112,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
 
                 if (result) // Si la actualización fue exitosa
                 {
-                    return RedirectToAction("Mantenedores", "Home");
+                    return RedirectToAction("Index", "Mantenedores");
                 }
                 else
                 {
@@ -151,7 +151,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            return RedirectToAction("Mantenedores", "Home");
+            return RedirectToAction("Index", "Mantenedores");
         }
 
         private async Task<bool> GeneroExists(int id)
