@@ -22,6 +22,8 @@
   </ItemGroup>
 
   <ItemGroup>
+    <_ContentIncludedByDefault Remove="wwwroot\css\Mantenedores.css" />
+    <_ContentIncludedByDefault Remove="wwwroot\css\Scroll.css" />
     <_ContentIncludedByDefault Remove="wwwroot\css\Tablas.css" />
     <_ContentIncludedByDefault Remove="wwwroot\css\VistaParcial.css" />
   </ItemGroup>

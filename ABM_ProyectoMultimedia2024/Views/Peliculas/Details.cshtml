@@ -7,53 +7,60 @@
 <h1>Detalles de la Pelicula</h1>
 
 <div>
-    
     <hr />
     <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Titulo)
+        <dt class="col-sm-2">
+            <label>@Html.DisplayNameFor(model => model.Titulo)</label>
         </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Titulo)
+        <dd class="col-sm-4">
+            <input type="text" value="@Model.Titulo" readonly="readonly" class="form-control" />
         </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Agno)
+
+        <dt class="col-sm-2">
+            <label>@Html.DisplayNameFor(model => model.Agno)</label>
         </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Agno)
+        <dd class="col-sm-4">
+            <input type="text" value="@Model.Agno" readonly="readonly" class="form-control" />
         </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Duracion)
+
+        <dt class="col-sm-2">
+            <label>@Html.DisplayNameFor(model => model.Duracion)</label>
         </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Duracion)
+        <dd class="col-sm-4">
+            <input type="text" value="@Model.Duracion" readonly="readonly" class="form-control" />
         </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Sinopsis)
+        <dt class="col-sm-2">
+            <label>@Html.DisplayNameFor(model => model.Link)</label>
         </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Sinopsis)
+        <dd class="col-sm-4">
+            <input type="text" value="@Model.Link" readonly="readonly" class="form-control" />
         </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Precio)
+       
+
+        <dt class="col-sm-2">
+            <label>@Html.DisplayNameFor(model => model.Precio)</label>
         </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Precio)
+        <dd class="col-sm-4">
+            <input type="text" value="@Model.Precio" readonly="readonly" class="form-control" />
         </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Imagen)
+
+
+        <dt class="col-sm-2">
+            <label>@Html.DisplayNameFor(model => model.Imagen)</label>
         </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Imagen)
+        <dd class="col-sm-4">
+            <input type="text" value="@Model.Imagen" readonly="readonly" class="form-control" />
         </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Link)
+
+        <dt class="col-sm-2">
+            <label>@Html.DisplayNameFor(model => model.Sinopsis)</label>
         </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Link)
+        <dd class="col-sm-4">
+            <textarea readonly="readonly" class="form-control">@Model.Sinopsis</textarea>
         </dd>
     </dl>
 </div>
+
 <div>
     <a asp-action="Edit" asp-route-id="@Model?.IdPelicula" class="btn btn-success">Editar</a> 
     <a class="btn btn-primary" asp-controller="Mantenedores" asp-action="Index">Volver</a>
