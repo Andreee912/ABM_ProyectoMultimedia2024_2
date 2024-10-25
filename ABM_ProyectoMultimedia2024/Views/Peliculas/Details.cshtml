@@ -8,60 +8,84 @@
 
 <div>
     <hr />
-    <dl class="row">
-        <dt class="col-sm-2">
-            <label>@Html.DisplayNameFor(model => model.Titulo)</label>
-        </dt>
-        <dd class="col-sm-4">
-            <input type="text" value="@Model.Titulo" readonly="readonly" class="form-control" />
-        </dd>
+    <div class="row mt-4">
 
-        <dt class="col-sm-2">
-            <label>@Html.DisplayNameFor(model => model.Agno)</label>
-        </dt>
-        <dd class="col-sm-4">
-            <input type="text" value="@Model.Agno" readonly="readonly" class="form-control" />
-        </dd>
+        <div class="col-md-4 ">
+            <input type="hidden" asp-for="IdPelicula" />
+            <div class="form-group">
+                <label asp-for="Titulo" class="control-label"></label>
+                <input asp-for="Titulo" class="form-control" readonly="readonly" />
+                
+            </div>
+        </div>
+        <div class="col-md-4">
 
-        <dt class="col-sm-2">
-            <label>@Html.DisplayNameFor(model => model.Duracion)</label>
-        </dt>
-        <dd class="col-sm-4">
-            <input type="text" value="@Model.Duracion" readonly="readonly" class="form-control" />
-        </dd>
-        <dt class="col-sm-2">
-            <label>@Html.DisplayNameFor(model => model.Link)</label>
-        </dt>
-        <dd class="col-sm-4">
-            <input type="text" value="@Model.Link" readonly="readonly" class="form-control" />
-        </dd>
-       
+            <div class="form-group">
+                <label asp-for="Link" class="control-label"></label>
+                <input asp-for="Link" class="form-control" readonly="readonly" />
+                
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-group">
+                <label asp-for="Precio" class="control-label"></label>
 
-        <dt class="col-sm-2">
-            <label>@Html.DisplayNameFor(model => model.Precio)</label>
-        </dt>
-        <dd class="col-sm-4">
-            <input type="text" value="@Model.Precio" readonly="readonly" class="form-control" />
-        </dd>
+                <input asp-for="Precio" class="form-control" readonly="readonly" />
+
+               
+            </div>
+
+        </div>
+    </div>
+    <div class="row  mt-4">
+        <div class="col-md-4">
+            <div class="form-group">
+                <label asp-for="Agno" class="control-label">Año</label>
+
+                <input asp-for="Agno" class="form-control" readonly="readonly" />
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="form-group">
+                <label asp-for="Imagen" class="control-label"></label>
+                <input asp-for="Imagen" class="form-control" readonly="readonly" />
+               
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-group">
+                <label asp-for="Duracion" class="control-label"></label>
+
+                <input asp-for="Duracion" class="form-control" readonly="readonly" />
+
+                
+            </div>
+        </div>
 
 
-        <dt class="col-sm-2">
-            <label>@Html.DisplayNameFor(model => model.Imagen)</label>
-        </dt>
-        <dd class="col-sm-4">
-            <input type="text" value="@Model.Imagen" readonly="readonly" class="form-control" />
-        </dd>
+    </div>
+    <div class="row  mt-4 justify-content-center">
+        <div class="col-md-4 text-center">
+            <div class="form-group">
+               
+                <div class="col-sm-2 text-center">
+                   @Html.DisplayNameFor(model => model.Sinopsis)
+                </div>
+                
+                    <textarea readonly="readonly" class="form-control">@Model.Sinopsis</textarea>
+                
+                
+            </div>
+        </div>
+    </div>
 
-        <dt class="col-sm-2">
-            <label>@Html.DisplayNameFor(model => model.Sinopsis)</label>
-        </dt>
-        <dd class="col-sm-4">
-            <textarea readonly="readonly" class="form-control">@Model.Sinopsis</textarea>
-        </dd>
-    </dl>
+    
 </div>
 
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.IdPelicula" class="btn btn-success">Editar</a> 
+<div class="row mt-4  text-end">
+    <div class="col-12">
     <a class="btn btn-primary" asp-controller="Mantenedores" asp-action="Index">Volver</a>
+    <a asp-action="Edit" asp-route-id="@Model?.IdPelicula" class="btn btn-success">Editar</a>
+    </div>
 </div>
