@@ -9,34 +9,47 @@
 <div>
     <h4>Pedido</h4>
     <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.FechaPedido)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.FechaPedido)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Total)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Total)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Descripcion)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Descripcion)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.IdClienteNavigation)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.IdClienteNavigation.Apellido1)
-        </dd>
-    </dl>
+    <div class="row">
+        <div class="col-md-4 mt-4">
+
+            <input type="hidden" asp-for="IdPedido" />
+            <div class="form-group">
+                <label asp-for="FechaPedido" class="control-label">Fecha de pedido</label>
+                <input asp-for="FechaPedido" class="form-control" readonly="readonly" />
+                
+            </div>
+        </div>
+        <div class="col-md-4 mt-4">
+            <div class="form-group">
+                <label asp-for="Total" class="control-label"></label>
+                <input asp-for="Total" class="form-control" readonly="readonly" />
+                
+            </div>
+        </div>
+        <div class="col-md-4 mt-4">
+            <div class="form-group">
+                <label asp-for="Descripcion" class="control-label"></label>
+                <input asp-for="Descripcion" class="form-control" readonly="readonly" />
+               
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <center>
+            <div class="col-md-4 mt-4">
+                <div class="form-group">
+                    <label asp-for="IdCliente" class="control-label">Cliente</label>
+                    <input class="form-control descripcion1" value="@Model.IdClienteNavigation.Nombre" readonly="readonly" />
+                   
+                </div>
+            </div>
+        </center>
+    </div>
 </div>
-<div>
+<div class="row mt-4    text-end">
+    <div class="col-12">
+     <a class="btn btn-primary" asp-controller="Mantenedores" asp-action="Index">Volver</a>
     <a asp-action="Edit" asp-route-id="@Model?.IdPedido" class="btn btn-success">Editar</a> 
-    <a class="btn btn-primary" asp-controller="Mantenedores" asp-action="Index">Volver</a>
+    
+</div>
 </div>
