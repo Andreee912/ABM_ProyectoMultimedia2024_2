@@ -152,6 +152,33 @@ namespace ABM_ProyectoMultimedia2024.Models.DTOs
 
             };
         }
+
+        public static Direccion ToOriginal(this DireccionDTO dto)
+        {
+            return new()
+            {
+                IdDireccion= dto.IdDireccion,
+                Ciudad = dto.Ciudad,
+                Region = dto.Region,
+                Pais = dto.Pais,
+                CodigoPostal= dto.CodigoPostal
+                
+
+
+            };
+        }
+
+        public static DireccionDTO ToDto(this Direccion original)
+        {
+            return new()
+            {
+                IdDireccion = original.IdDireccion,
+                Ciudad= original.Ciudad,
+                Pais= original.Pais,
+                Region= original.Region,
+                CodigoPostal = original.CodigoPostal
+            };
+        }
     }
 }
 

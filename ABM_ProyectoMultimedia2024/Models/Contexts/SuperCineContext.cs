@@ -22,11 +22,15 @@ public partial class SuperCineContext : DbContext
 
     public virtual DbSet<DetalleActor> DetalleActor { get; set; }
 
+    public virtual DbSet<DetalleDireccion> DetalleDireccion { get; set; }
+
     public virtual DbSet<DetalleDirector> DetalleDirector { get; set; }
 
     public virtual DbSet<DetalleGenero> DetalleGenero { get; set; }
 
     public virtual DbSet<DetallePedido> DetallePedido { get; set; }
+
+    public virtual DbSet<Direccion> Direccion { get; set; }
 
     public virtual DbSet<Director> Director { get; set; }
 
@@ -36,7 +40,7 @@ public partial class SuperCineContext : DbContext
 
     public virtual DbSet<Pelicula> Pelicula { get; set; }
 
-   
+    
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<DetalleActor>(entity =>
@@ -50,6 +54,17 @@ public partial class SuperCineContext : DbContext
             entity.HasOne(d => d.IdPeliculaNavigation).WithMany(p => p.DetalleActor)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Detalle_Actor_Pelicula");
+        });
+
+        modelBuilder.Entity<DetalleDireccion>(entity =>
+        {
+            entity.HasOne(d => d.IdClienteNavigation).WithMany(p => p.DetalleDireccion)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Detalle_Direccion_Cliente");
+
+            entity.HasOne(d => d.IdDireccionNavigation).WithMany(p => p.DetalleDireccion)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Detalle_Direccion_Direccion");
         });
 
         modelBuilder.Entity<DetalleDirector>(entity =>

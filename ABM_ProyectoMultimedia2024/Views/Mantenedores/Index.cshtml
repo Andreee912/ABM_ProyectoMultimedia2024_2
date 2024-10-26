@@ -31,6 +31,9 @@
         <li class="nav-item" role="presentation">
             <button class="nav-link text-dark" id="List-Clientes" data-bs-toggle="tab" data-bs-target="#Clientes-tab-pane" type="button" role="tab" aria-controls="Clientes-tab-pane" aria-selected="false">Clientes</button>
         </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link text-dark" id="List-Direccion" data-bs-toggle="tab" data-bs-target="#Direccion-tab-pane" type="button" role="tab" aria-controls="Direccion-tab-pane" aria-selected="false">Direccion</button>
+        </li>
     </ul>
     
     <div class="tab-content bg-light" id="myTabContent">
@@ -82,6 +85,14 @@
             </div>
 
         </div>
+        <div class="tab-pane fade" id="Direccion-tab-pane" role="tabpanel" aria-labelledby="Direccion-tab" tabindex="0">
+            <div id="Cargar_VPDireccion">
+                <div class="progress" role="progressbar" aria-label="Animated striped example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 75%"></div>
+                </div>
+            </div>
+
+        </div>
     </div>
 </body>
 @section Scripts
@@ -112,6 +123,10 @@
             $('#List-Clientes').click(function () {
                 CargarVPClientes()
             });
+            CargarVPDireccion();
+            $('#List-Direccion').click(function () {
+                CargarVPDireccion()
+            });
         });
 
         function CargarVPPeliculas() {
@@ -134,6 +149,9 @@
         }
         function CargarVPClientes() {
             $("#Cargar_VPClientes").load('@Url.Action("ListaClientes", "Clientes")');
+        }
+        function CargarVPDireccion() {
+            $("#Cargar_VPDireccion").load('@Url.Action("ListaDireccion", "Direccion")');
         }
     </script>
 

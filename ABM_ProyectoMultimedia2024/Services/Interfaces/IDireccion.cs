@@ -1,0 +1,18 @@
+﻿using ABM_ProyectoMultimedia2024.Models.Tables;
+
+namespace ABM_ProyectoMultimedia2024.Services.Interfaces
+{
+    public interface IDireccion
+    {
+        Task<List<Direccion>> GetDireccionAsync();
+        Task<Direccion> GetDireccionDetallsAsync(int id);
+
+        Task<bool> createDireccion(Direccion d);
+
+        Task<bool> updateDireccion(Direccion direccion);
+
+        Task<bool> DeleteDireccionAsync(int id);
+
+        Task<bool> DireccionExistsAsync(int id);
+    }
+}

@@ -37,5 +37,8 @@ public partial class Cliente
     public string Password { get; set; }
 
     [InverseProperty("IdClienteNavigation")]
+    public virtual ICollection<DetalleDireccion> DetalleDireccion { get; set; } = new List<DetalleDireccion>();
+
+    [InverseProperty("IdClienteNavigation")]
     public virtual ICollection<Pedido> Pedido { get; set; } = new List<Pedido>();
 }
