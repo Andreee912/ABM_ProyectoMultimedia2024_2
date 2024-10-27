@@ -42,7 +42,9 @@ namespace ABM_ProyectoMultimedia2024.Services.Repository
 
         public async Task<List<Cliente>> GetClienteAsync()
         {
-            var a = await _context.Cliente.ToListAsync();
+            var a = await _context.Cliente.
+                Include(De => De.DetalleDireccion).
+                ThenInclude(D => D.IdDireccionNavigation).ToListAsync();
             return a;
         }
 
@@ -53,18 +55,13 @@ namespace ABM_ProyectoMultimedia2024.Services.Repository
             return cliente;
         }
 
-        public async Task<bool> updateCliente(Cliente Cliente)
+        public async Task<Cliente> updateCliente(Cliente Cliente)
         {
-            try
-            {
+            
                 _context.Cliente.Update(Cliente);
                 await _context.SaveChangesAsync();
-                return true;  // Retorna true si la actualización es exitosa.
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                return false;  // Retorna false en caso de error, como conflictos de concurrencia.
-            }
+                return Cliente;  // Retorna true si la actualización es exitosa.
+            
         }
         public async Task<bool> ClienteExistsAsync(int id)
         {

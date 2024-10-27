@@ -12,7 +12,7 @@
             <h1>Géneros de peliculas</h1>
         </div>
         <p class="col-auto ms-auto">
-            <a asp-action="Create" class="btn btn-success btn-lg">Crear nuevo Género</a>
+            <a onclick="CrearGeneros()" class="btn btn-success btn-lg">Crear nuevo Género</a>
         </p>
     </div>
 </div>
@@ -48,8 +48,8 @@
                 </td>
                 <td>
                     <div class="text-end">
-                        <a asp-action="Edit" asp-route-id="@item.IdGenero" class="btn btn-primary btn-sm">Editar</a>
-                        <a asp-action="Details" asp-route-id="@item.IdGenero" class="btn btn-warning btn-sm">Detalles</a>
+                            <a onclick="EditarGeneros(@item.IdGenero )" class="btn btn-primary btn-sm">Editar</a>
+                            <a onclick="DetalleGeneros(@item.IdGenero )" class="btn btn-warning btn-sm">Detalles</a>
                         <a asp-action="Delete" asp-route-id="@item.IdGenero" class="btn btn-danger btn-sm">Eliminar</a>
                     </div>
                 </td>

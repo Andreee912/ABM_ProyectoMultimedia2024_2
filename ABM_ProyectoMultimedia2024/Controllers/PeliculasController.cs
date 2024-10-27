@@ -14,12 +14,12 @@ namespace ABM_ProyectoMultimedia2024.Controllers
 {
     public class PeliculasController : Controller
     {
-        
+
         private readonly IPelicula _Pelicula;
 
-        public PeliculasController( IPelicula pelicula)
+        public PeliculasController(IPelicula pelicula)
         {
-            
+
             _Pelicula = pelicula;
         }
 
@@ -57,14 +57,14 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            return View(pelicula);
+            return PartialView(pelicula);
         }
 
         // GET: Peliculas/Create
         public IActionResult Create()
         {
-            
-            return View();
+
+            return PartialView();
         }
 
         // POST: Peliculas/Create
@@ -74,31 +74,25 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(PeliculaDTO pelicula)
         {
-           
+
             if (ModelState.IsValid)
             {
                 var peliculadto = pelicula.ToOriginal();
                 await _Pelicula.createPelicula(peliculadto);
                 return RedirectToAction("Index", "Mantenedores");
             }
-            return View(pelicula);
+            return PartialView(pelicula);
         }
 
         // GET: Peliculas/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
+
 
             var pelicula = await _Pelicula.GetPeliculaDetallsAsync(id.Value);
-            if (pelicula == null)
-            {
-                return NotFound();
-            }
+
             var peliculadto = pelicula.ToDto();
-            return View(peliculadto);
+            return PartialView(peliculadto);
         }
 
         // POST: Peliculas/Edit/5
@@ -108,26 +102,15 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, PeliculaDTO pelicula)
         {
-            if (id != pelicula.IdPelicula)
-            {
-                return NotFound();
-            }
-            
-            if (ModelState.IsValid)
-            {
-                var peliculadto = pelicula.ToOriginal();
-                var result = await _Pelicula.updatePelicula(peliculadto);
 
-                if (result) // Si la actualización fue exitosa
-                {
-                    return RedirectToAction("Index", "Mantenedores");
-                }
-                else
-                {
-                    return NotFound();
-                }
-            }
-            return View(pelicula);
+
+            var peliculadto = pelicula.ToOriginal();
+            var result = await _Pelicula.updatePelicula(peliculadto);
+            return RedirectToAction("Index", "Mantenedores");
+
+
+
+
         }
 
         // GET: Peliculas/Delete/5
@@ -144,7 +127,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            return View(pelicula);
+            return PartialView(pelicula);
         }
 
         // POST: Peliculas/Delete/5

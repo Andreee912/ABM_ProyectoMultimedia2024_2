@@ -27,7 +27,7 @@
         </div>
 
         <div class="col-auto">
-            <a asp-action="Create" class="btn btn-success btn-lg">Crear nueva Pelicula</a>
+            <a onclick="CrearPelicula()" class="btn btn-success btn-lg">Crear nueva Pelicula</a>
         </div>
     </div>
 </div>
@@ -108,9 +108,10 @@
                 </td>
                 <td>
                     <div class=" text-end">
-                        <a asp-action="Edit" asp-route-id="@item.IdPelicula" class="btn btn-primary btn-sm">Editar</a>
-                        <a asp-action="Details" asp-route-id="@item.IdPelicula" class="btn btn-warning btn-sm mt-1">Detalles</a>
+                        <a  class="btn btn-primary btn-sm" onclick="EditarPelicula(@item.IdPelicula)">Editar</a>
+                            <a class="btn btn-warning btn-sm mt-1" onclick="DetallePelicula(@item.IdPelicula )">Detalles</a>
                         <a asp-action="Delete" asp-route-id="@item.IdPelicula" class="btn btn-danger btn-sm mt-1">Eliminar</a>
+                            
                     </div>
                 </td>
 

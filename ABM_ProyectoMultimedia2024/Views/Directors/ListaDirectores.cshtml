@@ -12,7 +12,7 @@
             <h1>Directores de peliculas</h1>
         </div>
         <div class="col-auto ms-auto">
-            <a asp-action="Create" class="btn btn-success btn-lg">Crear nuevo Director</a>
+            <a onclick="CrearDirectores()" class="btn btn-success btn-lg">Crear nuevo Director</a>
         </div>
     </div>
 </div>
@@ -60,8 +60,8 @@
                 </td>
                 <td>
                     <div class="text-end">
-                        <a asp-action="Edit" asp-route-id="@item.IdDirector" class="btn btn-primary btn-sm">Editar</a>
-                        <a asp-action="Details" asp-route-id="@item.IdDirector" class="btn btn-warning btn-sm">Detalles</a>
+                         <a onclick="EditarDirectores(@item.IdDirector )" class="btn btn-primary btn-sm">Editar</a>
+                          <a onclick="DetalleDirectores(@item.IdDirector)" class="btn btn-warning btn-sm">Detalles</a>
                         <a asp-action="Delete" asp-route-id="@item.IdDirector" class="btn btn-danger btn-sm">Eliminar</a>
                     </div>
                 </td>

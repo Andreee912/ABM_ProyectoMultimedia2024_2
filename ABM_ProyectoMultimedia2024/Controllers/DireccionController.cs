@@ -50,13 +50,13 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            return View(direccion);
+            return PartialView(direccion);
         }
 
         // GET: Direccion/Create
         public IActionResult Create()
         {
-            return View();
+            return PartialView();
         }
 
         // POST: Direccion/Create
@@ -72,25 +72,17 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 await _direccion.createDireccion(direcciondto);
                 return RedirectToAction("Index", "Mantenedores");
             }
-            return View(direccion);
+            return PartialView(direccion);
         }
 
         // GET: Direccion/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
+            
 
             var direccion = await _direccion.GetDireccionDetallsAsync(id.Value);
-            if (direccion == null)
-            {
-                return NotFound();
-            }
-
             var direcciondto = direccion.ToDto();
-            return View(direcciondto);
+            return PartialView(direcciondto);
         }
 
         // POST: Direccion/Edit/5
@@ -100,26 +92,17 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, DireccionDTO direccion)
         {
-            if (id != direccion.IdDireccion)
-            {
-                return NotFound();
-            }
 
-            if (ModelState.IsValid)
-            {
+            
                 var direcciondto = direccion.ToOriginal();
                 var result = await _direccion.updateDireccion(direcciondto);
+                return RedirectToAction("Index", "Mantenedores");
 
-                if (result) // Si la actualización fue exitosa
-                {
-                    return RedirectToAction("Index", "Mantenedores");
-                }
-                else
-                {
-                    return NotFound();
-                }
-            }
-            return View(direccion);
+            
+
+
+
+
         }
 
         // GET: Direccion/Delete/5
@@ -136,7 +119,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            return View(direccion);
+            return PartialView(direccion);
         }
 
         // POST: Direccion/Delete/5

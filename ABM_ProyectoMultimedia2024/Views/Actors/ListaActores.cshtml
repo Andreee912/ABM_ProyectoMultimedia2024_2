@@ -12,7 +12,7 @@
             <h1>Actores</h1>
         </div>
         <div class="col-auto ms-auto">
-            <a asp-action="Create" class="btn btn-success btn-lg">Crear nuevo Actor</a>
+            <a onclick="CrearActores()" class="btn btn-success btn-lg">Crear nuevo Actor</a>
         </div>
     </div>
 </div>
@@ -54,8 +54,8 @@
                 </td>
                 <td>
                     <div class="text-end">
-                        <a asp-action="Edit" asp-route-id="@item.IdActor" class="btn btn-primary btn-sm">Editar</a>
-                        <a asp-action="Details" asp-route-id="@item.IdActor" class="btn btn-warning btn-sm">Detalles</a>
+                        <a onclick="EditarActores( @item.IdActor)" class="btn btn-primary btn-sm">Editar</a>
+                            <a onclick="DetalleActores(@item.IdActor )" class="btn btn-warning btn-sm">Detalles</a>
                         <a asp-action="Delete" asp-route-id="@item.IdActor" class="btn btn-danger btn-sm">Eliminar</a>
                     </div>
                 </td>

@@ -9,7 +9,7 @@ namespace ABM_ProyectoMultimedia2024.Services.Interfaces
 
         Task<bool> createGenero(Genero G);
 
-        Task<bool> updateGenero(Genero Genero);
+        Task<Genero> updateGenero(Genero Genero);
 
         Task<bool> DeleteGeneroAsync(int id);
         Task<bool> GeneroExistsAsync(int id);

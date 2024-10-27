@@ -50,7 +50,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            return View(pedido);
+            return PartialView(pedido);
         }
 
         // GET: Pedidoes/Create
@@ -58,7 +58,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         {
             var clientes = await _pedido.GetClientesAsync();
             ViewData["IdCliente"] = new SelectList(clientes, "IdCliente", "Nombre");
-            return View();
+            return PartialView();
         }
 
         // POST: Pedidoes/Create
@@ -76,28 +76,22 @@ namespace ABM_ProyectoMultimedia2024.Controllers
             }
             var clientes = await _pedido.GetClientesAsync();
             ViewData["IdCliente"] = new SelectList(clientes, "IdCliente", "Nombre", pedido.IdCliente);
-            return View(pedido);
+            return PartialView(pedido);
         }
 
         // GET: Pedidoes/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
+           
 
             var pedido = await _pedido.GetPedidoDetallsAsync(id.Value);
-            if (pedido == null)
-            {
-                return NotFound();
-            }
+            
 
             var clientes = await _pedido.GetClientesAsync();
             ViewData["IdCliente"] = new SelectList(clientes, "IdCliente", "Nombre", pedido.IdCliente);
 
             var pedidodto= pedido.ToDto();
-            return View(pedidodto);
+            return PartialView(pedidodto);
         }
 
         // POST: Pedidoes/Edit/5
@@ -107,29 +101,14 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, PedidoDTO pedido)
         {
-            if (id != pedido.IdPedido)
-            {
-                return NotFound();
-            }
-
-            if (ModelState.IsValid)
-            {
+            
+            
                 var pedidodto = pedido.ToOriginal();
                 var result = await _pedido.updatePedido(pedidodto);
-
-                if (result) // Si la actualización fue exitosa
-                {
-                    return RedirectToAction("Index", "Mantenedores");
-                }
-                else
-                {
-                    return NotFound();
-                }
-            }
-
+            
             var clientes = await _pedido.GetClientesAsync();
             ViewData["IdCliente"] = new SelectList(clientes, "IdCliente", "Nombre", pedido.IdCliente);
-            return View(pedido);
+            return RedirectToAction("Index", "Mantenedores");
         }
 
         // GET: Pedidoes/Delete/5
@@ -146,7 +125,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            return View(pedido);
+            return PartialView(pedido);
         }
 
         // POST: Pedidoes/Delete/5

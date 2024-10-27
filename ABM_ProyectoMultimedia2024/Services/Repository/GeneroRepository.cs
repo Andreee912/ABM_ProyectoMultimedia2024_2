@@ -55,18 +55,12 @@ namespace ABM_ProyectoMultimedia2024.Services.Repository
             return genero;
         }
 
-        public async Task<bool> updateGenero(Genero Genero)
+        public async Task<Genero> updateGenero(Genero Genero)
         {
-            try
-            {
+            
                 _context.Genero.Update(Genero);
                 await _context.SaveChangesAsync();
-                return true;  // Retorna true si la actualización es exitosa.
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                return false;  // Retorna false en caso de error, como conflictos de concurrencia.
-            }
+                return Genero;  
         }
         public async Task<bool> GeneroExistsAsync(int id)
         {

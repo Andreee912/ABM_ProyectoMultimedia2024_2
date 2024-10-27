@@ -30,7 +30,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         {
             var Director = await _Director.GetDirectorAsync();
 
-            return View(Director);
+            return PartialView(Director);
         }
         public async Task<IActionResult> ListaDirectores()
         {
@@ -53,13 +53,13 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            return View(director);
+            return PartialView(director);
         }
 
         // GET: Directors/Create
         public IActionResult Create()
         {
-            return View();
+            return PartialView();
         }
 
         // POST: Directors/Create
@@ -75,24 +75,16 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 await _Director.createDirector(directordto);
                 return RedirectToAction("Index", "Mantenedores");
             }
-            return View(director);
+            return PartialView(director);
         }
 
         // GET: Directors/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
+            
             var director = await _Director.GetDirectorDetallsAsync(id.Value);
-            if (director == null)
-            {
-                return NotFound();
-            }
             var directordto = director.ToDto();
-            return View(directordto);
+            return PartialView(directordto);
         }
 
         // POST: Directors/Edit/5
@@ -102,26 +94,16 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id,  DirectorDTO director)
         {
-            if (id != director.IdDirector)
-            {
-                return NotFound();
-            }
+            
 
-            if (ModelState.IsValid)
-            {
+            
                 var directordto = director.ToOriginal();
                 var result = await _Director.updateDirector(directordto);
 
-                if (result) // Si la actualización fue exitosa
-                {
-                    return RedirectToAction("Index", "Mantenedores");
-                }
-                else
-                {
-                    return NotFound();
-                }
-            }
-            return View(director);
+                return RedirectToAction("Index", "Mantenedores");
+                
+                
+            
         }
 
         // GET: Directors/Delete/5
@@ -138,7 +120,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            return View(director);
+            return PartialView(director);
         }
 
         // POST: Directors/Delete/5

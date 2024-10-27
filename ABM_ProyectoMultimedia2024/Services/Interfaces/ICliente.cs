@@ -9,7 +9,7 @@ namespace ABM_ProyectoMultimedia2024.Services.Interfaces
 
         Task<bool> createCliente(Cliente c);
 
-        Task<bool> updateCliente(Cliente Cliente);
+        Task<Cliente> updateCliente(Cliente Cliente);
 
         Task<bool> DeleteClienteAsync(int id);
 

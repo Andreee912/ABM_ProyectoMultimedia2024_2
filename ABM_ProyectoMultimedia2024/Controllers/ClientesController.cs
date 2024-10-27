@@ -51,13 +51,13 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            return View(cliente);
+            return PartialView(cliente);
         }
 
         // GET: Clientes/Create
         public IActionResult Create()
         {
-            return View();
+            return PartialView();
         }
 
         // POST: Clientes/Create
@@ -73,24 +73,17 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 await _cliente.createCliente(clientedto);
                 return RedirectToAction("Index", "Mantenedores");
             }
-            return View(cliente);
+            return PartialView(cliente);
         }
 
         // GET: Clientes/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
+           
 
             var cliente = await _cliente.GetClienteDetallsAsync(id.Value);
-            if (cliente == null)
-            {
-                return NotFound();
-            }
             var clientedto = cliente.ToDto();
-            return View(clientedto);
+            return PartialView(clientedto);
         }
 
         // POST: Clientes/Edit/5
@@ -100,26 +93,13 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id,ClienteDTO cliente)
         {
-            if (id != cliente.IdCliente)
-            {
-                return NotFound();
-            }
+            
 
-            if (ModelState.IsValid)
-            {
+           
                 var clientedto = cliente.ToOriginal();
                 var result = await _cliente.updateCliente(clientedto);
-
-                if (result) // Si la actualización fue exitosa
-                {
-                    return RedirectToAction("Index", "Mantenedores");
-                }
-                else
-                {
-                    return NotFound();
-                }
-            }
-            return View(cliente);
+                return RedirectToAction("Index", "Mantenedores");
+                
         }
 
         // GET: Clientes/Delete/5
@@ -136,7 +116,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            return View(cliente);
+            return PartialView(cliente);
         }
 
         // POST: Clientes/Delete/5

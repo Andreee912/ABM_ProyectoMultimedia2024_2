@@ -56,18 +56,14 @@ namespace ABM_ProyectoMultimedia2024.Services.Repository
             return pedido;
         }
 
-        public async Task<bool> updatePedido(Pedido Pedido)
+        public async Task<Pedido> updatePedido(Pedido Pedido)
         {
-            try
-            {
+            
                 _context.Pedido.Update(Pedido);
                 await _context.SaveChangesAsync();
-                return true;  // Retorna true si la actualización es exitosa.
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                return false;  // Retorna false en caso de error, como conflictos de concurrencia.
-            }
+                return Pedido;  // Retorna true si la actualización es exitosa.
+           
+            
         }
         public async Task<List<Cliente>> GetClientesAsync()
         {

@@ -52,13 +52,13 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            return View(actor);
+            return PartialView(actor);
         }
 
         // GET: Actors/Create
         public IActionResult Create()
         {
-            return View();
+            return PartialView();
         }
 
         // POST: Actors/Create
@@ -74,24 +74,17 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 await _Actor.createActor(actordto);
                 return RedirectToAction("Index", "Mantenedores");
             }
-            return View(actor);
+            return PartialView(actor);
         }
 
         // GET: Actors/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
+            
 
             var actor = await _Actor.GetActorDetallsAsync(id.Value);
-            if (actor == null)
-            {
-                return NotFound();
-            }
             var actordto = actor.ToDto();
-            return View(actordto);
+            return PartialView(actordto);
         }
 
         // POST: Actors/Edit/5
@@ -101,26 +94,15 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, ActorDTO actor)
         {
-            if (id != actor.IdActor)
-            {
-                return NotFound();
-            }
+            
 
-            if (ModelState.IsValid)
-            {
+            
                 var actordto = actor.ToOriginal();
                 var result = await _Actor.updateActor(actordto);
-
-                if (result) // Si la actualización fue exitosa
-                {
-                    return RedirectToAction("Index", "Mantenedores");
-                }
-                else
-                {
-                    return NotFound();
-                }
-            }
-            return View(actor);
+                return RedirectToAction("Index", "Mantenedores");
+                
+                    
+            
         }
 
         // GET: Actors/Delete/5
@@ -137,7 +119,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            return View(actor);
+            return PartialView(actor);
         }
 
         // POST: Actors/Delete/5

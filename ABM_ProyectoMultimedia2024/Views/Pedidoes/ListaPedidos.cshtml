@@ -13,7 +13,7 @@
         </div>
         <div class="col-auto ms-auto">
             <a class="btn btn-primary  btn-lg" asp-controller="DetallePedidos" asp-action="Index">Detalles Pedidos</a>
-            <a asp-action="Create" class="btn btn-success btn-lg">Crear nuevo Pedido</a>
+            <a onclick="CrearPedidos()" class="btn btn-success btn-lg">Crear nuevo Pedido</a>
 
 
         </div>
@@ -56,8 +56,8 @@
                 </td>
                 <td>
                     <div class="d-flex flex-column align-items-end">
-                        <a asp-action="Edit" asp-route-id="@item.IdPedido" class="btn btn-primary btn-sm">Editar</a>
-                        <a asp-action="Details" asp-route-id="@item.IdPedido" class="btn btn-warning btn-sm mt-1">Detalles</a>
+                        <a onclick="EditarPedidos(@item.IdPedido)" class="btn btn-primary btn-sm">Editar</a>
+                        <a onclick="DetallePedidos(@item.IdPedido)" class="btn btn-warning btn-sm mt-1">Detalles</a>
                         <a asp-action="Delete" asp-route-id="@item.IdPedido" class="btn btn-danger btn-sm mt-1">Eliminar</a>
                     </div>
                 </td>

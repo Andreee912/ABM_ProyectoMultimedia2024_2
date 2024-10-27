@@ -9,7 +9,7 @@ namespace ABM_ProyectoMultimedia2024.Services.Interfaces
 
         Task<bool> createPelicula(Pelicula p);
 
-        Task<bool> updatePelicula(Pelicula pelicula);
+        Task<Pelicula> updatePelicula(Pelicula pelicula);
 
         Task<bool> DeletePeliculaAsync(int id);
 

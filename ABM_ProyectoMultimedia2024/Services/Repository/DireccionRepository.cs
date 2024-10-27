@@ -56,18 +56,13 @@ namespace ABM_ProyectoMultimedia2024.Services.Repository
             return direccion;
         }
 
-        public async Task<bool> updateDireccion(Direccion direccion)
+        public async Task<Direccion> updateDireccion(Direccion direccion)
         {
-            try
-            {
+            
                 _context.Direccion.Update(direccion);
                 await _context.SaveChangesAsync();
-                return true;  // Retorna true si la actualización es exitosa.
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                return false;  // Retorna false en caso de error, como conflictos de concurrencia.
-            }
+                return direccion;  // Retorna true si la actualización es exitosa.
+            
         }
     }
 }

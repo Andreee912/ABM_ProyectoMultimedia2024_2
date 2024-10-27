@@ -12,7 +12,7 @@
             <h1>Clientes</h1>
         </div>
         <div class="col-auto ms-auto">
-            <a asp-action="Create" class="btn btn-success btn-lg">Crear nuevo Cliente</a>
+            <a onclick="CrearClientes()" class="btn btn-success btn-lg">Crear nuevo Cliente</a>
         </div>
     </div>
 </div>
@@ -38,6 +38,9 @@
             <th>
                 Contraseña
             </th>
+                <th>
+                    Direccion
+                </th>
             <th></th>
         </tr>
     </thead>
@@ -64,9 +67,18 @@
                     @Html.DisplayFor(modelItem => item.Password)
                 </td>
                 <td>
-                    <div class="text-end">
-                        <a asp-action="Edit" asp-route-id="@item.IdCliente" class="btn btn-primary btn-sm">Editar</a>
-                        <a asp-action="Details" asp-route-id="@item.IdCliente" class="btn btn-warning btn-sm mt-1">Detalles</a>
+                    @foreach (var item2 in item.DetalleDireccion)
+                    {
+                       
+                        
+                            @Html.DisplayFor(modelItem => item2.IdDireccionNavigation.Ciudad)
+                        <ul></ul>
+                    }
+                    </td>
+                <td>
+                        <div class="d-flex flex-column align-items-end">
+                         <a onclick="EditarClientes(@item.IdCliente)" class="btn btn-primary btn-sm">Editar</a>
+                         <a onclick="DetalleClientes(@item.IdCliente)" class="btn btn-warning btn-sm mt-1">Detalles</a>
                         <a asp-action="Delete" asp-route-id="@item.IdCliente" class="btn btn-danger btn-sm mt-1">Eliminar</a>
                     </div>
                 </td>

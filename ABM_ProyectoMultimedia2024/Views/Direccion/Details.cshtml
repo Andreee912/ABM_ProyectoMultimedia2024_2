@@ -4,39 +4,50 @@
     ViewData["Title"] = "Details";
 }
 
-<h1>Details</h1>
+
 
 <div>
-    <h4>Direccion</h4>
+    <h4>Detalles de Direccion</h4>
     <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Ciudad)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Ciudad)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Region)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Region)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Pais)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Pais)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.CodigoPostal)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.CodigoPostal)
-        </dd>
-    </dl>
+    <div class="row justify-content-center">
+        <div class="col-md-4 mt-4">
+
+            <input type="hidden" asp-for="IdDireccion" />
+            <div class="form-group">
+                <label asp-for="Ciudad" class="control-label"></label>
+                <input asp-for="Ciudad" class="form-control" readonly="readonly" />
+                
+            </div>
+        </div>
+        <div class="col-md-4 mt-4">
+            <div class="form-group">
+                <label asp-for="Region" class="control-label"></label>
+                <input asp-for="Region" class="form-control" readonly="readonly" />
+                
+            </div>
+        </div>
+    </div>
+    <div class="row justify-content-center">
+        <div class="col-md-4 mt-4">
+            <div class="form-group">
+                <label asp-for="Pais" class="control-label"></label>
+                <input asp-for="Pais" class="form-control" readonly="readonly" />
+               
+            </div>
+        </div>
+        <div class="col-md-4 mt-4">
+            <div class="form-group">
+                <label asp-for="CodigoPostal" class="control-label"></label>
+                <input asp-for="CodigoPostal" class="form-control" readonly="readonly" />
+                
+            </div>
+        </div>
+    </div>
 </div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.IdDireccion">Edit</a> |
-    <a class="btn btn-primary" asp-controller="Mantenedores" asp-action="Index">Volver</a>
+<div class="row mt-4  text-end">
+    <div class="col-12">
+        <a class="btn btn-primary" asp-controller="Mantenedores" asp-action="Index">Volver</a>
+        <a asp-action="Edit" asp-route-id="@Model?.IdDireccion" class="btn btn-success">Editar</a>
+        
+</div>
 </div>

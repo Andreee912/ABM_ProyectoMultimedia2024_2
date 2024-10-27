@@ -6,18 +6,18 @@
 <link rel="stylesheet" href="~/css/VistaPAnimado.css">
 <body class="Animacion">
     <div style="padding-top: 20px">
-    <div class="full-height bg-light d-flex flex-column">
-        <div class="bg-light" style="width: 100%;">
-            <h1>Mantenedores</h1>
+        <div class="full-height bg-light d-flex flex-column">
+            <div class="bg-light" style="width: 100%;">
+                <h1>Mantenedores</h1>
+            </div>
         </div>
-    </div>
     </div>
     <ul class="nav nav-tabs bg-light" id="myTab" role="tablist">
         <li class="nav-item" role="presentation">
-            <button class="nav-link active text-primary" id="List-Peliculas" data-bs-toggle="tab" data-bs-target="#Peliculas-tab-pane" type="button" role="tab" aria-controls="home-tab-pane" aria-selected="true">Películas</button>
+            <button class="nav-link active text-primary" id="List-Peliculas" data-bs-toggle="tab" data-bs-target="#Peliculas-tab-pane" type="button" role="tab" aria-controls="Peliculas-tab-pane" aria-selected="true">Películas</button>
         </li>
         <li class="nav-item" role="presentation">
-            <button class="nav-link text-success" id="List-Actores" data-bs-toggle="tab" data-bs-target="#Actores-tab-pane" type="button" role="tab" aria-controls="profile-tab-pane" aria-selected="false">Actores</button>
+            <button class="nav-link text-success" id="List-Actores" data-bs-toggle="tab" data-bs-target="#Actores-tab-pane" type="button" role="tab" aria-controls="Actores-tab-pane" aria-selected="false">Actores</button>
         </li>
         <li class="nav-item" role="presentation">
             <button class="nav-link text-warning" id="List-Directores" data-bs-toggle="tab" data-bs-target="#Directores-tab-pane" type="button" role="tab" aria-controls="Directores-tab-pane" aria-selected="false">Directores</button>
@@ -32,127 +32,650 @@
             <button class="nav-link text-dark" id="List-Clientes" data-bs-toggle="tab" data-bs-target="#Clientes-tab-pane" type="button" role="tab" aria-controls="Clientes-tab-pane" aria-selected="false">Clientes</button>
         </li>
         <li class="nav-item" role="presentation">
-            <button class="nav-link text-dark" id="List-Direccion" data-bs-toggle="tab" data-bs-target="#Direccion-tab-pane" type="button" role="tab" aria-controls="Direccion-tab-pane" aria-selected="false">Direccion</button>
+            <button class="nav-link text-secondary" id="List-Direccion" data-bs-toggle="tab" data-bs-target="#Direccion-tab-pane" type="button" role="tab" aria-controls="Direccion-tab-pane" aria-selected="false">Direccion</button>
         </li>
     </ul>
-    
-    <div class="tab-content bg-light" id="myTabContent">
-        <div class="tab-pane fade show active" id="Peliculas-tab-pane" role="tabpanel" aria-labelledby="Peliculas-tab" tabindex="0">
-            <div id="Cargar_VPPeliculas">
-                <div class="progress" role="progressbar" aria-label="Animated striped example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
-                    <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 75%"></div>
-                </div>
-            </div>
 
+    <div class="tab-content bg-light" id="myTabContent">
+        <div id="Carga" class="progress" role="progressbar" aria-label="Animated striped example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 75%"></div>
+        </div>
+        <div class="tab-pane fade show active" id="Peliculas-tab-pane" role="tabpanel" aria-labelledby="Peliculas-tab" tabindex="0">
+            <div id="Cargar_VPPeliculas"></div>
+            <div id="Crear_VPPeliculas"></div>
+            <div id="Editar_VPPeliculas"></div>
+            <div id="Detalle_VPPeliculas"></div>
         </div>
         <div class="tab-pane fade" id="Actores-tab-pane" role="tabpanel" aria-labelledby="Actores-tab" tabindex="0">
-            <div id="Cargar_VPActores">
-                <div class="progress" role="progressbar" aria-label="Animated striped example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
-                    <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 75%"></div>
-                </div>
-            </div>
+            <div id="Cargar_VPActores"></div>
+            <div id="Crear_VPActores"></div>
+            <div id="Editar_VPActores"></div>
+            <div id="Detalle_VPActores"></div>
 
         </div>
         <div class="tab-pane fade" id="Directores-tab-pane" role="tabpanel" aria-labelledby="Directores-tab" tabindex="0">
-            <div id="Cargar_VPDirectores">
-                <div class="progress" role="progressbar" aria-label="Animated striped example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
-                    <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 75%"></div>
-                </div>
-            </div>
+            <div id="Cargar_VPDirectores"></div>
+            <div id="Crear_VPDirectores"></div>
+            <div id="Editar_VPDirectores"></div>
+            <div id="Detalle_VPDirectores"></div>
 
         </div>
         <div class="tab-pane fade" id="Genero-tab-pane" role="tabpanel" aria-labelledby="Genero-tab" tabindex="0">
-            <div id="Cargar_VPGeneros">
-                <div class="progress" role="progressbar" aria-label="Animated striped example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
-                    <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 75%"></div>
-                </div>
-            </div>
-
+            <div id="Cargar_VPGeneros"></div>
+            <div id="Crear_VPGeneros"></div>
+            <div id="Editar_VPGeneros"></div>
+            <div id="Detalle_VPGeneros"></div>
         </div>
         <div class="tab-pane fade" id="Pedidos-tab-pane" role="tabpanel" aria-labelledby="Pedidos-tab" tabindex="0">
-            <div id="Cargar_VPPedidos">
-                <div class="progress" role="progressbar" aria-label="Animated striped example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
-                    <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 75%"></div>
-                </div>
-            </div>
-
+            <div id="Cargar_VPPedidos"></div>
+            <div id="Crear_VPPedidos"></div>
+            <div id="Editar_VPPedidos"></div>
+            <div id="Detalle_VPPedidos"></div>
         </div>
         <div class="tab-pane fade" id="Clientes-tab-pane" role="tabpanel" aria-labelledby="Clientes-tab" tabindex="0">
-            <div id="Cargar_VPClientes">
-                <div class="progress" role="progressbar" aria-label="Animated striped example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
-                    <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 75%"></div>
-                </div>
-            </div>
-
+            <div id="Cargar_VPClientes"></div>
+            <div id="Crear_VPClientes"></div>
+            <div id="Editar_VPClientes"></div>
+            <div id="Detalle_VPClientes"></div>
         </div>
         <div class="tab-pane fade" id="Direccion-tab-pane" role="tabpanel" aria-labelledby="Direccion-tab" tabindex="0">
-            <div id="Cargar_VPDireccion">
-                <div class="progress" role="progressbar" aria-label="Animated striped example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
-                    <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 75%"></div>
-                </div>
-            </div>
-
+            <div id="Cargar_VPDireccion"></div>
+            <div id="Crear_VPDireccion"></div>
+            <div id="Editar_VPDireccion"></div>
+            <div id="Detalle_VPDireccion"></div>
         </div>
     </div>
 </body>
-@section Scripts
-{
-    <script>
-        $(document).ready(function () {
-            CargarVPPeliculas();
-            $('#List-Peliculas').click(function () {
-                CargarVPPeliculas()
-            });
-            CargarVPActores();
-            $('#List-Actores').click(function () {
-                CargarVPActores()
-            });
-            CargarVPDirectores();
-            $('#List-Directores').click(function () {
-                CargarVPDirectores()
-            });
-            CargarVPGeneros();
-            $('#List-Generos').click(function () {
-                CargarVPGeneros()
-            });
-            CargarVPPedidos();
-            $('#List-Pedidos').click(function () {
-                CargarVPPedidos()
-            });
-            CargarVPClientes();
-            $('#List-Clientes').click(function () {
-                CargarVPClientes()
-            });
-            CargarVPDireccion();
-            $('#List-Direccion').click(function () {
-                CargarVPDireccion()
-            });
+
+<script>
+    $(document).ready(function () {
+
+        // Obtener la pestaña activa del localStorage
+        var activeTab = localStorage.getItem('activeTab');
+        //console.log("pestaña: ", activeTab);
+
+        if (activeTab) {
+            // Mostrar la pestaña almacenada
+            $('#' + activeTab).tab('show');
+            //console.log("cargando: ", activeTab);
+
+            // Cargar el contenido de la pestaña restaurada
+            switch (activeTab) {
+                case 'List-Peliculas':
+                    CargarVPPeliculas();
+                    break;
+                case 'List-Actores':
+                    CargarVPActores();
+                    break;
+                case 'List-Directores':
+                    CargarVPDirectores();
+                    break;
+                case 'List-Generos':
+                    CargarVPGeneros();
+                    break;
+                case 'List-Pedidos':
+                    CargarVPPedidos();
+                    break;
+                case 'List-Clientes':
+                    CargarVPClientes();
+                    break;
+                case 'List-Direccion':
+                    CargarVPDireccion();
+                    break;
+            }
+        }
+        else {
+            // Si no hay pestaña en localStorage, mostrar la pestaña predeterminada osea user-tab
+            $('#List-Peliculas').tab('show');
+            CargarVPPeliculas(); // Cargar el contenido de la pestaña Usuarios al inicio
+            //console.log("pestaña user activada");
+        }
+
+        // Manejar cambio de pestañas y almacenar en localStorage
+
+        $('button[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
+            var tabId = $(e.target).attr('id');
+            //console.log("pestaña activa seleccionada: ", tabId);
+            localStorage.setItem('activeTab', tabId);
+
+            // Cargar el contenido correspondiente a la pestaña seleccionada
+            switch (tabId) {
+                case 'List-Peliculas':
+                    CargarVPPeliculas();
+                    break;
+                case 'List-Actores':
+                    CargarVPActores();
+                    break;
+                case 'List-Directores':
+                    CargarVPDirectores();
+                    break;
+                case 'List-Generos':
+                    CargarVPGeneros();
+                    break;
+                case 'List-Pedidos':
+                    CargarVPPedidos();
+                    break;
+                case 'List-Clientes':
+                    CargarVPClientes();
+                    break;
+                case 'List-Direccion':
+                    CargarVPDireccion();
+                    break;
+            }
+        });
+    });
+
+    function CargarVPPeliculas() {
+        $('#Carga').show();
+
+        $('#Cargar_VPPeliculas').hide();
+        $("#Cargar_VPPeliculas").load('@Url.Action("ListaPeliculas", "Peliculas")', function () {
+            setTimeout(function () {
+                $('#Carga').hide();
+                $('#Cargar_VPPeliculas').show();
+            }, 2000);
+        });
+    }
+
+    function CargarVPActores() {
+        $('#Carga').show();
+        $('#Cargar_VPActores').hide();
+        $("#Cargar_VPActores").load('@Url.Action("ListaActores", "Actors")', function () {
+            setTimeout(function () {
+                $('#Carga').hide();
+                $('#Cargar_VPActores').show();
+            }, 2000);
+        });
+    }
+
+    function CargarVPDirectores() {
+        $('#Carga').show();
+        $('#Cargar_VPDirectores').hide();
+        $("#Cargar_VPDirectores").load('@Url.Action("ListaDirectores", "Directors")', function () {
+            setTimeout(function () {
+                $('#Carga').hide();
+                $('#Cargar_VPDirectores').show();
+            }, 2000);
+        });
+    }
+
+    function CargarVPGeneros() {
+        $('#Carga').show();
+        $('#Cargar_VPGeneros').hide();
+        $("#Cargar_VPGeneros").load('@Url.Action("ListaGeneros", "Generoes")', function () {
+            setTimeout(function () {
+                $('#Carga').hide();
+                $('#Cargar_VPGeneros').show();
+            }, 2000);
+        });
+    }
+
+    function CargarVPPedidos() {
+        $('#Carga').show();
+        $('#Cargar_VPPedidos').hide();
+        $("#Cargar_VPPedidos").load('@Url.Action("ListaPedidos", "Pedidoes")', function () {
+            setTimeout(function () {
+                $('#Carga').hide();
+                $('#Cargar_VPPedidos').show();
+            }, 2000);
+        });
+    }
+
+    function CargarVPClientes() {
+        $('#Carga').show();
+        $('#Cargar_VPClientes').hide();
+        $("#Cargar_VPClientes").load('@Url.Action("ListaClientes", "Clientes")', function () {
+            setTimeout(function () {
+                $('#Carga').hide();
+                $('#Cargar_VPClientes').show();
+            }, 2000);
+        });
+    }
+
+    function CargarVPDireccion() {
+        $('#Carga').show();
+        $('#Cargar_VPDireccion').hide();
+        $("#Cargar_VPDireccion").load('@Url.Action("ListaDireccion", "Direccion")', function () {
+            setTimeout(function () {
+                $('#Carga').hide();
+                $('#Cargar_VPDireccion').show();
+            }, 2000);
+        });
+    }
+
+
+
+
+
+    function CrearPelicula() {
+        $('#Carga').show();
+
+        $('#List-Actores').addClass('disabled');
+        $('#List-Directores').addClass('disabled');
+        $('#List-Actores').addClass('disabled');
+        $('#List-Pedidos').addClass('disabled');
+        $('#List-Clientes').addClass('disabled');
+        $('#List-Direccion').addClass('disabled');
+        $('#List-Generos').addClass('disabled');
+
+        $('#Cargar_VPPeliculas').hide();
+        $('#Crear_VPPeliculas').hide();
+        $('#Crear_VPPeliculas').load('@Url.Action("Create", "Peliculas")', function () {
+
+            setTimeout(function () {
+                $('#Carga').hide();
+                $('#Crear_VPPeliculas').show();
+            }, 2000);
+
         });
 
-        function CargarVPPeliculas() {
-            $("#Cargar_VPPeliculas").load('@Url.Action("ListaPeliculas", "Peliculas")');
-        }
+    }
 
-        function CargarVPActores() {
-            $("#Cargar_VPActores").load('@Url.Action("ListaActores", "Actors")');
-        }
+    function EditarPelicula(id) {
+        $('#Carga').show();
 
-        function CargarVPDirectores() {
-            $("#Cargar_VPDirectores").load('@Url.Action("ListaDirectores", "Directors")');
-        }
+        $('#List-Actores').addClass('disabled');
+        $('#List-Directores').addClass('disabled');
+        $('#List-Actores').addClass('disabled');
+        $('#List-Pedidos').addClass('disabled');
+        $('#List-Clientes').addClass('disabled');
+        $('#List-Direccion').addClass('disabled');
+        $('#List-Generos').addClass('disabled');
 
-        function CargarVPGeneros() {
-            $("#Cargar_VPGeneros").load('@Url.Action("ListaGeneros", "Generoes")');
-        }
-        function CargarVPPedidos() {
-            $("#Cargar_VPPedidos").load('@Url.Action("ListaPedidos", "Pedidoes")');
-        }
-        function CargarVPClientes() {
-            $("#Cargar_VPClientes").load('@Url.Action("ListaClientes", "Clientes")');
-        }
-        function CargarVPDireccion() {
-            $("#Cargar_VPDireccion").load('@Url.Action("ListaDireccion", "Direccion")');
-        }
-    </script>
+        $('#Cargar_VPPeliculas').hide();
+        $('#Editar_VPPeliculas').hide();
+        $('#Detalle_VPPeliculas').hide();//agregada
+        $('#Editar_VPPeliculas').load('@Url.Action("Edit", "Peliculas")' + '?id=' + id, function () {
 
-}
+            setTimeout(function () {
+                $('#Carga').hide();
+                $('#Editar_VPPeliculas').show();
+            }, 2000);
+        });
+    }
+    function DetallePelicula(id) {
+        $('#Carga').show();
+
+        $('#List-Actores').addClass('disabled');
+        $('#List-Directores').addClass('disabled');
+        $('#List-Actores').addClass('disabled');
+        $('#List-Pedidos').addClass('disabled');
+        $('#List-Clientes').addClass('disabled');
+        $('#List-Direccion').addClass('disabled');
+        $('#List-Generos').addClass('disabled');
+
+        $('#Cargar_VPPeliculas').hide();
+        $('#Detalle_VPPeliculas').hide();
+        $('#Detalle_VPPeliculas').load('@Url.Action("Details", "Peliculas")' + '?id=' + id, function () {
+
+            setTimeout(function () {
+                $('#Carga').hide();
+                $('#Detalle_VPPeliculas').show();
+            }, 2000);
+        });
+    }
+
+    function CrearActores() {
+        $('#Carga').show();
+
+        $('#List-Peliculas').addClass('disabled');
+        $('#List-Directores').addClass('disabled');
+        $('#List-Genero').addClass('disabled');
+        $('#List-Pedidos').addClass('disabled');
+        $('#List-Clientes').addClass('disabled');
+        $('#List-Direccion').addClass('disabled');
+
+        $('#Cargar_VPActores').hide();
+        $('#Crear_VPActores').hide();
+        $('#Crear_VPActores').load('@Url.Action("Create", "Actors")', function () {
+            setTimeout(function () {
+                $('#Carga').hide();
+                $('#Crear_VPActores').show();
+            }, 2000);
+        });
+    }
+    function EditarActores(id) {
+        $('#Carga').show();
+
+        $('#List-Peliculas').addClass('disabled');
+        $('#List-Directores').addClass('disabled');
+        $('#List-Genero').addClass('disabled');
+        $('#List-Pedidos').addClass('disabled');
+        $('#List-Clientes').addClass('disabled');
+        $('#List-Direccion').addClass('disabled');
+
+
+        $('#Cargar_VPActores').hide();
+        $('#Editar_VPActores').hide();
+        $('#Detalle_VPActores').hide();//agregada
+        $('#Editar_VPActores').load('@Url.Action("Edit", "Actors")' + '?id=' + id, function () {
+            setTimeout(function () {
+                $('#Carga').hide();
+                $('#Editar_VPActores').show();
+            }, 2000);
+        });
+    }
+    function DetalleActores(id) {
+        $('#Carga').show();
+
+        $('#List-Peliculas').addClass('disabled');
+        $('#List-Directores').addClass('disabled');
+        $('#List-Genero').addClass('disabled');
+        $('#List-Pedidos').addClass('disabled');
+        $('#List-Clientes').addClass('disabled');
+        $('#List-Direccion').addClass('disabled');
+
+
+        $('#Cargar_VPActores').hide();
+        $('#Detalle_VPActores').hide();
+        $('#Detalle_VPActores').load('@Url.Action("Details", "Actors")' + '?id=' + id, function () {
+            setTimeout(function () {
+                $('#Carga').hide();
+                $('#Detalle_VPActores').show();
+            }, 2000);
+        });
+    }
+
+    function CrearDirectores() {
+        $('#Carga').show();
+
+        $('#List-Peliculas').addClass('disabled');
+        $('#List-Actores').addClass('disabled');
+        $('#List-Generos').addClass('disabled');
+        $('#List-Pedidos').addClass('disabled');
+        $('#List-Clientes').addClass('disabled');
+        $('#List-Direccion').addClass('disabled');
+
+        $('#Cargar_VPDirectores').hide();
+        $('#Crear_VPDirectores').hide();
+        $('#Crear_VPDirectores').load('@Url.Action("Create", "Directors")', function () {
+            setTimeout(function () {
+                $('#Carga').hide();
+                $('#Crear_VPDirectores').show();
+            }, 2000);
+        });
+    }
+    function EditarDirectores(id) {
+        $('#Carga').show();
+
+        $('#List-Peliculas').addClass('disabled');
+        $('#List-Actores').addClass('disabled');
+        $('#List-Generos').addClass('disabled');
+        $('#List-Pedidos').addClass('disabled');
+        $('#List-Clientes').addClass('disabled');
+        $('#List-Direccion').addClass('disabled');
+
+        $('#Cargar_VPDirectores').hide();
+        $('#Editar_VPDirectores').hide();
+        $('#Detalle_VPDirectores').hide();//agregada
+        $('#Editar_VPDirectores').load('@Url.Action("Edit", "Directors")' + '?id=' + id, function () {
+            setTimeout(function () {
+                $('#Carga').hide();
+                $('#Editar_VPDirectores').show();
+            }, 2000);
+        });
+    }
+    function DetalleDirectores(id) {
+        $('#Carga').show();
+
+        $('#List-Peliculas').addClass('disabled');
+        $('#List-Actores').addClass('disabled');
+        $('#List-Generos').addClass('disabled');
+        $('#List-Pedidos').addClass('disabled');
+        $('#List-Clientes').addClass('disabled');
+        $('#List-Direccion').addClass('disabled');
+
+        $('#Cargar_VPDirectores').hide();
+        $('#Detalle_VPDirectores').hide();
+        $('#Detalle_VPDirectores').load('@Url.Action("Details", "Directors")' + '?id=' + id, function () {
+            setTimeout(function () {
+                $('#Carga').hide();
+                $('#Detalle_VPDirectores').show();
+            }, 2000);
+        });
+    }
+    function CrearGeneros() {
+        $('#Carga').show();
+
+        $('#List-Peliculas').addClass('disabled');
+        $('#List-Actores').addClass('disabled');
+        $('#List-Directores').addClass('disabled');
+        $('#List-Pedidos').addClass('disabled');
+        $('#List-Clientes').addClass('disabled');
+        $('#List-Direccion').addClass('disabled');
+
+        $('#Cargar_VPGeneros').hide();
+        $('#Crear_VPGeneros').hide();
+        $('#Crear_VPGeneros').load('@Url.Action("Create", "Generoes")', function () {
+            setTimeout(function () {
+                $('#Carga').hide();
+                $('#Crear_VPGeneros').show();
+            }, 2000);
+        });
+    }
+    function EditarGeneros(id) {
+        $('#Carga').show();
+
+        $('#List-Peliculas').addClass('disabled');
+        $('#List-Actores').addClass('disabled');
+        $('#List-Directores').addClass('disabled');
+        $('#List-Pedidos').addClass('disabled');
+        $('#List-Clientes').addClass('disabled');
+        $('#List-Direccion').addClass('disabled');
+
+
+        $('#Cargar_VPGeneros').hide();
+        $('#Editar_VPGeneros').hide();
+        $('#Detalle_VPGeneros').hide();//agregada
+        $('#Editar_VPGeneros').load('@Url.Action("Edit", "Generoes")' + '?id=' + id, function () {
+            setTimeout(function () {
+                $('#Carga').hide();
+                $('#Editar_VPGeneros').show();
+            }, 2000);
+        });
+    }
+    function DetalleGeneros(id) {
+        $('#Carga').show();
+
+        $('#List-Peliculas').addClass('disabled');
+        $('#List-Actores').addClass('disabled');
+        $('#List-Directores').addClass('disabled');
+        $('#List-Pedidos').addClass('disabled');
+        $('#List-Clientes').addClass('disabled');
+        $('#List-Direccion').addClass('disabled');
+
+
+        $('#Cargar_VPGeneros').hide();
+        $('#Detalle_VPGeneros').hide();
+        $('#Detalle_VPGeneros').load('@Url.Action("Details", "Generoes")' + '?id=' + id, function () {
+            setTimeout(function () {
+                $('#Carga').hide();
+                $('#Detalle_VPGeneros').show();
+            }, 2000);
+        });
+    }
+
+    function CrearPedidos() {
+        $('#Carga').show();
+
+        $('#List-Peliculas').addClass('disabled');
+        $('#List-Actores').addClass('disabled');
+        $('#List-Directores').addClass('disabled');
+        $('#List-Generos').addClass('disabled');
+        $('#List-Clientes').addClass('disabled');
+        $('#List-Direccion').addClass('disabled');
+
+        $('#Cargar_VPPedidos').hide();
+        $('#Crear_VPPedidos').hide();
+        $('#Crear_VPPedidos').load('@Url.Action("Create", "Pedidoes")', function () {
+            setTimeout(function () {
+                $('#Carga').hide();
+                $('#Crear_VPPedidos').show();
+            }, 2000);
+        });
+    }
+    function EditarPedidos(id) {
+        $('#Carga').show();
+
+        $('#List-Peliculas').addClass('disabled');
+        $('#List-Actores').addClass('disabled');
+        $('#List-Directores').addClass('disabled');
+        $('#List-Generos').addClass('disabled');
+        $('#List-Clientes').addClass('disabled');
+        $('#List-Direccion').addClass('disabled');
+
+
+        $('#Cargar_VPPedidos').hide();
+        $('#Editar_VPPedidos').hide();
+        $('#Detalle_VPPedidos').hide();//agregada
+        $('#Editar_VPPedidos').load('@Url.Action("Edit", "Pedidoes")' + '?id=' + id, function () {
+            setTimeout(function () {
+                $('#Carga').hide();
+                $('#Editar_VPPedidos').show();
+            }, 2000);
+        });
+    }
+    function DetallePedidos(id) {
+        $('#Carga').show();
+
+        $('#List-Peliculas').addClass('disabled');
+        $('#List-Actores').addClass('disabled');
+        $('#List-Directores').addClass('disabled');
+        $('#List-Generos').addClass('disabled');
+        $('#List-Clientes').addClass('disabled');
+        $('#List-Direccion').addClass('disabled');
+
+
+        $('#Cargar_VPPedidos').hide();
+        $('#Detalle_VPPedidos').hide();
+        $('#Detalle_VPPedidos').load('@Url.Action("Details", "Pedidoes")' + '?id=' + id, function () {
+            setTimeout(function () {
+                $('#Carga').hide();
+                $('#Detalle_VPPedidos').show();
+            }, 2000);
+        });
+    }
+
+    function CrearClientes() {
+        $('#Carga').show();
+
+        $('#List-Peliculas').addClass('disabled');
+        $('#List-Actores').addClass('disabled');
+        $('#List-Directores').addClass('disabled');
+        $('#List-Generos').addClass('disabled');
+        $('#List-Pedidos').addClass('disabled');
+        $('#List-Direccion').addClass('disabled');
+
+        $('#Cargar_VPClientes').hide();
+        $('#Crear_VPClientes').hide();
+        $('#Crear_VPClientes').load('@Url.Action("Create", "Clientes")', function () {
+            setTimeout(function () {
+                $('#Carga').hide();
+                $('#Crear_VPClientes').show();
+            }, 2000);
+        });
+    }
+    function EditarClientes(id) {
+        $('#Carga').show();
+
+        $('#List-Peliculas').addClass('disabled');
+        $('#List-Actores').addClass('disabled');
+        $('#List-Directores').addClass('disabled');
+        $('#List-Generos').addClass('disabled');
+        $('#List-Pedidos').addClass('disabled');
+        $('#List-Direccion').addClass('disabled');
+
+
+        $('#Cargar_VPClientes').hide();
+        $('#Editar_VPClientes').hide();
+        $('#Detalle_VPClientes').hide();//agregada
+        $('#Editar_VPClientes').load('@Url.Action("Edit", "Clientes")' + '?id=' + id, function () {
+            setTimeout(function () {
+                $('#Carga').hide();
+                $('#Editar_VPClientes').show();
+            }, 2000);
+        });
+    }
+    function DetalleClientes(id) {
+        $('#Carga').show();
+
+        $('#List-Peliculas').addClass('disabled');
+        $('#List-Actores').addClass('disabled');
+        $('#List-Directores').addClass('disabled');
+        $('#List-Generos').addClass('disabled');
+        $('#List-Pedidos').addClass('disabled');
+        $('#List-Direccion').addClass('disabled');
+
+
+        $('#Cargar_VPClientes').hide();
+        $('#Detalle_VPClientes').hide();
+        $('#Detalle_VPClientes').load('@Url.Action("Details", "Clientes")' + '?id=' + id, function () {
+            setTimeout(function () {
+                $('#Carga').hide();
+                $('#Detalle_VPClientes').show();
+            }, 2000);
+        });
+    }
+
+    function CrearDireccion() {
+        $('#Carga').show();
+
+        $('#List-Peliculas').addClass('disabled');
+        $('#List-Actores').addClass('disabled');
+        $('#List-Directores').addClass('disabled');
+        $('#List-Generos').addClass('disabled');
+        $('#List-Pedidos').addClass('disabled');
+        $('#List-Clientes').addClass('disabled');
+
+        $('#Cargar_VPDireccion').hide();
+        $('#Crear_VPDireccion').hide();
+        $('#Crear_VPDireccion').load('@Url.Action("Create", "Direccion")', function () {
+            setTimeout(function () {
+                $('#Carga').hide();
+                $('#Crear_VPDireccion').show();
+            }, 2000);
+        });
+    }
+    function EditarDireccion(id) {
+        $('#Carga').show();
+
+        $('#List-Peliculas').addClass('disabled');
+        $('#List-Actores').addClass('disabled');
+        $('#List-Directores').addClass('disabled');
+        $('#List-Generos').addClass('disabled');
+        $('#List-Pedidos').addClass('disabled');
+        $('#List-Clientes').addClass('disabled');
+
+
+        $('#Cargar_VPDireccion').hide();
+        $('#Editar_VPDireccion').hide();
+        $('#Detalle_VPDireccion').hide();//agregada
+        $('#Editar_VPDireccion').load('@Url.Action("Edit", "Direccion")' + '?id=' + id, function () {
+            setTimeout(function () {
+                $('#Carga').hide();
+                $('#Editar_VPDireccion').show();
+            }, 2000);
+        });
+    }
+    function DetalleDireccion(id) {
+        $('#Carga').show();
+
+        $('#List-Peliculas').addClass('disabled');
+        $('#List-Actores').addClass('disabled');
+        $('#List-Directores').addClass('disabled');
+        $('#List-Generos').addClass('disabled');
+        $('#List-Pedidos').addClass('disabled');
+        $('#List-Clientes').addClass('disabled');
+
+
+        $('#Cargar_VPDireccion').hide();
+        $('#Detalle_VPDireccion').hide();
+        $('#Detalle_VPDireccion').load('@Url.Action("Details", "Direccion")' + '?id=' + id, function () {
+            setTimeout(function () {
+                $('#Carga').hide();
+                $('#Detalle_VPDireccion').show();
+            }, 2000);
+        });
+    }
+</script>
+

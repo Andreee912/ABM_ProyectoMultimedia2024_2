@@ -15,7 +15,7 @@
             
             <div class="form-group">
                 <label asp-for="Titulo" class="control-label"></label>
-                <input asp-for="Titulo" class="form-control" />
+                <input asp-for="Titulo" class="form-control" required autocomplete="off" />
                 <span asp-validation-for="Titulo" class="text-danger"></span>
             </div>
     </div>
@@ -23,15 +23,15 @@
             
             <div class="form-group">
                 <label asp-for="Link" class="control-label"></label>
-                <input asp-for="Link" class="form-control" />
+                <input asp-for="Link" class="form-control" required autocomplete="off" />
                 <span asp-validation-for="Link" class="text-danger"></span>
             </div>
         </div>
         <div class="col-md-4">
             <div class="form-group">
                 <label asp-for="Precio" class="control-label"></label>
-                
-                    <input asp-for="Precio" class="form-control" />
+
+                <input asp-for="Precio" class="form-control" required autocomplete="off" />
                 
                 <span asp-validation-for="Precio" class="text-danger"></span>
             </div>
@@ -44,7 +44,7 @@
             <div class="form-group">
                 <label asp-for="Agno" class="control-label">Año</label>
 
-                <input asp-for="Agno" class="form-control" />
+                <input asp-for="Agno" class="form-control" required autocomplete="off" />
 
                 <span asp-validation-for="Agno" class="text-danger"></span>
                 
@@ -54,7 +54,7 @@
         <div class="col-md-4">
             <div class="form-group">
                 <label asp-for="Imagen" class="control-label"></label>
-                <input asp-for="Imagen" class="form-control" />
+                <input asp-for="Imagen" class="form-control" required autocomplete="off" />
                 <span asp-validation-for="Imagen" class="text-danger"></span>
             </div>
         </div>
@@ -62,8 +62,8 @@
         <div class="col-md-4">
             <div class="form-group">
                 <label asp-for="Duracion" class="control-label"></label>
-                
-                    <input asp-for="Duracion" class="form-control" />
+
+                <input asp-for="Duracion" class="form-control" required autocomplete="off" />
                 
                 <span asp-validation-for="Duracion" class="text-danger"></span>
             </div>
@@ -72,7 +72,7 @@
         <div class="col-md-4 text-center">
             <div class="form-group">
                     <label asp-for="Sinopsis" class="control-label"></label>
-                    <input asp-for="Sinopsis" class="form-control" />
+                    <input asp-for="Sinopsis" class="form-control" required autocomplete="off" />
                     <span asp-validation-for="Sinopsis" class="text-danger"></span>
             </div>
         </div>

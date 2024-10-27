@@ -15,12 +15,12 @@ namespace ABM_ProyectoMultimedia2024.Controllers
 {
     public class GeneroesController : Controller
     {
-        
+
         private readonly IGenero _Genero;
 
         public GeneroesController(IGenero genero)
         {
-            
+
             _Genero = genero;
         }
 
@@ -51,13 +51,13 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            return View(genero);
+            return PartialView(genero);
         }
 
         // GET: Generoes/Create
         public IActionResult Create()
         {
-            return View();
+            return PartialView();
         }
 
         // POST: Generoes/Create
@@ -73,24 +73,18 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 await _Genero.createGenero(generodto);
                 return RedirectToAction("Index", "Mantenedores");
             }
-            return View(genero);
+            return PartialView(genero);
         }
 
         // GET: Generoes/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
+
 
             var genero = await _Genero.GetGeneroDetallsAsync(id.Value);
-            if (genero == null)
-            {
-                return NotFound();
-            }
+
             var generodto = genero.ToDto();
-            return View(generodto);
+            return PartialView(generodto);
         }
 
         // POST: Generoes/Edit/5
@@ -100,26 +94,15 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, GeneroDTO genero)
         {
-            if (id != genero.IdGenero)
-            {
-                return NotFound();
-            }
 
-            if (ModelState.IsValid)
-            {
-                var generodto = genero.ToOriginal();
-                var result = await _Genero.updateGenero(generodto);
 
-                if (result) // Si la actualización fue exitosa
-                {
-                    return RedirectToAction("Index", "Mantenedores");
-                }
-                else
-                {
-                    return NotFound();
-                }
-            }
-            return View(genero);
+            var generodto = genero.ToOriginal();
+            var result = await _Genero.updateGenero(generodto);
+
+
+            return RedirectToAction("Index", "Mantenedores");
+
+            
         }
 
         // GET: Generoes/Delete/5
@@ -136,7 +119,7 @@ namespace ABM_ProyectoMultimedia2024.Controllers
                 return NotFound();
             }
 
-            return View(genero);
+            return PartialView(genero);
         }
 
         // POST: Generoes/Delete/5

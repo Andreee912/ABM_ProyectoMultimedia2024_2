@@ -55,18 +55,12 @@ namespace ABM_ProyectoMultimedia2024.Services.Repository
             return actor;
         }
 
-        public async Task<bool> updateActor(Actor Actor)
+        public async Task<Actor> updateActor(Actor Actor)
         {
-            try
-            {
+            
                 _context.Actor.Update(Actor);
                 await _context.SaveChangesAsync();
-                return true;  // Retorna true si la actualización es exitosa.
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                return false;  // Retorna false en caso de error, como conflictos de concurrencia.
-            }
+                return Actor; 
         }
         public async Task<bool> ActorExistsAsync(int id)
         {

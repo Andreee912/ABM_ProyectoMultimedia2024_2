@@ -40,7 +40,7 @@ public partial class SuperCineContext : DbContext
 
     public virtual DbSet<Pelicula> Pelicula { get; set; }
 
-    
+   
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<DetalleActor>(entity =>

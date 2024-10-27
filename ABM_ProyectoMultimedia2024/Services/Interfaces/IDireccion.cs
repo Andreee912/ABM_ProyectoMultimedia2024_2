@@ -9,7 +9,7 @@ namespace ABM_ProyectoMultimedia2024.Services.Interfaces
 
         Task<bool> createDireccion(Direccion d);
 
-        Task<bool> updateDireccion(Direccion direccion);
+        Task<Direccion> updateDireccion(Direccion direccion);
 
         Task<bool> DeleteDireccionAsync(int id);
 

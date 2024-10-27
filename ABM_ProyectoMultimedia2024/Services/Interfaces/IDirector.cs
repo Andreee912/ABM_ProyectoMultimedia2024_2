@@ -9,7 +9,7 @@ namespace ABM_ProyectoMultimedia2024.Services.Interfaces
 
         Task<bool> createDirector(Director D);
 
-        Task<bool> updateDirector(Director Director);
+        Task<Director> updateDirector(Director Director);
 
         Task<bool> DeleteDirectorAsync(int id);
         Task<bool> DirectorExistsAsync(int id);

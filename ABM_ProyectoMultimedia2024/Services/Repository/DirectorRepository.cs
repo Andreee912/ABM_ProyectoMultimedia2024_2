@@ -58,18 +58,13 @@ namespace ABM_ProyectoMultimedia2024.Services.Repository
             return director;
         }
 
-        public async Task<bool> updateDirector(Director Director)
+        public async Task<Director> updateDirector(Director Director)
         {
-            try
-            {
+            
                 _context.Director.Update(Director);
                 await _context.SaveChangesAsync();
-                return true;  // Retorna true si la actualización es exitosa.
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                return false;  // Retorna false en caso de error, como conflictos de concurrencia.
-            }
+                return Director;  
+                
         }
         public async Task<bool> DirectorExistsAsync(int id)
         {
