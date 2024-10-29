@@ -74,7 +74,8 @@
                         <div class="d-flex flex-column align-items-end">
                             <a onclick="EditarDireccion(@item.IdDireccion )" class="btn btn-primary btn-sm mt-1">Editar</a>
                             <a onclick="DetalleDireccion(@item.IdDireccion )"  class="btn btn-warning btn-sm mt-1">Detalles</a>
-                            <a asp-action="Delete" asp-route-id="@item.IdDireccion" class="btn btn-danger btn-sm mt-1">Eliminar</a>
+                            
+                            <a href="#" class="btn btn-danger btn-sm mt-1" onclick="abrirModalEliminar(@item.IdDireccion)">Eliminar</a>
                     </div>
             </td>
         </tr>
@@ -82,7 +83,20 @@
     </tbody>
 </table>
 </div>
-
+<!-- Modal -->
+<div class="modal fade" id="modalEliminar" tabindex="-1" role="dialog" aria-labelledby="modalEliminarLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+            </div>
+            <div class="modal-body" id="contenidoModalEliminar">
+                <!-- Aquí se cargará el contenido de delete.cshtml -->
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
     <script>
         $(document).ready(function () {
             new DataTable('#tablaDireccion', {
@@ -103,4 +117,18 @@
                 }
             });
         });
+
+    function abrirModalEliminar(id) {
+        $.ajax({
+            url: '/Direccion/Delete/' + id,
+            type: 'GET',
+            success: function (data) {
+                $('#contenidoModalEliminar').html(data);
+                $('#modalEliminar').modal('show');
+            },
+            error: function () {
+                alert('Error al cargar los datos.');
+            }
+        });
+    }
     </script>

@@ -1,15 +1,101 @@
-﻿@model IEnumerable<ABM_ProyectoMultimedia2024.Models.DTOs.PedidoDTO>
+﻿@model ABM_ProyectoMultimedia2024.Models.FormularioView
 
 @*
     For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 *@
 @{
 }
-<body>
-    
-          @*   <div class="form-group">
-                <label asp-for="IdCliente" class="control-label">Cliente</label>
-                <select asp-for="IdCliente" class="form-control form-select" asp-items="ViewBag.IdCliente"></select>
-            </div> *@
+
+
         
+<body class="container mt-4">
+
+    <!-- Lista desplegable de clientes -->
+    <div class="mb-3">
+        <div class="form-group">
+            <label asp-for="IdCliente" class="control-label">Cliente</label>
+            <select asp-for="IdCliente" class="form-control form-select" asp-items="ViewBag.IdCliente"></select>
+        </div>
+        <div class="row mt-2">
+            <div class="col-md-4">
+                <input type="text" id="nombreCliente" class="form-control" placeholder="Nombre del cliente" readonly>
+            </div>
+            <div class="col-md-4">
+                <input type="text" id="telefonoCliente" class="form-control" placeholder="Teléfono" readonly>
+            </div>
+            <div class="col-md-4">
+                <input type="text" id="emailCliente" class="form-control" placeholder="Email" readonly>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lista desplegable de direcciones -->
+    <div class="form-group">
+        <label asp-for="IdDireccion" class="control-label">Direccion</label>
+        <select asp-for="IdDireccion" class="form-control form-select" asp-items="ViewBag.IdDireccion"></select>
+    </div>
+
+        <div class="row mt-2">
+            <div class="col-md-4">
+                <input type="text" id="direccionCliente" class="form-control" placeholder="Dirección" readonly>
+            </div>
+            <div class="col-md-4">
+                <input type="text" id="ciudadCliente" class="form-control" placeholder="Ciudad" readonly>
+            </div>
+            <div class="col-md-4">
+                <input type="text" id="codigoPostalCliente" class="form-control" placeholder="Código Postal" readonly>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lista de productos -->
+    <div class="mb-3">
+        <label for="productos" class="form-label">Productos:</label>
+        <div class="input-group">
+            <select id="productos" class="form-select" onchange="llenarDatosProducto()">
+                <option value="">Seleccione un producto</option>
+                <!-- Opciones de productos aquí -->
+            </select>
+            <input type="text" id="valorUnitario" class="form-control" placeholder="Valor Unitario" readonly>
+            <input type="number" id="cantidadProducto" class="form-control" placeholder="Cantidad">
+            <button class="btn btn-primary" onclick="agregarProducto()">Agregar</button>
+        </div>
+    </div>
+
+    <!-- Tabla de detalles de la factura -->
+    <div class="table-responsive mb-4">
+        <table class="table table-bordered">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Cantidad</th>
+                    <th>Valor Unitario</th>
+                    <th>Valor Total</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="detalleFactura">
+                <!-- Filas de productos agregados aquí -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Totales -->
+    <div class="row">
+        <div class="col-md-4">
+            <label for="valorSubtotal" class="form-label">Subtotal:</label>
+            <input type="text" id="valorSubtotal" class="form-control" readonly>
+        </div>
+        <div class="col-md-4">
+            <label for="valorIVA" class="form-label">IVA:</label>
+            <input type="text" id="valorIVA" class="form-control" readonly>
+        </div>
+        <div class="col-md-4">
+            <label for="valorTotal" class="form-label">Total:</label>
+            <input type="text" id="valorTotal" class="form-control" readonly>
+        </div>
+    </div>
+
+    
 </body>

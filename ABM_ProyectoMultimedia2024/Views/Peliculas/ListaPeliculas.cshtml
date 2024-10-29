@@ -33,7 +33,7 @@
 </div>
 <div class="row" style="height: 10px;">
 </div>
-<div class="Tabla">
+
 <table class="table table-striped table-hover table-bordered" id="tablapelicula">
     <thead class="table-dark">
         <tr>
@@ -110,7 +110,7 @@
                     <div class=" text-end">
                         <a  class="btn btn-primary btn-sm" onclick="EditarPelicula(@item.IdPelicula)">Editar</a>
                             <a class="btn btn-warning btn-sm mt-1" onclick="DetallePelicula(@item.IdPelicula )">Detalles</a>
-                        <a asp-action="Delete" asp-route-id="@item.IdPelicula" class="btn btn-danger btn-sm mt-1">Eliminar</a>
+                        <a href="#" class="btn btn-danger btn-sm mt-1" onclick="abrirModalEliminar(@item.IdPelicula)">Eliminar</a>
                             
                     </div>
                 </td>
@@ -119,6 +119,22 @@
         }
     </tbody>
 </table>
+<!-- Modal -->
+<div class="modal fade" id="modalEliminar" tabindex="-1" role="dialog" aria-labelledby="modalEliminarLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+               
+               
+            </div>
+            <div class="modal-body" id="contenidoModalEliminar">
+                <!-- Aquí se cargará el contenido de delete.cshtml -->
+            </div>
+            <div class="modal-footer">
+                
+            </div>
+        </div>
+    </div>
 </div>
 
 <script>
@@ -127,7 +143,12 @@
             searching: false,
             paging: false,
             info: false,
-            fixedHeader: true,
+            lengthChange: false,
+            scrollX: true,
+            scrollY: '400px',
+            scrollCollapse: true,
+            destroy: true,
+            
                 language: {
                 "processing": "Procesando...",
                 "search": "Buscar:",
@@ -143,6 +164,20 @@
         });
 
     });
+
+    function abrirModalEliminar(id) {
+        $.ajax({
+            url: '/Peliculas/Delete/' + id,
+            type: 'GET',
+            success: function (data) {
+                $('#contenidoModalEliminar').html(data);
+                $('#modalEliminar').modal('show');
+            },
+            error: function () {
+                alert('Error al cargar los datos.');
+            }
+        });
+    }
 
 </script>
 

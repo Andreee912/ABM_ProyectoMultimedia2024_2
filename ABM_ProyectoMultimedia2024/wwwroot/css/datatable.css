@@ -1,0 +1,9 @@
+﻿table.dataTable thead th {
+    text-align: left;
+    white-space: nowrap;
+    padding: 8px;
+}
+
+table.dataTable {
+    width: 100%; /* Ocupa el ancho completo */
+}

@@ -7,8 +7,10 @@
 <body class="Animacion">
     <div style="padding-top: 20px">
         <div class="full-height bg-light d-flex flex-column">
-            <div class="bg-light" style="width: 100%;">
+            <div class="bg-light d-flex align-items-center justify-content-between" style="width: 100%;">
                 <h1>Mantenedores</h1>
+                
+                <input type="text" id="generalSearch" placeholder="Buscar..." class="form-control" style="width: 250px;">
             </div>
         </div>
     </div>
@@ -85,60 +87,40 @@
             <div id="Detalle_VPDireccion"></div>
         </div>
     </div>
+    
 </body>
 
 <script>
     $(document).ready(function () {
-
         // Obtener la pestaña activa del localStorage
         var activeTab = localStorage.getItem('activeTab');
-        //console.log("pestaña: ", activeTab);
 
         if (activeTab) {
-            // Mostrar la pestaña almacenada
+            // Mostrar la pestaña almacenada y cargar su contenido
             $('#' + activeTab).tab('show');
-            //console.log("cargando: ", activeTab);
-
-            // Cargar el contenido de la pestaña restaurada
-            switch (activeTab) {
-                case 'List-Peliculas':
-                    CargarVPPeliculas();
-                    break;
-                case 'List-Actores':
-                    CargarVPActores();
-                    break;
-                case 'List-Directores':
-                    CargarVPDirectores();
-                    break;
-                case 'List-Generos':
-                    CargarVPGeneros();
-                    break;
-                case 'List-Pedidos':
-                    CargarVPPedidos();
-                    break;
-                case 'List-Clientes':
-                    CargarVPClientes();
-                    break;
-                case 'List-Direccion':
-                    CargarVPDireccion();
-                    break;
-            }
-        }
-        else {
-            // Si no hay pestaña en localStorage, mostrar la pestaña predeterminada osea user-tab
+            cargarContenidoPestana(activeTab);
+        } else {
+            // Mostrar la pestaña predeterminada
             $('#List-Peliculas').tab('show');
-            CargarVPPeliculas(); // Cargar el contenido de la pestaña Usuarios al inicio
-            //console.log("pestaña user activada");
+            CargarVPPeliculas();
         }
 
         // Manejar cambio de pestañas y almacenar en localStorage
-
         $('button[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
             var tabId = $(e.target).attr('id');
-            //console.log("pestaña activa seleccionada: ", tabId);
             localStorage.setItem('activeTab', tabId);
+            cargarContenidoPestana(tabId);
+        });
 
-            // Cargar el contenido correspondiente a la pestaña seleccionada
+        // Función de búsqueda general
+        $('#generalSearch').on('keyup', function () {
+            var searchValue = $(this).val().toLowerCase();
+            $('.tab-pane.active .table tbody tr').filter(function () {
+                $(this).toggle($(this).text().toLowerCase().indexOf(searchValue) > -1);
+            });
+        });
+
+        function cargarContenidoPestana(tabId) {
             switch (tabId) {
                 case 'List-Peliculas':
                     CargarVPPeliculas();
@@ -162,8 +144,9 @@
                     CargarVPDireccion();
                     break;
             }
-        });
+        }
     });
+
 
     function CargarVPPeliculas() {
         $('#Carga').show();

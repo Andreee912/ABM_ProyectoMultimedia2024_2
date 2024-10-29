@@ -1,6 +1,7 @@
 ﻿using ABM_ProyectoMultimedia2024.Models.Contexts;
 using ABM_ProyectoMultimedia2024.Models.Tables;
 using ABM_ProyectoMultimedia2024.Services.Interfaces;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 
 namespace ABM_ProyectoMultimedia2024.Services.Repository
@@ -64,5 +65,16 @@ namespace ABM_ProyectoMultimedia2024.Services.Repository
                 return direccion;  // Retorna true si la actualización es exitosa.
             
         }
+        public async Task<List<SelectListItem>> GetFormattedDireccionesAsync()
+        {
+            var direcciones = await _context.Direccion.Select(d => new SelectListItem
+            {
+                Value = d.IdDireccion.ToString(),
+                Text = $"{d.Pais}, {d.Ciudad} - {d.CodigoPostal}" // Formato País, Ciudad - Detalle
+            }).ToListAsync();
+
+            return direcciones;
+        }
+
     }
 }

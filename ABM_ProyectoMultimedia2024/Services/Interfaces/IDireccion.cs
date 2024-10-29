@@ -1,4 +1,5 @@
 ﻿using ABM_ProyectoMultimedia2024.Models.Tables;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace ABM_ProyectoMultimedia2024.Services.Interfaces
 {
@@ -14,5 +15,7 @@ namespace ABM_ProyectoMultimedia2024.Services.Interfaces
         Task<bool> DeleteDireccionAsync(int id);
 
         Task<bool> DireccionExistsAsync(int id);
+
+        Task<List<SelectListItem>> GetFormattedDireccionesAsync();
     }
 }
