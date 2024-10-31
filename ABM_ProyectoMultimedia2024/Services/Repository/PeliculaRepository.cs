@@ -73,10 +73,7 @@ namespace ABM_ProyectoMultimedia2024.Services.Repository
             
                 _context.Pelicula.Update(pelicula);
                 await _context.SaveChangesAsync();
-                return pelicula;  // Retorna true si la actualización es exitosa.
-            
-           
-                  // Retorna false en caso de error, como conflictos de concurrencia.
+                return pelicula;  
             
         }
         public async Task<bool> PeliculaExistsAsync(int id)

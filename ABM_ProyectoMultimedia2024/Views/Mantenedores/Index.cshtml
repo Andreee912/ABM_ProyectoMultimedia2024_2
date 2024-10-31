@@ -113,11 +113,17 @@
         });
 
         // Función de búsqueda general
+        let searchTimeout;
+
         $('#generalSearch').on('keyup', function () {
-            var searchValue = $(this).val().toLowerCase();
-            $('.tab-pane.active .table tbody tr').filter(function () {
-                $(this).toggle($(this).text().toLowerCase().indexOf(searchValue) > -1);
-            });
+            clearTimeout(searchTimeout);
+
+            searchTimeout = setTimeout(function () {
+                var searchValue = $('#generalSearch').val().toLowerCase();
+                $('.tab-pane.active .table tbody tr').filter(function () {
+                    $(this).toggle($(this).text().toLowerCase().indexOf(searchValue) > -1);
+                });
+            }, 300); 
         });
 
         function cargarContenidoPestana(tabId) {

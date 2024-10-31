@@ -8,36 +8,37 @@
 
 
         
-<body class="container mt-4">
+<body>
 
     <!-- Lista desplegable de clientes -->
     <div class="mb-3">
         <div class="form-group">
             <label asp-for="IdCliente" class="control-label">Cliente</label>
-            <select asp-for="IdCliente" class="form-control form-select" asp-items="ViewBag.IdCliente"></select>
+            <select asp-for="IdCliente" class="form-control form-select" asp-items="ViewBag.IdCliente" id="IdCliente"></select>
         </div>
-        <div class="row mt-2">
-            <div class="col-md-4">
-                <input type="text" id="nombreCliente" class="form-control" placeholder="Nombre del cliente" readonly>
-            </div>
-            <div class="col-md-4">
-                <input type="text" id="telefonoCliente" class="form-control" placeholder="Teléfono" readonly>
-            </div>
-            <div class="col-md-4">
-                <input type="text" id="emailCliente" class="form-control" placeholder="Email" readonly>
-            </div>
+    </div>
+    <div class="row mt-2">
+        <div class="col-md-4">
+            <input type="text" id="Nombre" class="form-control" placeholder="Nombre Completo" readonly>
+        </div>
+        <div class="col-md-4">
+            <input type="text" id="Correo" class="form-control" placeholder="Correo" readonly>
+        </div>
+        <div class="col-md-4">
+            <input type="text" id="Telefono" class="form-control" placeholder="Numero" readonly>
         </div>
     </div>
 
-    <!-- Lista desplegable de direcciones -->
     <div class="form-group">
         <label asp-for="IdDireccion" class="control-label">Direccion</label>
-        <select asp-for="IdDireccion" class="form-control form-select" asp-items="ViewBag.IdDireccion"></select>
+        <select asp-for="IdDireccion" class="form-control form-select" id="IdDireccion"></select>
     </div>
+   
+   
 
         <div class="row mt-2">
             <div class="col-md-4">
-                <input type="text" id="direccionCliente" class="form-control" placeholder="Dirección" readonly>
+                <input type="text" id="direccionCliente" class="form-control" placeholder="Pais" readonly>
             </div>
             <div class="col-md-4">
                 <input type="text" id="ciudadCliente" class="form-control" placeholder="Ciudad" readonly>
@@ -46,7 +47,7 @@
                 <input type="text" id="codigoPostalCliente" class="form-control" placeholder="Código Postal" readonly>
             </div>
         </div>
-    </div>
+    
 
     <!-- Lista de productos -->
     <div class="mb-3">
@@ -99,3 +100,46 @@
 
     
 </body>
+<script>
+    $(document).ready(function () {
+        $('#IdCliente').change(function () {
+            var clienteId = $(this).val();
+
+            // Cargar direcciones del cliente
+            $.ajax({
+                url: '/Formulario/GetDireccionesByCliente',
+                type: 'GET',
+                data: { clienteId: clienteId },
+                success: function (direcciones) {
+                    var direccionSelect = $('#IdDireccion');
+                    direccionSelect.empty();
+
+                    $.each(direcciones, function (index, direccion) {
+                        direccionSelect.append(new Option(direccion.text, direccion.value));
+                    });
+                }
+            });
+
+            // Cargar datos del cliente
+            $.ajax({
+                url: '/Formulario/GetClienteDetails',
+                type: 'GET',
+                data: { clienteId: clienteId },
+                success: function (cliente) {
+                    if (cliente) {
+                        $('#Nombre').val(cliente.nombre);
+                        $('#Correo').val(cliente.correo);
+                        $('#Telefono').val(cliente.telefono);
+                    } else {
+                        $('#Nombre').val('');
+                        $('#Correo').val('');
+                        $('#Telefono').val('');
+                    }
+                }
+            });
+        });
+    });
+
+
+
+</script>

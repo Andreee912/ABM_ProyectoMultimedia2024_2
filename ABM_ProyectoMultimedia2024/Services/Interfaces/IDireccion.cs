@@ -17,5 +17,7 @@ namespace ABM_ProyectoMultimedia2024.Services.Interfaces
         Task<bool> DireccionExistsAsync(int id);
 
         Task<List<SelectListItem>> GetFormattedDireccionesAsync();
+
+        Task<List<SelectListItem>> GetDireccionesByClienteAsync(int clienteId);
     }
 }

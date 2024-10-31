@@ -76,5 +76,19 @@ namespace ABM_ProyectoMultimedia2024.Services.Repository
             return direcciones;
         }
 
+        public async Task<List<SelectListItem>> GetDireccionesByClienteAsync(int clienteId)
+        {
+            var direcciones = await _context.DetalleDireccion
+                .Where(dd => dd.IdCliente == clienteId)
+                .Select(dd => new SelectListItem
+                {
+                    Value = dd.IdDireccion.ToString(),
+                    Text = $"{dd.IdDireccionNavigation.Pais}, {dd.IdDireccionNavigation.Ciudad} - {dd.IdDireccionNavigation.CodigoPostal}"
+                })
+                .ToListAsync();
+
+            return direcciones;
+        }
+
     }
 }
