@@ -14,22 +14,27 @@
     <div class="mb-3">
         <div class="form-group">
             <label asp-for="IdCliente" class="control-label">Cliente</label>
-            <select asp-for="IdCliente" class="form-control form-select" asp-items="ViewBag.IdCliente" id="IdCliente"></select>
+            <select asp-for="IdCliente" class="form-control form-select" asp-items="ViewBag.IdCliente" id="IdCliente">
+                <option value="">Seleccione un cliente</option>
+            </select>
         </div>
     </div>
     <div class="row mt-2">
         <div class="col-md-4">
+            Nombre Completo:
             <input type="text" id="Nombre" class="form-control" placeholder="Nombre Completo" readonly>
         </div>
         <div class="col-md-4">
+            Correo:
             <input type="text" id="Correo" class="form-control" placeholder="Correo" readonly>
         </div>
         <div class="col-md-4">
+            Numero:
             <input type="text" id="Telefono" class="form-control" placeholder="Numero" readonly>
         </div>
     </div>
 
-    <div class="form-group">
+    <div class="form-group mt-3">
         <label asp-for="IdDireccion" class="control-label">Direccion</label>
         <select asp-for="IdDireccion" class="form-control form-select" id="IdDireccion"></select>
     </div>
@@ -38,41 +43,41 @@
 
         <div class="row mt-2">
             <div class="col-md-4">
+                Pais
                 <input type="text" id="direccionCliente" class="form-control" placeholder="Pais" readonly>
             </div>
             <div class="col-md-4">
+                Ciudad
                 <input type="text" id="ciudadCliente" class="form-control" placeholder="Ciudad" readonly>
             </div>
             <div class="col-md-4">
+                Codigo Postal
                 <input type="text" id="codigoPostalCliente" class="form-control" placeholder="Código Postal" readonly>
             </div>
         </div>
     
 
-    <!-- Lista de productos -->
-    <div class="mb-3">
-        <label for="productos" class="form-label">Productos:</label>
+    <!-- Lista de Peliculas -->
+    <div class="mb-3 mt-3">
+        <label for="Peliculas" class="form-label">Peliculas:</label>
         <div class="input-group">
-            <select id="productos" class="form-select" onchange="llenarDatosProducto()">
-                <option value="">Seleccione un producto</option>
-                <!-- Opciones de productos aquí -->
-            </select>
-            <input type="text" id="valorUnitario" class="form-control" placeholder="Valor Unitario" readonly>
+            <select asp-for="IdPelicula" class="form-control form-select" asp-items="ViewBag.Peliculas" id="IdPelicula" onchange="cargarPrecioPelicula()"></select>
+            <input type="text" id="valorUnitario" class="form-control" placeholder="Precio" readonly>
             <input type="number" id="cantidadProducto" class="form-control" placeholder="Cantidad">
-            <button class="btn btn-primary" onclick="agregarProducto()">Agregar</button>
+            <button class="btn btn-primary" onclick="agregarPelicula()">Agregar</button>
         </div>
     </div>
+
 
     <!-- Tabla de detalles de la factura -->
     <div class="table-responsive mb-4">
         <table class="table table-bordered">
             <thead class="table-light">
                 <tr>
-                    <th>ID</th>
+                    
                     <th>Nombre</th>
                     <th>Cantidad</th>
                     <th>Valor Unitario</th>
-                    <th>Valor Total</th>
                     <th>Acciones</th>
                 </tr>
             </thead>
@@ -114,6 +119,9 @@
                     var direccionSelect = $('#IdDireccion');
                     direccionSelect.empty();
 
+                    // Agrega la opción predeterminada
+                    direccionSelect.append(new Option("Seleccione una dirección", ""));
+
                     $.each(direcciones, function (index, direccion) {
                         direccionSelect.append(new Option(direccion.text, direccion.value));
                     });
@@ -138,8 +146,107 @@
                 }
             });
         });
+
+        // Cargar detalles de la dirección seleccionada
+        $('#IdDireccion').change(function () {
+            var direccionId = $(this).val();
+
+            $.ajax({
+                url: '/Formulario/GetDireccionDetails',
+                type: 'GET',
+                data: { direccionId: direccionId },
+                success: function (direccion) {
+                    if (direccion) {
+                        $('#direccionCliente').val(direccion.pais);
+                        $('#ciudadCliente').val(direccion.ciudad);
+                        $('#codigoPostalCliente').val(direccion.codigoPostal);
+                    } else {
+                        $('#direccionCliente').val('');
+                        $('#ciudadCliente').val('');
+                        $('#codigoPostalCliente').val('');
+                    }
+                }
+            });
+        });
     });
 
+    function cargarPrecioPelicula() {
+        var peliculaId = $('#IdPelicula').val();
 
+        // Llama al controlador para obtener el precio de la película seleccionada
+        $.ajax({
+            url: '/Formulario/GetPeliculaDetails',
+            type: 'GET',
+            data: { peliculaId: peliculaId },
+            success: function (pelicula) {
+                if (pelicula) {
+                    $('#valorUnitario').val(pelicula.valorUnitario);
+                } else {
+                    $('#valorUnitario').val('');
+                }
+            }
+        });
+    }
+    // ----------------------------------------------------------------------------------------------
+    // Configura la tasa de IVA
+    const tasaIVA = 0.19;
+
+    function agregarPelicula() {
+        var peliculaNombre = $('#IdPelicula option:selected').text();
+        var cantidad = parseInt($('#cantidadProducto').val());
+        var valorUnitario = parseInt($('#valorUnitario').val());
+        var detalleFactura = $('#detalleFactura');
+
+        // Verifica si la cantidad y el valor unitario son válidos
+        if (cantidad > 0 && !isNaN(valorUnitario)) {
+            // Agrega la película según la cantidad indicada
+            for (var i = 0; i < cantidad; i++) {
+                var fila = `
+                        <tr>
+                            <td>${peliculaNombre}</td>
+                            <td>1</td>
+                            <td>${valorUnitario}</td> 
+                            <td><button class="btn btn-danger btn-sm" onclick="eliminarFila(this)">Eliminar</button></td>
+                        </tr>
+                    `;
+                detalleFactura.append(fila);
+            }
+
+            // Recalcula los totales
+            calcularTotales();
+
+            // Limpia el campo de cantidad después de agregar
+            $('#cantidadProducto').val('');
+        } else {
+            alert("Por favor, ingrese una cantidad válida y asegúrese de que el valor unitario esté disponible.");
+        }
+    }
+
+    function calcularTotales() {
+        var subtotal = 0;
+
+        // Suma los valores unitarios de cada fila en la tabla
+        $('#detalleFactura tr').each(function () {
+            var valorUnitario = parseInt($(this).find('td').eq(2).text()); // Usa parseInt para valores sin decimales
+            subtotal += valorUnitario;
+        });
+
+        // Calcula IVA y total
+        var iva = Math.round(subtotal * tasaIVA); // Redondea el IVA a un número entero
+        var total = subtotal + iva;
+
+        // Actualiza los campos de subtotal, IVA y total sin decimales
+        $('#valorSubtotal').val(subtotal);
+        $('#valorIVA').val(iva);
+        $('#valorTotal').val(total);
+    }
+
+    function eliminarFila(boton) {
+        // Elimina la fila seleccionada
+        $(boton).closest('tr').remove();
+
+        // Recalcula los totales después de eliminar
+        calcularTotales();
+    }
 
 </script>

@@ -4,38 +4,42 @@
     ViewData["Title"] = "Edit";
 }
 
-<h4>Editar Actor</h4>
+<h4 class="text-center">Editar Actor</h4>
 <hr />
-<form asp-action="Edit">
+<form asp-action="Edit" class="mx-auto" style="max-width: 600px;">
     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
     <div class="row justify-content-center text-center">
-    <div class="col-md-4">
-      
+        <div class="col-md-6">
             <input type="hidden" asp-for="IdActor" />
             <div class="form-group">
                 <label asp-for="Nombre" class="control-label"></label>
-                <input asp-for="Nombre" class="form-control" />
+                <input asp-for="Nombre" class="form-control" required autocomplete="off" />
                 <span asp-validation-for="Nombre" class="text-danger"></span>
             </div>
         </div>
-        <div class="col-md-4">
+        <div class="col-md-6">
             <div class="form-group">
                 <label asp-for="Apellido" class="control-label"></label>
-                <input asp-for="Apellido" class="form-control" />
+                <input asp-for="Apellido" class="form-control" required autocomplete="off" />
                 <span asp-validation-for="Apellido" class="text-danger"></span>
             </div>
         </div>
     </div>
-    <div class="row mt-4    text-end">
+
+    <div class="row mt-4 text-end">
         <div class="col-12">
             <a class="btn btn-primary" asp-controller="Mantenedores" asp-action="Index">Volver</a>
             <input type="submit" value="Guardar" class="btn btn-success" />
         </div>
-
+    </div>
+    <div class="row" style="height: 10px;">
     </div>
 </form>
 
-
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }
+

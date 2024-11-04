@@ -6,21 +6,20 @@
     ViewData["Title"] = "Create";
 }
 
-<h4>Ingrese la nueva Pelicula</h4>
+<h4 class="text-center">Ingrese la nueva Pelicula</h4>
 <hr />
-<form asp-action="Create">
-   <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-    <div class="row mt-4">
-    <div class="col-md-4">
-            
+<form asp-action="Create" class="mx-auto" style="max-width: 800px;">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="row mt-2">
+        <div class="col-md-4">
             <div class="form-group">
                 <label asp-for="Titulo" class="control-label"></label>
                 <input asp-for="Titulo" class="form-control" required autocomplete="off" />
                 <span asp-validation-for="Titulo" class="text-danger"></span>
             </div>
-    </div>
+        </div>
         <div class="col-md-4">
-            
             <div class="form-group">
                 <label asp-for="Link" class="control-label"></label>
                 <input asp-for="Link" class="form-control" required autocomplete="off" />
@@ -30,27 +29,20 @@
         <div class="col-md-4">
             <div class="form-group">
                 <label asp-for="Precio" class="control-label"></label>
-
                 <input asp-for="Precio" class="form-control" required autocomplete="off" />
-                
                 <span asp-validation-for="Precio" class="text-danger"></span>
             </div>
-
         </div>
-        
     </div>
-    <div class="row  mt-4">
+
+    <div class="row mt-4">
         <div class="col-md-4">
             <div class="form-group">
                 <label asp-for="Agno" class="control-label">Año</label>
-
                 <input asp-for="Agno" class="form-control" required autocomplete="off" />
-
                 <span asp-validation-for="Agno" class="text-danger"></span>
-                
             </div>
         </div>
-        
         <div class="col-md-4">
             <div class="form-group">
                 <label asp-for="Imagen" class="control-label"></label>
@@ -58,39 +50,39 @@
                 <span asp-validation-for="Imagen" class="text-danger"></span>
             </div>
         </div>
-        
         <div class="col-md-4">
             <div class="form-group">
                 <label asp-for="Duracion" class="control-label"></label>
-
                 <input asp-for="Duracion" class="form-control" required autocomplete="off" />
-                
                 <span asp-validation-for="Duracion" class="text-danger"></span>
             </div>
         </div>
-        <div class="row  mt-4 justify-content-center">
-        <div class="col-md-4 text-center">
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-12">
             <div class="form-group">
-                    <label asp-for="Sinopsis" class="control-label"></label>
-                    <input asp-for="Sinopsis" class="form-control" required autocomplete="off" />
-                    <span asp-validation-for="Sinopsis" class="text-danger"></span>
+                <label asp-for="Sinopsis" class="control-label"></label>
+                <textarea asp-for="Sinopsis" class="form-control" rows="3" required></textarea>
+                <span asp-validation-for="Sinopsis" class="text-danger"></span>
             </div>
-        </div>
         </div>
     </div>
-    
-    <div class="row mt-4    text-end">
-                <div class="col-12">
+
+    <div class="row mt-4 justify-content-end">
+        <div class="col-md-4 text-end">
             <a class="btn btn-primary" asp-controller="Mantenedores" asp-action="Index">Volver</a>
             <input type="submit" value="Crear" class="btn btn-success" />
-                
-                </div>
-            </div>
-        
-    
-
+        </div>
+    </div>
+    <div class="row" style="height: 10px;">
+    </div>
 </form>
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }
+
+

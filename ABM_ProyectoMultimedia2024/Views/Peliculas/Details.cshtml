@@ -4,88 +4,69 @@
     ViewData["Title"] = "Details";
 }
 
-<h1>Detalles de la Pelicula</h1>
+<h1 class="text-center">Detalles de la Película</h1>
 
-<div>
+<div class="mx-auto" style="max-width: 800px;">
     <hr />
     <div class="row mt-4">
-
-        <div class="col-md-4 ">
+        <div class="col-md-4">
             <input type="hidden" asp-for="IdPelicula" />
             <div class="form-group">
                 <label asp-for="Titulo" class="control-label"></label>
                 <input asp-for="Titulo" class="form-control" readonly="readonly" />
-                
             </div>
         </div>
         <div class="col-md-4">
-
             <div class="form-group">
                 <label asp-for="Link" class="control-label"></label>
                 <input asp-for="Link" class="form-control" readonly="readonly" />
-                
             </div>
         </div>
         <div class="col-md-4">
             <div class="form-group">
                 <label asp-for="Precio" class="control-label"></label>
-
                 <input asp-for="Precio" class="form-control" readonly="readonly" />
-
-               
             </div>
-
         </div>
     </div>
-    <div class="row  mt-4">
+
+    <div class="row mt-4">
         <div class="col-md-4">
             <div class="form-group">
                 <label asp-for="Agno" class="control-label">Año</label>
-
                 <input asp-for="Agno" class="form-control" readonly="readonly" />
             </div>
         </div>
-
         <div class="col-md-4">
             <div class="form-group">
                 <label asp-for="Imagen" class="control-label"></label>
                 <input asp-for="Imagen" class="form-control" readonly="readonly" />
-               
             </div>
         </div>
         <div class="col-md-4">
             <div class="form-group">
                 <label asp-for="Duracion" class="control-label"></label>
-
                 <input asp-for="Duracion" class="form-control" readonly="readonly" />
-
-                
-            </div>
-        </div>
-
-
-    </div>
-    <div class="row  mt-4 justify-content-center">
-        <div class="col-md-4 text-center">
-            <div class="form-group">
-               
-                <div class="col-sm-2 text-center">
-                   @Html.DisplayNameFor(model => model.Sinopsis)
-                </div>
-                
-                    <textarea readonly="readonly" class="form-control">@Model.Sinopsis</textarea>
-                
-                
             </div>
         </div>
     </div>
 
-    
-</div>
+    <div class="row mt-4 justify-content-center">
+        <div class="col-md-8">
+            <div class="form-group text-center">
+                <label class="control-label">@Html.DisplayNameFor(model => model.Sinopsis)</label>
+                <textarea readonly="readonly" class="form-control">@Model.Sinopsis</textarea>
+            </div>
+        </div>
+    </div>
 
-<div class="row mt-4  text-end">
-    <div class="col-12">
-    <a class="btn btn-primary" asp-controller="Mantenedores" asp-action="Index">Volver</a>
-        <a class="btn btn-success" onclick="EditarPelicula(@Model.IdPelicula)">Editar</a>
+    <div class="row mt-4 text-end">
+        <div class="col-12">
+            <a class="btn btn-primary" asp-controller="Mantenedores" asp-action="Index">Volver</a>
+            <a class="btn btn-success" onclick="EditarPelicula(@Model.IdPelicula)">Editar</a>
+        </div>
+    </div>
+    <div class="row" style="height: 10px;">
     </div>
 </div>
+

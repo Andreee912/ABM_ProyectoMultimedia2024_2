@@ -36,8 +36,19 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         {
             var clientes = await _cliente.GetClienteAsync();
 
-            ViewData["IdCliente"] = new SelectList(clientes, "IdCliente", "Nombre");
+            // Crear una lista que combine nombre y apellidos
+            var clientesSelectList = clientes.Select(c => new
+            {
+                IdCliente = c.IdCliente,
+                FullName = $"{c.Nombre} {c.Apellido1} {c.Apellido2}"
+            }).ToList();
+
+            ViewData["IdCliente"] = new SelectList(clientesSelectList, "IdCliente", "FullName");
+
+            var peliculas = await _pelicula.GetPeliculaAsync();
+            ViewBag.Peliculas = new SelectList(peliculas, "IdPelicula", "Titulo");
             ViewBag.IdDireccion = await _direccion.GetFormattedDireccionesAsync();
+
             return View();
         }
 
@@ -54,13 +65,41 @@ namespace ABM_ProyectoMultimedia2024.Controllers
             {
                 return Json(new
                 {
-                    nombre = cliente.Nombre,
+                    nombre = $"{cliente.Nombre} {cliente.Apellido1} {cliente.Apellido2}",
                     correo = cliente.Correo,
                     telefono = cliente.Telefeno
                 });
             }
             return Json(null);
         }
+        public async Task<IActionResult> GetPeliculaDetails(int peliculaId)
+        {
+            var pelicula = await _pelicula.GetPeliculaDetallsAsync(peliculaId);
+            if (pelicula != null)
+            {
+                return Json(new
+                {
+                    id = pelicula.IdPelicula,
+                    titulo = pelicula.Titulo,
+                    valorUnitario = pelicula.Precio // Devuelve el precio aquí
+                });
+            }
+            return Json(null);
+        }
 
+        public async Task<IActionResult> GetDireccionDetails(int direccionId)
+        {
+            var direccion = await _direccion.GetDireccionDetallsAsync(direccionId);
+            if (direccion != null)
+            {
+                return Json(new
+                {
+                    pais = direccion.Pais,
+                    ciudad = direccion.Ciudad,
+                    codigoPostal = direccion.CodigoPostal
+                });
+            }
+            return Json(null);
+        }
     }
 }
