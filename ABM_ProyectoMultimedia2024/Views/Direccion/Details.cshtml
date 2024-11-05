@@ -7,47 +7,53 @@
 
 
 <div>
-    <h4>Detalles de Direccion</h4>
+    <h4 class ="text-center">Detalles de Direccion</h4>
     <hr />
     <div class="row justify-content-center">
         <div class="col-md-4 mt-4">
-
             <input type="hidden" asp-for="IdDireccion" />
             <div class="form-group">
-                <label asp-for="Ciudad" class="control-label"></label>
+                <label asp-for="Ciudad" class="control-label">Ciudad</label>
                 <input asp-for="Ciudad" class="form-control" readonly="readonly" />
-                
+                <span asp-validation-for="Ciudad" class="text-danger"></span>
             </div>
         </div>
         <div class="col-md-4 mt-4">
             <div class="form-group">
-                <label asp-for="Region" class="control-label"></label>
+                <label asp-for="Region" class="control-label">Región</label>
                 <input asp-for="Region" class="form-control" readonly="readonly" />
-                
+                <span asp-validation-for="Region" class="text-danger"></span>
             </div>
         </div>
     </div>
+
     <div class="row justify-content-center">
         <div class="col-md-4 mt-4">
             <div class="form-group">
-                <label asp-for="Pais" class="control-label"></label>
+                <label asp-for="Pais" class="control-label">País</label>
                 <input asp-for="Pais" class="form-control" readonly="readonly" />
-               
+                <span asp-validation-for="Pais" class="text-danger"></span>
             </div>
         </div>
         <div class="col-md-4 mt-4">
             <div class="form-group">
-                <label asp-for="CodigoPostal" class="control-label"></label>
+                <label asp-for="CodigoPostal" class="control-label">Código Postal</label>
                 <input asp-for="CodigoPostal" class="form-control" readonly="readonly" />
-                
+                <span asp-validation-for="CodigoPostal" class="text-danger"></span>
             </div>
         </div>
     </div>
-</div>
-<div class="row mt-4  text-end">
+    <div class="mx-auto" style="max-width: 600px;">
+        <div class="row mt-4 justify-content-end">
+            <div class="col-md-4 text-end">
     <div class="col-12">
         <a class="btn btn-primary" asp-controller="Mantenedores" asp-action="Index">Volver</a>
-        <a asp-action="Edit" asp-route-id="@Model?.IdDireccion" class="btn btn-success">Editar</a>
-        
+                    <a onclick="EditarDireccion(@Model.IdDireccion )" class="btn btn-success">Editar</a>
+                </div>
+            </div>
+        </div>
+
 </div>
+    <div class="row" style="height: 10px;">
+    </div>
 </div>

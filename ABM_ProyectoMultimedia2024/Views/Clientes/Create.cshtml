@@ -4,68 +4,77 @@
     ViewData["Title"] = "Create";
 }
 
-<h4>Ingrese un nuevo Cliente</h4>
+<h4 class="text-center">Ingrese un nuevo Cliente</h4>
 <hr />
-<form asp-action="Create">
+
+<form asp-action="Create" class="mx-auto" style="max-width: 700px;">
     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-<div class="row">
-        <div class="col-md-4 mt-4">
-        
-            <div class="form-group">
-                <label asp-for="Nombre" class="control-label"></label>
-                <input asp-for="Nombre" class="form-control" required autocomplete="off" />
-                <span asp-validation-for="Nombre" class="text-danger"></span>
-            </div>
-            </div>
-        <div class="col-md-4 mt-4">
-            <div class="form-group">
-                <label asp-for="Apellido1" class="control-label"></label>
-                <input asp-for="Apellido1" class="form-control" required autocomplete="off" />
-                <span asp-validation-for="Apellido1" class="text-danger"></span>
-            </div>
-            </div>
-        <div class="col-md-4 mt-4">
-            <div class="form-group">
-                <label asp-for="Apellido2" class="control-label"></label>
-                <input asp-for="Apellido2" class="form-control" required autocomplete="off" />
-                <span asp-validation-for="Apellido2" class="text-danger"></span>
-            </div>
-            </div>
-            </div>
+
     <div class="row">
         <div class="col-md-4 mt-4">
             <div class="form-group">
-                <label asp-for="Correo" class="control-label"></label>
+                <label asp-for="Nombre" class="control-label">Nombre</label>
+                <input asp-for="Nombre" class="form-control" required autocomplete="off" />
+                <span asp-validation-for="Nombre" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="col-md-4 mt-4">
+            <div class="form-group">
+                <label asp-for="Apellido1" class="control-label">Primer Apellido</label>
+                <input asp-for="Apellido1" class="form-control" required autocomplete="off" />
+                <span asp-validation-for="Apellido1" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="col-md-4 mt-4">
+            <div class="form-group">
+                <label asp-for="Apellido2" class="control-label">Segundo Apellido</label>
+                <input asp-for="Apellido2" class="form-control" required autocomplete="off" />
+                <span asp-validation-for="Apellido2" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 mt-4">
+            <div class="form-group">
+                <label asp-for="Correo" class="control-label">Correo Electrónico</label>
                 <input asp-for="Correo" class="form-control" required autocomplete="off" />
                 <span asp-validation-for="Correo" class="text-danger"></span>
             </div>
-            </div>
+        </div>
+
         <div class="col-md-4 mt-4">
             <div class="form-group">
                 <label asp-for="Telefeno" class="control-label">Contacto</label>
                 <input asp-for="Telefeno" class="form-control" required autocomplete="off" />
                 <span asp-validation-for="Telefeno" class="text-danger"></span>
             </div>
-            </div>
+        </div>
+
         <div class="col-md-4 mt-4">
             <div class="form-group">
                 <label asp-for="Password" class="control-label">Contraseña</label>
                 <input asp-for="Password" class="form-control" required autocomplete="off" />
                 <span asp-validation-for="Password" class="text-danger"></span>
             </div>
-            </div>
-            </div>
-        <div class="row mt-4    text-end">
-            <div class="col-12">
-            <a class="btn btn-primary" asp-controller="Mantenedores" asp-action="Index">Volver</a>
+        </div>
+    </div>
+
+    <div class="row mt-4 text-end">
+        <div class="col-12">
+            <a class="btn btn-primary me-2" asp-controller="Mantenedores" asp-action="Index">Volver</a>
             <input type="submit" value="Crear" class="btn btn-success" />
-            </div>
-            </div>
-        
- 
+        </div>
+    </div>
+    <div class="row" style="height: 10px;">
+    </div>
 </form>
 
-
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }
+

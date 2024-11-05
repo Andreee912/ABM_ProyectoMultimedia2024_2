@@ -4,52 +4,50 @@
     ViewData["Title"] = "Details";
 }
 
-<h1>Details</h1>
+<h1 class="text-center">Detalles del Pedido</h1>
+<hr />
 
-<div>
-    <h4>Pedido</h4>
-    <hr />
-    <div class="row">
+<div class="mx-auto" style="max-width: 700px;">
+    
+
+    <div class="row justify-content-center">
         <div class="col-md-4 mt-4">
-
             <input type="hidden" asp-for="IdPedido" />
             <div class="form-group">
                 <label asp-for="FechaPedido" class="control-label">Fecha de pedido</label>
                 <input asp-for="FechaPedido" class="form-control" readonly="readonly" />
-                
             </div>
         </div>
+
         <div class="col-md-4 mt-4">
             <div class="form-group">
-                <label asp-for="Total" class="control-label"></label>
+                <label asp-for="Total" class="control-label">Total</label>
                 <input asp-for="Total" class="form-control" readonly="readonly" />
-                
             </div>
         </div>
+
         <div class="col-md-4 mt-4">
             <div class="form-group">
-                <label asp-for="Descripcion" class="control-label"></label>
+                <label asp-for="Descripcion" class="control-label">Descripción</label>
                 <input asp-for="Descripcion" class="form-control" readonly="readonly" />
-               
+            </div>
+        </div>
+
+        <div class="col-md-4 mt-4">
+            <div class="form-group">
+                <label asp-for="IdCliente" class="control-label">Cliente</label>
+                <input class="form-control descripcion1" value="@Model.IdClienteNavigation.Nombre" readonly="readonly" />
             </div>
         </div>
     </div>
-    <div class="row">
-        <center>
-            <div class="col-md-4 mt-4">
-                <div class="form-group">
-                    <label asp-for="IdCliente" class="control-label">Cliente</label>
-                    <input class="form-control descripcion1" value="@Model.IdClienteNavigation.Nombre" readonly="readonly" />
-                   
-                </div>
-            </div>
-        </center>
+
+    <div class="row mt-4 text-end">
+        <div class="col-12">
+            <a class="btn btn-primary me-2" asp-controller="Mantenedores" asp-action="Index">Volver</a>
+            <a onclick="EditarPedidos(@Model.IdPedido)" class="btn btn-success">Editar</a>
+        </div>
+    </div>
+    <div class="row" style="height: 10px;">
     </div>
 </div>
-<div class="row mt-4    text-end">
-    <div class="col-12">
-     <a class="btn btn-primary" asp-controller="Mantenedores" asp-action="Index">Volver</a>
-    <a asp-action="Edit" asp-route-id="@Model?.IdPedido" class="btn btn-success">Editar</a> 
-    
-</div>
-</div>
+

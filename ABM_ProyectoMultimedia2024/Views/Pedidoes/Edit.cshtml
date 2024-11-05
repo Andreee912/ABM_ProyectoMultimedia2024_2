@@ -4,60 +4,61 @@
     ViewData["Title"] = "Edit";
 }
 
-<h4>Editar Pedido</h4>
-
-
+<h4 class="text-center">Editar Pedido</h4>
 <hr />
-<form asp-action="Edit">
-    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-<div class="row">
-        <div class="col-md-4 mt-4">
-        
-            <input type="hidden" asp-for="IdPedido" />
-            <div class="form-group">
-                <label asp-for="FechaPedido" class="control-label">Fecha de pedido</label>
-                <input asp-for="FechaPedido" class="form-control" required autocomplete="off" />
-                <span asp-validation-for="FechaPedido" class="text-danger"></span>
+
+<div class="mx-auto" style="max-width: 700px;">
+    <form asp-action="Edit">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="row justify-content-center">
+            <div class="col-md-4 mt-4">
+                <input type="hidden" asp-for="IdPedido" />
+                <div class="form-group">
+                    <label asp-for="FechaPedido" class="control-label">Fecha de pedido</label>
+                    <input asp-for="FechaPedido" class="form-control" required autocomplete="off" />
+                    <span asp-validation-for="FechaPedido" class="text-danger"></span>
+                </div>
             </div>
-        </div>
-        <div class="col-md-4 mt-4">
-            <div class="form-group">
-                <label asp-for="Total" class="control-label"></label>
-                <input asp-for="Total" class="form-control" required autocomplete="off" />
-                <span asp-validation-for="Total" class="text-danger"></span>
+
+            <div class="col-md-4 mt-4">
+                <div class="form-group">
+                    <label asp-for="Total" class="control-label">Total</label>
+                    <input asp-for="Total" class="form-control" required autocomplete="off" />
+                    <span asp-validation-for="Total" class="text-danger"></span>
+                </div>
             </div>
-        </div>
-        <div class="col-md-4 mt-4">
-            <div class="form-group">
-                <label asp-for="Descripcion" class="control-label"></label>
-                <input asp-for="Descripcion" class="form-control" required autocomplete="off" />
-                <span asp-validation-for="Descripcion" class="text-danger"></span>
+
+            <div class="col-md-4 mt-4">
+                <div class="form-group">
+                    <label asp-for="Descripcion" class="control-label">Descripción</label>
+                    <input asp-for="Descripcion" class="form-control" required autocomplete="off" />
+                    <span asp-validation-for="Descripcion" class="text-danger"></span>
+                </div>
             </div>
-            </div>
-        </div>
-    <div class="row">
-        <center>
+
             <div class="col-md-4 mt-4">
                 <div class="form-group">
                     <label asp-for="IdCliente" class="control-label">Cliente</label>
                     <select asp-for="IdCliente" class="form-control form-select" asp-items="ViewBag.IdCliente"></select>
                 </div>
             </div>
-        </center>
-    </div>
-    <div class="row mt-4    text-end">
-        <div class="col-12">
-            <a class="btn btn-primary" asp-controller="Mantenedores" asp-action="Index">Volver</a>
-            <input type="submit" value="Guardar" class="btn btn-success" />
-            
         </div>
 
-    </div>
-
-</form>
-
-
+        <div class="row mt-4 text-end">
+            <div class="col-12">
+                <a class="btn btn-primary me-2" asp-controller="Mantenedores" asp-action="Index">Volver</a>
+                <input type="submit" value="Guardar" class="btn btn-success" />
+            </div>
+        </div>
+        <div class="row" style="height: 10px;">
+        </div>
+    </form>
+</div>
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }
+

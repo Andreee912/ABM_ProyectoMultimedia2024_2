@@ -4,64 +4,59 @@
     ViewData["Title"] = "Details";
 }
 
-<h1>Detalles del cliente</h1>
+<h1 class="text-center">Detalles del Cliente</h1>
+<hr />
 
-<div>
-   
-    <hr />
+<div class="container mx-auto" style="max-width: 800px;">
     <div class="row">
         <div class="col-md-4 mt-4">
-
-            <input type="hidden" asp-for="IdCliente" />
             <div class="form-group">
-                <label asp-for="Nombre" class="control-label"></label>
+                <label asp-for="Nombre" class="control-label">Nombre</label>
                 <input asp-for="Nombre" class="form-control" readonly="readonly" />
-               
             </div>
         </div>
         <div class="col-md-4 mt-4">
             <div class="form-group">
-                <label asp-for="Apellido1" class="control-label"></label>
+                <label asp-for="Apellido1" class="control-label">Primer Apellido</label>
                 <input asp-for="Apellido1" class="form-control" readonly="readonly" />
-                
             </div>
         </div>
         <div class="col-md-4 mt-4">
             <div class="form-group">
-                <label asp-for="Apellido2" class="control-label"></label>
+                <label asp-for="Apellido2" class="control-label">Segundo Apellido</label>
                 <input asp-for="Apellido2" class="form-control" readonly="readonly" />
-                
             </div>
         </div>
     </div>
+
     <div class="row">
         <div class="col-md-4 mt-4">
             <div class="form-group">
-                <label asp-for="Correo" class="control-label"></label>
+                <label asp-for="Correo" class="control-label">Correo Electrónico</label>
                 <input asp-for="Correo" class="form-control" readonly="readonly" />
-                
             </div>
         </div>
         <div class="col-md-4 mt-4">
             <div class="form-group">
                 <label asp-for="Telefeno" class="control-label">Contacto</label>
                 <input asp-for="Telefeno" class="form-control" readonly="readonly" />
-                
             </div>
         </div>
         <div class="col-md-4 mt-4">
             <div class="form-group">
                 <label asp-for="Password" class="control-label">Contraseña</label>
                 <input asp-for="Password" class="form-control" readonly="readonly" />
-                
             </div>
         </div>
     </div>
+
+    <div class="row mt-4 text-end">
+        <div class="col-12">
+            <a class="btn btn-primary me-2" asp-controller="Mantenedores" asp-action="Index">Volver</a>
+            <a onclick="EditarClientes(@Model.IdCliente)" class="btn btn-success">Editar</a>
+        </div>
+    </div>
+    <div class="row" style="height: 10px;">
+    </div>
 </div>
-<div class="row mt-4  text-end">
-    <div class="col-12">
-    <a class="btn btn-primary" asp-controller="Mantenedores" asp-action="Index">Volver</a>
-    <a asp-action="Edit" asp-route-id="@Model?.IdCliente" class="btn btn-success">Editar</a> 
-    
-</div>
-</div>
+

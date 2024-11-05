@@ -7,10 +7,13 @@
 <body class="Animacion">
     <div style="padding-top: 20px">
         <div class="full-height bg-light d-flex flex-column">
-            <div class="bg-light d-flex align-items-center justify-content-between" style="width: 100%;">
-                <h1>Mantenedores</h1>
-                
-                <input type="text" id="generalSearch" placeholder="Buscar..." class="form-control" style="width: 250px;">
+            <div class="bg-light d-flex align-items-center justify-content-between px-4" style="width: 100%;">
+                <h1 class="me-4">Mantenedores</h1>
+
+                <div class="input-group mb-3" style="max-width: 300px; margin-top: 20px;">
+                    <input type="text" class="form-control" id="buscar-input" placeholder="Buscar" aria-label="Buscar" aria-describedby="button-addon1">
+                    <button class="btn btn-primary btn-sm" type="button" id="buscar">Buscar</button>
+                </div>
             </div>
         </div>
     </div>
@@ -92,71 +95,55 @@
 
 <script>
     $(document).ready(function () {
-        // Obtener la pestaña activa del localStorage
-        var activeTab = localStorage.getItem('activeTab');
-
-        if (activeTab) {
-            // Mostrar la pestaña almacenada y cargar su contenido
-            $('#' + activeTab).tab('show');
-            cargarContenidoPestana(activeTab);
+        // Cargar el contenido de la pestaña guardada o la predeterminada
+        var savedTab = localStorage.getItem('activeTab');
+        if (savedTab) {
+            $('#' + savedTab).tab('show');
+            cargarContenidoPestana(savedTab);
         } else {
-            // Mostrar la pestaña predeterminada
             $('#List-Peliculas').tab('show');
             CargarVPPeliculas();
         }
 
-        // Manejar cambio de pestañas y almacenar en localStorage
+        // Manejar cambio de pestañas y cargar contenido correspondiente
         $('button[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
             var tabId = $(e.target).attr('id');
-            localStorage.setItem('activeTab', tabId);
             cargarContenidoPestana(tabId);
+
+            // Guardar la pestaña activa en localStorage
+            localStorage.setItem('activeTab', tabId);
         });
-
-        // Función de búsqueda general
-        let searchTimeout;
-
-        $('#generalSearch').on('keyup', function () {
-            clearTimeout(searchTimeout);
-
-            searchTimeout = setTimeout(function () {
-                var searchValue = $('#generalSearch').val().toLowerCase();
-                $('.tab-pane.active .table tbody tr').filter(function () {
-                    $(this).toggle($(this).text().toLowerCase().indexOf(searchValue) > -1);
-                });
-            }, 300); 
-        });
-
-        function cargarContenidoPestana(tabId) {
-            switch (tabId) {
-                case 'List-Peliculas':
-                    CargarVPPeliculas();
-                    break;
-                case 'List-Actores':
-                    CargarVPActores();
-                    break;
-                case 'List-Directores':
-                    CargarVPDirectores();
-                    break;
-                case 'List-Generos':
-                    CargarVPGeneros();
-                    break;
-                case 'List-Pedidos':
-                    CargarVPPedidos();
-                    break;
-                case 'List-Clientes':
-                    CargarVPClientes();
-                    break;
-                case 'List-Direccion':
-                    CargarVPDireccion();
-                    break;
-            }
-        }
     });
 
+    function cargarContenidoPestana(tabId) {
+        switch (tabId) {
+            case 'List-Peliculas':
+                CargarVPPeliculas();
+                break;
+            case 'List-Actores':
+                CargarVPActores();
+                break;
+            case 'List-Directores':
+                CargarVPDirectores();
+                break;
+            case 'List-Generos':
+                CargarVPGeneros();
+                break;
+            case 'List-Pedidos':
+                CargarVPPedidos();
+                break;
+            case 'List-Clientes':
+                CargarVPClientes();
+                break;
+            case 'List-Direccion':
+                CargarVPDireccion();
+                break;
+        }
+        setTimeout(realizarBusqueda, 200);
+    }
 
     function CargarVPPeliculas() {
         $('#Carga').show();
-
         $('#Cargar_VPPeliculas').hide();
         $("#Cargar_VPPeliculas").load('@Url.Action("ListaPeliculas", "Peliculas")', function () {
             setTimeout(function () {
@@ -666,5 +653,36 @@
             }, 2000);
         });
     }
+    $('#buscar').on('click', function () {
+        realizarBusqueda();
+    });
+
+    $('#buscar-input').on('keyup', function () {
+        realizarBusqueda();
+    });
+
+    
+    function realizarBusqueda() {
+        var termino = $('#buscar-input').val().toLowerCase();
+        filtrarPorTablas(termino);
+    }
+
+    function filtrarPorTablas(termino) {
+        // Selecciona todas las tablas dentro de los divs de contenido de las pestañas
+        const tables = $('.tab-content table');
+
+        tables.each(function () {
+            const rows = $(this).find('tbody tr');
+            rows.each(function () {
+                const rowText = $(this).text().toLowerCase();
+                if (rowText.includes(termino)) {
+                    $(this).show(); // Mostrar fila
+                } else {
+                    $(this).hide(); // Ocultar fila
+                }
+            });
+        });
+    }
+    
 </script>
 
