@@ -74,6 +74,7 @@
                     <th>Nombre</th>
                     <th>Cantidad</th>
                     <th>Valor Unitario</th>
+                    <th>Total</th>
                     <th>Acciones</th>
                 </tr>
             </thead>
@@ -190,18 +191,19 @@
         var detalleFactura = $('#detalleFactura');
 
         if (cantidad > 0 && !isNaN(valorUnitario)) {
-            for (var i = 0; i < cantidad; i++) {
-                var fila = `
-                        <tr>
-                            <td>${peliculaId}</td>
-                            <td>${peliculaNombre}</td>
-                            <td>1</td>
-                            <td>$${valorUnitario}</td>
-                            <td><button class="btn btn-danger btn-sm" onclick="eliminarFila(this)">Eliminar</button></td>
-                        </tr>
-                    `;
-                detalleFactura.append(fila);
-            }
+            var totalFila = valorUnitario * cantidad;
+
+            var fila = `
+                    <tr>
+                        <td>${peliculaId}</td>
+                        <td>${peliculaNombre}</td>
+                        <td>${cantidad}</td>
+                        <td>$${valorUnitario}</td>
+                        <td>$${totalFila}</td>
+                        <td><button class="btn btn-danger btn-sm" onclick="eliminarFila(this)">Eliminar</button></td>
+                    </tr>
+                `;
+            detalleFactura.append(fila);
 
             calcularTotales();
             $('#cantidadProducto').val('');
@@ -214,8 +216,8 @@
         var subtotal = 0;
 
         $('#detalleFactura tr').each(function () {
-            var valorUnitario = parseInt($(this).find('td').eq(3).text().replace('$', ''));
-            subtotal += valorUnitario;
+            var totalFila = parseInt($(this).find('td').eq(4).text().replace('$', ''));
+            subtotal += totalFila;
         });
 
         var iva = Math.round(subtotal * tasaIVA);
