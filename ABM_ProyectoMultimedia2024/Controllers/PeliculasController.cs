@@ -9,6 +9,7 @@ using ABM_ProyectoMultimedia2024.Models.Contexts;
 using ABM_ProyectoMultimedia2024.Models.Tables;
 using ABM_ProyectoMultimedia2024.Services.Interfaces;
 using ABM_ProyectoMultimedia2024.Models.DTOs;
+using ABM_ProyectoMultimedia2024.Helpers;
 
 namespace ABM_ProyectoMultimedia2024.Controllers
 {
@@ -74,14 +75,14 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(PeliculaDTO pelicula)
         {
-
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
-                var peliculadto = pelicula.ToOriginal();
-                await _Pelicula.createPelicula(peliculadto);
-                return RedirectToAction("Index", "Mantenedores");
+                return Json(new { Errors = ModelState.Errors() });
             }
-            return PartialView(pelicula);
+
+            var peliculadto = pelicula.ToOriginal();
+            await _Pelicula.createPelicula(peliculadto);
+            return Json(new { success = true });
         }
 
         // GET: Peliculas/Edit/5
