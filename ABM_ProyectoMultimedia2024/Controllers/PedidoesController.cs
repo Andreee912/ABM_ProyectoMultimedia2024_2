@@ -72,12 +72,27 @@ namespace ABM_ProyectoMultimedia2024.Controllers
             {
                var pedidodto = pedido.ToOriginal();
                 await _pedido.createPedido(pedidodto);
-                return RedirectToAction("Index", "Mantenedores");
+                var clientes = await _pedido.GetClientesAsync();
+                ViewData["IdCliente"] = new SelectList(clientes, "IdCliente", "Nombre", pedido.IdCliente);
+                return Json(new { success = true });
             }
-            var clientes = await _pedido.GetClientesAsync();
-            ViewData["IdCliente"] = new SelectList(clientes, "IdCliente", "Nombre", pedido.IdCliente);
-            return PartialView(pedido);
+            else
+            {
+                var errors = ModelState
+                    .Where(x => x.Value.Errors.Any())
+                    .ToDictionary(
+                        kvp => kvp.Key,
+                        kvp => kvp.Value.Errors.First().ErrorMessage
+                    );
+
+                return Json(new
+                {
+                    success = false,
+                    errors = errors
+                });
+            }
         }
+           
 
         // GET: Pedidoes/Edit/5
         public async Task<IActionResult> Edit(int? id)
@@ -101,14 +116,31 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, PedidoDTO pedido)
         {
-            
-            
+            if (ModelState.IsValid)
+            {
+
                 var pedidodto = pedido.ToOriginal();
                 var result = await _pedido.updatePedido(pedidodto);
             
             var clientes = await _pedido.GetClientesAsync();
             ViewData["IdCliente"] = new SelectList(clientes, "IdCliente", "Nombre", pedido.IdCliente);
-            return RedirectToAction("Index", "Mantenedores");
+                return Json(new { success = true });
+            }
+            else
+            {
+                var errors = ModelState
+                    .Where(x => x.Value.Errors.Any())
+                    .ToDictionary(
+                        kvp => kvp.Key,
+                        kvp => kvp.Value.Errors.First().ErrorMessage
+                    );
+
+                return Json(new
+                {
+                    success = false,
+                    errors = errors
+                });
+            }
         }
 
         // GET: Pedidoes/Delete/5

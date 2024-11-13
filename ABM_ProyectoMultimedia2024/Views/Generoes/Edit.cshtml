@@ -4,12 +4,10 @@
     ViewData["Title"] = "Edit";
 }
 
-
-
 <h4 class="text-center">Editar Género</h4>
 <hr />
 <div class="mx-auto" style="max-width: 500px;">
-    <form asp-action="Edit">
+    <form id="editForm" asp-action="Edit">
         <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
         <div class="row justify-content-center text-center">
@@ -17,7 +15,7 @@
                 <input type="hidden" asp-for="IdGenero" />
                 <div class="form-group">
                     <label asp-for="NombreGenero" class="control-label">Nombre del Género</label>
-                    <input asp-for="NombreGenero" class="form-control" required autocomplete="off" />
+                    <input asp-for="NombreGenero" class="form-control" />
                     <span asp-validation-for="NombreGenero" class="text-danger"></span>
                 </div>
             </div>
@@ -29,8 +27,7 @@
                 <input type="submit" value="Guardar" class="btn btn-success" />
             </div>
         </div>
-        <div class="row" style="height: 10px;">
-        </div>
+        <div class="row" style="height: 10px;"></div>
     </form>
 </div>
 
@@ -39,4 +36,38 @@
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
 }
+    <script>
+        $(document).ready(function () {
+            $("#editForm").on("submit", function (e) {
+                e.preventDefault();
+
+                $.ajax({
+                    url: '@Url.Action("Edit", "Generoes")',
+                    type: 'POST',
+                    data: $(this).serialize(),
+                    success: function (response) {
+                        if (response.success) {
+                            window.location.href = '@Url.Action("Index", "Mantenedores")';
+                        } else {
+                            // Refresca la validación en el cliente con los errores del servidor
+                            $.each(response.errors, function (key, error) {
+                                let $input = $(`[name="${key}"]`);
+                                let $validationSpan = $input.siblings(".text-danger");
+                                $validationSpan.text(error);
+                            });
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        console.error("Error en la solicitud AJAX:", textStatus, errorThrown);
+                        alert("Ocurrió un error al procesar la solicitud.");
+                    }
+                });
+            });
+
+            // Elimina el texto de error al cambiar el contenido de los inputs
+            $("input, textarea").on("input", function () {
+                $(this).siblings(".text-danger").text("");
+            });
+        });
+    </script>
 

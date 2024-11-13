@@ -73,9 +73,23 @@ namespace ABM_ProyectoMultimedia2024.Controllers
             {
                 var directordto = director.ToOriginal();
                 await _Director.createDirector(directordto);
-                return RedirectToAction("Index", "Mantenedores");
+                return Json(new { success = true });
             }
-            return PartialView(director);
+            else
+            {
+                var errors = ModelState
+                    .Where(x => x.Value.Errors.Any())
+                    .ToDictionary(
+                        kvp => kvp.Key,
+                        kvp => kvp.Value.Errors.First().ErrorMessage
+                    );
+
+                return Json(new
+                {
+                    success = false,
+                    errors = errors
+                });
+            }
         }
 
         // GET: Directors/Edit/5
@@ -94,16 +108,33 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id,  DirectorDTO director)
         {
-            
 
-            
+            if (ModelState.IsValid)
+            {
+
                 var directordto = director.ToOriginal();
                 var result = await _Director.updateDirector(directordto);
 
-                return RedirectToAction("Index", "Mantenedores");
-                
-                
-            
+                return Json(new { success = true });
+            }
+            else
+            {
+                var errors = ModelState
+                    .Where(x => x.Value.Errors.Any())
+                    .ToDictionary(
+                        kvp => kvp.Key,
+                        kvp => kvp.Value.Errors.First().ErrorMessage
+                    );
+
+                return Json(new
+                {
+                    success = false,
+                    errors = errors
+                });
+            }
+
+
+
         }
 
         // GET: Directors/Delete/5

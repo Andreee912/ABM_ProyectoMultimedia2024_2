@@ -7,8 +7,8 @@
 <h4 class="text-center">Editar Pedido</h4>
 <hr />
 
-<div class="mx-auto" style="max-width: 700px;">
-    <form asp-action="Edit">
+<div class="mx-auto" style="max-width: 800px;">
+    <form id="editForm" asp-action="Edit">
         <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
         <div class="row justify-content-center">
@@ -16,7 +16,7 @@
                 <input type="hidden" asp-for="IdPedido" />
                 <div class="form-group">
                     <label asp-for="FechaPedido" class="control-label">Fecha de pedido</label>
-                    <input asp-for="FechaPedido" class="form-control" required autocomplete="off" />
+                    <input asp-for="FechaPedido" class="form-control" />
                     <span asp-validation-for="FechaPedido" class="text-danger"></span>
                 </div>
             </div>
@@ -24,7 +24,7 @@
             <div class="col-md-4 mt-4">
                 <div class="form-group">
                     <label asp-for="Total" class="control-label">Total</label>
-                    <input asp-for="Total" class="form-control" required autocomplete="off" />
+                    <input asp-for="Total" class="form-control"  />
                     <span asp-validation-for="Total" class="text-danger"></span>
                 </div>
             </div>
@@ -32,7 +32,7 @@
             <div class="col-md-4 mt-4">
                 <div class="form-group">
                     <label asp-for="Descripcion" class="control-label">Descripción</label>
-                    <input asp-for="Descripcion" class="form-control" required autocomplete="off" />
+                    <input asp-for="Descripcion" class="form-control" />
                     <span asp-validation-for="Descripcion" class="text-danger"></span>
                 </div>
             </div>
@@ -51,8 +51,7 @@
                 <input type="submit" value="Guardar" class="btn btn-success" />
             </div>
         </div>
-        <div class="row" style="height: 10px;">
-        </div>
+        <div class="row" style="height: 10px;"></div>
     </form>
 </div>
 
@@ -61,4 +60,38 @@
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
 }
+    <script>
+        $(document).ready(function () {
+            $("#editForm").on("submit", function (e) {
+                e.preventDefault();
+
+                $.ajax({
+                    url: '@Url.Action("Edit", "Pedidoes")',
+                    type: 'POST',
+                    data: $(this).serialize(),
+                    success: function (response) {
+                        if (response.success) {
+                            window.location.href = '@Url.Action("Index", "Mantenedores")';
+                        } else {
+                            // Refresca la validación en el cliente con los errores del servidor
+                            $.each(response.errors, function (key, error) {
+                                let $input = $(`[name="${key}"]`);
+                                let $validationSpan = $input.siblings(".text-danger");
+                                $validationSpan.text(error);
+                            });
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        console.error("Error en la solicitud AJAX:", textStatus, errorThrown);
+                        alert("Ocurrió un error al procesar la solicitud.");
+                    }
+                });
+            });
+
+            // Elimina el texto de error al cambiar el contenido de los inputs
+            $("input, textarea").on("input", function () {
+                $(this).siblings(".text-danger").text("");
+            });
+        });
+    </script>
 

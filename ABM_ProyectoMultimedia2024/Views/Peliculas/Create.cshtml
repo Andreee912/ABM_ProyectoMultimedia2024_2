@@ -71,48 +71,51 @@
             <input type="submit" value="Crear" class="btn btn-success" />
         </div>
     </div>
+    <div class="row" style="height: 10px;">
+    </div>
 </form>
 
 @section Scripts {
-    <script src="https://ajax.aspnetcdn.com/ajax/jquery/jquery-3.6.0.min.js"></script>
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
 
-    <script>
-        function DisplayErrors(errors) {
-            // Limpia los mensajes de error previos
-            $("form .text-danger").empty();
 
-            // Muestra los errores de validación en los campos correspondientes
-            for (let key in errors) {
-                if (errors.hasOwnProperty(key)) {
-                    $("<span class='text-danger'></span>")
-                        .html(errors[key][0])
-                        .appendTo($("input[name='" + key + "'], textarea[name='" + key + "']").parent());
-                }
-            }
-        }
 
-        // Maneja el envío del formulario usando AJAX
-        $("#createForm").on("submit", function (event) {
-            event.preventDefault();
 
-            const form = $(this);
+}
+<script>
+    $(document).ready(function () {
+        $("#createForm").on("submit", function (e) {
+            e.preventDefault();
 
             $.ajax({
-                url: form.attr("action"),
-                type: form.attr("method"),
-                data: form.serialize(),
+                url: '@Url.Action("Create", "Peliculas")',
+                type: 'POST',
+                data: $(this).serialize(),
                 success: function (response) {
                     if (response.success) {
-                        // Redirige si es exitoso
-                        window.location.href = '/Mantenedores/Index';
-                    } else if (response.Errors) {
-                        DisplayErrors(response.Errors);
+                        window.location.href = '@Url.Action("Index", "Mantenedores")';
+                    } else {
+                        // Refresca la validación en el cliente con los errores del servidor
+                        $.each(response.errors, function (key, error) {
+                            let $input = $(`[name="${key}"]`);
+                            let $validationSpan = $input.siblings(".text-danger");
+                            $validationSpan.text(error);
+                        });
                     }
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    console.error("Error en la solicitud AJAX:", textStatus, errorThrown);
+                    alert("Ocurrió un error al procesar la solicitud.");
                 }
             });
         });
-    </script>
-}
+
+        // Elimina el texto de error al cambiar el contenido de los inputs
+        $("input, textarea").on("input", function () {
+            $(this).siblings(".text-danger").text("");
+        });
+    });
+</script>
+

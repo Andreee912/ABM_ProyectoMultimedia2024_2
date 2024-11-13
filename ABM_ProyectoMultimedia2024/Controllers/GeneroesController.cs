@@ -10,6 +10,7 @@ using ABM_ProyectoMultimedia2024.Models.Tables;
 using ABM_ProyectoMultimedia2024.Services.Interfaces;
 using System.Numerics;
 using ABM_ProyectoMultimedia2024.Models.DTOs;
+using System.IO;
 
 namespace ABM_ProyectoMultimedia2024.Controllers
 {
@@ -71,9 +72,23 @@ namespace ABM_ProyectoMultimedia2024.Controllers
             {
                 var generodto = genero.ToOriginal();
                 await _Genero.createGenero(generodto);
-                return RedirectToAction("Index", "Mantenedores");
+                return Json(new { success = true });
             }
-            return PartialView(genero);
+            else
+            {
+                var errors = ModelState
+                    .Where(x => x.Value.Errors.Any())
+                    .ToDictionary(
+                        kvp => kvp.Key,
+                        kvp => kvp.Value.Errors.First().ErrorMessage
+                    );
+
+                return Json(new
+                {
+                    success = false,
+                    errors = errors
+                });
+            }
         }
 
         // GET: Generoes/Edit/5
@@ -95,14 +110,30 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         public async Task<IActionResult> Edit(int id, GeneroDTO genero)
         {
 
+            if (ModelState.IsValid)
+            {
+                var generodto = genero.ToOriginal();
+                var result = await _Genero.updateGenero(generodto);
 
-            var generodto = genero.ToOriginal();
-            var result = await _Genero.updateGenero(generodto);
+                return Json(new { success = true });
+            }
+            else
+            {
+                var errors = ModelState
+                    .Where(x => x.Value.Errors.Any())
+                    .ToDictionary(
+                        kvp => kvp.Key,
+                        kvp => kvp.Value.Errors.First().ErrorMessage
+                    );
+
+                return Json(new
+                {
+                    success = false,
+                    errors = errors
+                });
+            }
 
 
-            return RedirectToAction("Index", "Mantenedores");
-
-            
         }
 
         // GET: Generoes/Delete/5

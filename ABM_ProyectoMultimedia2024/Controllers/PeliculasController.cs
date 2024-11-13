@@ -75,15 +75,30 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(PeliculaDTO pelicula)
         {
-            if (!ModelState.IsValid)
+            if (ModelState.IsValid)
             {
-                return Json(new { Errors = ModelState.Errors() });
+                var peliculadto = pelicula.ToOriginal();
+                await _Pelicula.createPelicula(peliculadto);
+                return Json(new { success = true });
             }
+            else
+            {
+                var errors = ModelState
+                    .Where(x => x.Value.Errors.Any())
+                    .ToDictionary(
+                        kvp => kvp.Key,
+                        kvp => kvp.Value.Errors.First().ErrorMessage
+                    );
 
-            var peliculadto = pelicula.ToOriginal();
-            await _Pelicula.createPelicula(peliculadto);
-            return Json(new { success = true });
+                return Json(new
+                {
+                    success = false,
+                    errors = errors
+                });
+            }
         }
+
+
 
         // GET: Peliculas/Edit/5
         public async Task<IActionResult> Edit(int? id)
@@ -101,18 +116,31 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, PeliculaDTO pelicula)
+        public async Task<IActionResult> Edit(PeliculaDTO pelicula)
         {
+            if (ModelState.IsValid)
+            {
+                var peliculadto = pelicula.ToOriginal();
+                await _Pelicula.updatePelicula(peliculadto);
+                return Json(new { success = true });
+            }
+            else
+            {
+                var errors = ModelState
+                    .Where(x => x.Value.Errors.Any())
+                    .ToDictionary(
+                        kvp => kvp.Key,
+                        kvp => kvp.Value.Errors.First().ErrorMessage
+                    );
 
-
-            var peliculadto = pelicula.ToOriginal();
-            var result = await _Pelicula.updatePelicula(peliculadto);
-            return RedirectToAction("Index", "Mantenedores");
-
-
-
-
+                return Json(new
+                {
+                    success = false,
+                    errors = errors
+                });
+            }
         }
+
 
         // GET: Peliculas/Delete/5
         public async Task<IActionResult> Delete(int? id)

@@ -6,7 +6,7 @@
 
 <h4 class="text-center">Editar Pelicula</h4>
 <hr />
-<form asp-action="Edit" class="mx-auto" style="max-width: 800px;">
+<form asp-action="Edit" class="mx-auto" style="max-width: 800px;" method="post" id="editForm">
     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
     <div class="row mt-4">
@@ -14,21 +14,21 @@
         <div class="col-md-4">
             <div class="form-group">
                 <label asp-for="Titulo" class="control-label"></label>
-                <input asp-for="Titulo" class="form-control" required autocomplete="off" />
+                <input asp-for="Titulo" class="form-control" />
                 <span asp-validation-for="Titulo" class="text-danger"></span>
             </div>
         </div>
         <div class="col-md-4">
             <div class="form-group">
                 <label asp-for="Link" class="control-label"></label>
-                <input asp-for="Link" class="form-control" required autocomplete="off" />
+                <input asp-for="Link" class="form-control"  />
                 <span asp-validation-for="Link" class="text-danger"></span>
             </div>
         </div>
         <div class="col-md-4">
             <div class="form-group">
                 <label asp-for="Precio" class="control-label"></label>
-                <input asp-for="Precio" class="form-control" required autocomplete="off" />
+                <input asp-for="Precio" class="form-control"  />
                 <span asp-validation-for="Precio" class="text-danger"></span>
             </div>
         </div>
@@ -38,21 +38,21 @@
         <div class="col-md-4">
             <div class="form-group">
                 <label asp-for="Agno" class="control-label">Año</label>
-                <input asp-for="Agno" class="form-control" required autocomplete="off" />
+                <input asp-for="Agno" class="form-control"  />
                 <span asp-validation-for="Agno" class="text-danger"></span>
             </div>
         </div>
         <div class="col-md-4">
             <div class="form-group">
                 <label asp-for="Imagen" class="control-label"></label>
-                <input asp-for="Imagen" class="form-control" required autocomplete="off" />
+                <input asp-for="Imagen" class="form-control"  />
                 <span asp-validation-for="Imagen" class="text-danger"></span>
             </div>
         </div>
         <div class="col-md-4">
             <div class="form-group">
                 <label asp-for="Duracion" class="control-label"></label>
-                <input asp-for="Duracion" class="form-control" required autocomplete="off" />
+                <input asp-for="Duracion" class="form-control"  />
                 <span asp-validation-for="Duracion" class="text-danger"></span>
             </div>
         </div>
@@ -62,7 +62,7 @@
         <div class="col-md-8">
             <div class="form-group">
                 <label asp-for="Sinopsis" class="control-label"></label>
-                <textarea asp-for="Sinopsis" class="form-control" rows="3" required></textarea>
+                <textarea asp-for="Sinopsis" class="form-control" rows="3" ></textarea>
                 <span asp-validation-for="Sinopsis" class="text-danger"></span>
             </div>
         </div>
@@ -84,3 +84,38 @@
     }
 }
 
+<script>
+    $(document).ready(function () {
+        // Intercepta el envío del formulario de edición
+        $("#editForm").on("submit", function (e) {
+            e.preventDefault(); // Evita el envío tradicional del formulario
+
+            $.ajax({
+                url: '@Url.Action("Edit", "Peliculas")',
+                type: 'POST',
+                data: $(this).serialize(),
+                success: function (response) {
+                    if (response.success) {
+                        window.location.href = '@Url.Action("Index", "Mantenedores")';
+                    } else {
+                        // Refresca la validación en el cliente con los errores del servidor
+                        $.each(response.errors, function (key, error) {
+                            let $input = $(`[name="${key}"]`);
+                            let $validationSpan = $input.siblings(".text-danger");
+                            $validationSpan.text(error);
+                        });
+                    }
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    console.error("Error en la solicitud AJAX:", textStatus, errorThrown);
+                    alert("Ocurrió un error al procesar la solicitud.");
+                }
+            });
+        });
+
+        // Elimina el texto de error al cambiar el contenido de los inputs
+        $("input, textarea").on("input", function () {
+            $(this).siblings(".text-danger").text("");
+        });
+    });
+</script>

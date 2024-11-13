@@ -70,9 +70,23 @@ namespace ABM_ProyectoMultimedia2024.Controllers
             {
                 var direcciondto = direccion.ToOriginal();
                 await _direccion.createDireccion(direcciondto);
-                return RedirectToAction("Index", "Mantenedores");
+                return Json(new { success = true });
             }
-            return PartialView(direccion);
+            else
+            {
+                var errors = ModelState
+                    .Where(x => x.Value.Errors.Any())
+                    .ToDictionary(
+                        kvp => kvp.Key,
+                        kvp => kvp.Value.Errors.First().ErrorMessage
+                    );
+
+                return Json(new
+                {
+                    success = false,
+                    errors = errors
+                });
+            }
         }
 
         // GET: Direccion/Edit/5
@@ -93,12 +107,29 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         public async Task<IActionResult> Edit(int id, DireccionDTO direccion)
         {
 
-            
+            if (ModelState.IsValid)
+            {
                 var direcciondto = direccion.ToOriginal();
                 var result = await _direccion.updateDireccion(direcciondto);
-                return RedirectToAction("Index", "Mantenedores");
+                return Json(new { success = true });
+            }
+            else
+            {
+                var errors = ModelState
+                    .Where(x => x.Value.Errors.Any())
+                    .ToDictionary(
+                        kvp => kvp.Key,
+                        kvp => kvp.Value.Errors.First().ErrorMessage
+                    );
 
-            
+                return Json(new
+                {
+                    success = false,
+                    errors = errors
+                });
+            }
+
+
 
 
 

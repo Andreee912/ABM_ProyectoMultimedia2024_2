@@ -72,9 +72,23 @@ namespace ABM_ProyectoMultimedia2024.Controllers
             {
                 var actordto = actor.ToOriginal();
                 await _Actor.createActor(actordto);
-                return RedirectToAction("Index", "Mantenedores");
+                return Json(new { success = true });
             }
-            return PartialView(actor);
+            else
+            {
+                var errors = ModelState
+                    .Where(x => x.Value.Errors.Any())
+                    .ToDictionary(
+                        kvp => kvp.Key,
+                        kvp => kvp.Value.Errors.First().ErrorMessage
+                    );
+
+                return Json(new
+                {
+                    success = false,
+                    errors = errors
+                });
+            }
         }
 
         // GET: Actors/Edit/5
@@ -94,15 +108,29 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, ActorDTO actor)
         {
-            
-
-            
+            if (ModelState.IsValid)
+            {
                 var actordto = actor.ToOriginal();
                 var result = await _Actor.updateActor(actordto);
-                return RedirectToAction("Index", "Mantenedores");
-                
-                    
-            
+                return Json(new { success = true });
+            }
+            else
+            {
+                var errors = ModelState
+                    .Where(x => x.Value.Errors.Any())
+                    .ToDictionary(
+                        kvp => kvp.Key,
+                        kvp => kvp.Value.Errors.First().ErrorMessage
+                    );
+
+                return Json(new
+                {
+                    success = false,
+                    errors = errors
+                });
+            }
+
+
         }
 
         // GET: Actors/Delete/5

@@ -71,9 +71,23 @@ namespace ABM_ProyectoMultimedia2024.Controllers
             {
                 var clientedto = cliente.ToOriginal();
                 await _cliente.createCliente(clientedto);
-                return RedirectToAction("Index", "Mantenedores");
+                return Json(new { success = true });
             }
-            return PartialView(cliente);
+            else
+            {
+                var errors = ModelState
+                    .Where(x => x.Value.Errors.Any())
+                    .ToDictionary(
+                        kvp => kvp.Key,
+                        kvp => kvp.Value.Errors.First().ErrorMessage
+                    );
+
+                return Json(new
+                {
+                    success = false,
+                    errors = errors
+                });
+            }
         }
 
         // GET: Clientes/Edit/5
@@ -93,13 +107,30 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id,ClienteDTO cliente)
         {
-            
 
-           
+            if (ModelState.IsValid)
+            {
+
                 var clientedto = cliente.ToOriginal();
                 var result = await _cliente.updateCliente(clientedto);
-                return RedirectToAction("Index", "Mantenedores");
-                
+                return Json(new { success = true });
+            }
+            else
+            {
+                var errors = ModelState
+                    .Where(x => x.Value.Errors.Any())
+                    .ToDictionary(
+                        kvp => kvp.Key,
+                        kvp => kvp.Value.Errors.First().ErrorMessage
+                    );
+
+                return Json(new
+                {
+                    success = false,
+                    errors = errors
+                });
+            }
+
         }
 
         // GET: Clientes/Delete/5

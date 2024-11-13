@@ -7,74 +7,109 @@
 <h4 class="text-center">Ingrese un nuevo Cliente</h4>
 <hr />
 
-<form asp-action="Create" class="mx-auto" style="max-width: 700px;">
-    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div class="mx-auto" style="max-width: 800px;">
+    <form id="createForm" asp-action="Create">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-    <div class="row">
-        <div class="col-md-4 mt-4">
-            <div class="form-group">
-                <label asp-for="Nombre" class="control-label">Nombre</label>
-                <input asp-for="Nombre" class="form-control" required autocomplete="off" />
-                <span asp-validation-for="Nombre" class="text-danger"></span>
+        <div class="row">
+            <div class="col-md-4 mt-4">
+                <div class="form-group">
+                    <label asp-for="Nombre" class="control-label">Nombre</label>
+                    <input asp-for="Nombre" class="form-control"  />
+                    <span asp-validation-for="Nombre" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="col-md-4 mt-4">
+                <div class="form-group">
+                    <label asp-for="Apellido1" class="control-label">Primer Apellido</label>
+                    <input asp-for="Apellido1" class="form-control"  />
+                    <span asp-validation-for="Apellido1" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="col-md-4 mt-4">
+                <div class="form-group">
+                    <label asp-for="Apellido2" class="control-label">Segundo Apellido</label>
+                    <input asp-for="Apellido2" class="form-control"  />
+                    <span asp-validation-for="Apellido2" class="text-danger"></span>
+                </div>
             </div>
         </div>
 
-        <div class="col-md-4 mt-4">
-            <div class="form-group">
-                <label asp-for="Apellido1" class="control-label">Primer Apellido</label>
-                <input asp-for="Apellido1" class="form-control" required autocomplete="off" />
-                <span asp-validation-for="Apellido1" class="text-danger"></span>
+        <div class="row">
+            <div class="col-md-4 mt-4">
+                <div class="form-group">
+                    <label asp-for="Correo" class="control-label">Correo Electrónico</label>
+                    <input asp-for="Correo" class="form-control" />
+                    <span asp-validation-for="Correo" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="col-md-4 mt-4">
+                <div class="form-group">
+                    <label asp-for="Telefeno" class="control-label">Contacto</label>
+                    <input asp-for="Telefeno" class="form-control"  />
+                    <span asp-validation-for="Telefeno" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="col-md-4 mt-4">
+                <div class="form-group">
+                    <label asp-for="Password" class="control-label">Contraseña</label>
+                    <input asp-for="Password" class="form-control"  />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
             </div>
         </div>
 
-        <div class="col-md-4 mt-4">
-            <div class="form-group">
-                <label asp-for="Apellido2" class="control-label">Segundo Apellido</label>
-                <input asp-for="Apellido2" class="form-control" required autocomplete="off" />
-                <span asp-validation-for="Apellido2" class="text-danger"></span>
+        <div class="row mt-4 text-end">
+            <div class="col-12">
+                <a class="btn btn-primary me-2" asp-controller="Mantenedores" asp-action="Index">Volver</a>
+                <input type="submit" value="Crear" class="btn btn-success" />
             </div>
         </div>
-    </div>
-
-    <div class="row">
-        <div class="col-md-4 mt-4">
-            <div class="form-group">
-                <label asp-for="Correo" class="control-label">Correo Electrónico</label>
-                <input asp-for="Correo" class="form-control" required autocomplete="off" />
-                <span asp-validation-for="Correo" class="text-danger"></span>
-            </div>
-        </div>
-
-        <div class="col-md-4 mt-4">
-            <div class="form-group">
-                <label asp-for="Telefeno" class="control-label">Contacto</label>
-                <input asp-for="Telefeno" class="form-control" required autocomplete="off" />
-                <span asp-validation-for="Telefeno" class="text-danger"></span>
-            </div>
-        </div>
-
-        <div class="col-md-4 mt-4">
-            <div class="form-group">
-                <label asp-for="Password" class="control-label">Contraseña</label>
-                <input asp-for="Password" class="form-control" required autocomplete="off" />
-                <span asp-validation-for="Password" class="text-danger"></span>
-            </div>
-        </div>
-    </div>
-
-    <div class="row mt-4 text-end">
-        <div class="col-12">
-            <a class="btn btn-primary me-2" asp-controller="Mantenedores" asp-action="Index">Volver</a>
-            <input type="submit" value="Crear" class="btn btn-success" />
-        </div>
-    </div>
-    <div class="row" style="height: 10px;">
-    </div>
-</form>
+        <div class="row" style="height: 10px;"></div>
+    </form>
+</div>
 
 @section Scripts {
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
 }
+    <script>
+        $(document).ready(function () {
+            $("#createForm").on("submit", function (e) {
+                e.preventDefault();
+
+                $.ajax({
+                    url: '@Url.Action("Create", "Clientes")',
+                    type: 'POST',
+                    data: $(this).serialize(),
+                    success: function (response) {
+                        if (response.success) {
+                            window.location.href = '@Url.Action("Index", "Mantenedores")';
+                        } else {
+                            // Refresca la validación en el cliente con los errores del servidor
+                            $.each(response.errors, function (key, error) {
+                                let $input = $(`[name="${key}"]`);
+                                let $validationSpan = $input.siblings(".text-danger");
+                                $validationSpan.text(error);
+                            });
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        console.error("Error en la solicitud AJAX:", textStatus, errorThrown);
+                        alert("Ocurrió un error al procesar la solicitud.");
+                    }
+                });
+            });
+
+            // Elimina el texto de error al cambiar el contenido de los inputs
+            $("input, textarea").on("input", function () {
+                $(this).siblings(".text-danger").text("");
+            });
+        });
+    </script>
 
