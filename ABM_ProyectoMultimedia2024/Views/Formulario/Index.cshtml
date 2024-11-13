@@ -109,7 +109,7 @@
 
             // Cargar direcciones del cliente
             $.ajax({
-                url: '/Formulario/GetDireccionesByCliente',
+                url: '@Url.Action("GetDireccionesByCliente", "Formulario")',
                 type: 'GET',
                 data: { clienteId: clienteId },
                 success: function (direcciones) {
@@ -125,7 +125,7 @@
 
             // Cargar datos del cliente
             $.ajax({
-                url: '/Formulario/GetClienteDetails',
+                url: '@Url.Action("GetClienteDetails", "Formulario")',
                 type: 'GET',
                 data: { clienteId: clienteId },
                 success: function (cliente) {
@@ -146,7 +146,7 @@
             var direccionId = $(this).val();
 
             $.ajax({
-                url: '/Formulario/GetDireccionDetails',
+                url: '@Url.Action("GetDireccionDetails", "Formulario")',
                 type: 'GET',
                 data: { direccionId: direccionId },
                 success: function (direccion) {
@@ -168,7 +168,7 @@
         var peliculaId = $('#IdPelicula').val();
 
         $.ajax({
-            url: '/Formulario/GetPeliculaDetails',
+            url: '@Url.Action("GetPeliculaDetails", "Formulario")',
             type: 'GET',
             data: { peliculaId: peliculaId },
             success: function (pelicula) {
@@ -194,15 +194,15 @@
             var totalFila = valorUnitario * cantidad;
 
             var fila = `
-                    <tr>
-                        <td>${peliculaId}</td>
-                        <td>${peliculaNombre}</td>
-                        <td>${cantidad}</td>
-                        <td>$${valorUnitario}</td>
-                        <td>$${totalFila}</td>
-                        <td><button class="btn btn-danger btn-sm" onclick="eliminarFila(this)">Eliminar</button></td>
-                    </tr>
-                `;
+                        <tr>
+                            <td>${peliculaId}</td>
+                            <td>${peliculaNombre}</td>
+                            <td>${cantidad}</td>
+                            <td>$${valorUnitario}</td>
+                            <td>$${totalFila}</td>
+                            <td><button class="btn btn-danger btn-sm" onclick="eliminarFila(this)">Eliminar</button></td>
+                        </tr>
+                    `;
             detalleFactura.append(fila);
 
             calcularTotales();
@@ -233,3 +233,4 @@
         calcularTotales();
     }
 </script>
+
