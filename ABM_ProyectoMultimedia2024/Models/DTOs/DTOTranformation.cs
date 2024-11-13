@@ -10,10 +10,10 @@ namespace ABM_ProyectoMultimedia2024.Models.DTOs
 
                 IdPelicula = dto.IdPelicula,
                 Sinopsis = dto.Sinopsis,
-                Precio = dto.Precio,
+                Precio = dto.Precio ?? 0,
                 Titulo = dto.Titulo,
-                Duracion = dto.Duracion,
-                Agno = dto.Agno,
+                Duracion = dto.Duracion ?? 0,
+                Agno = dto.Agno ?? 0,
                 Imagen = dto.Imagen,
                 Link = dto.Link
             };
@@ -131,8 +131,8 @@ namespace ABM_ProyectoMultimedia2024.Models.DTOs
             return new()
             {
                 IdPedido= dto.IdPedido,
-                FechaPedido= dto.FechaPedido,
-                Total= dto.Total,
+                FechaPedido= dto.FechaPedido ?? DateTime.MinValue,
+                Total= dto.Total ?? 0,
                 Descripcion= dto.Descripcion,
                 IdCliente= dto.IdCliente
 

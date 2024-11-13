@@ -15,17 +15,17 @@ namespace ABM_ProyectoMultimedia2024.Models.DTOs
         [StringLength(500)]
         public string Titulo { get; set; }
         [Required(ErrorMessage = "El campo duracion es obligatorio")]
-        public int Duracion { get; set; }
+        public int? Duracion { get; set; }
 
         [Required(ErrorMessage = "El campo Sinopsis es obligatorio")]
         [StringLength(600)]
         public string Sinopsis { get; set; }
 
         [Required(ErrorMessage = "El campo precio es obligatorio" )]
-        public int Precio { get; set; }
+        public int? Precio { get; set; }
 
         [Required(ErrorMessage = "El campo Año es obligatorio")]
-        public int Agno { get; set; }
+        public int? Agno { get; set; }
 
         [Required(ErrorMessage = "El campo imagen es obligatorio")]
         [StringLength(500)]

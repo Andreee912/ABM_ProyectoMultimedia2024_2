@@ -12,10 +12,10 @@ namespace ABM_ProyectoMultimedia2024.Models.DTOs
 
         [Required(ErrorMessage = "El campo Fecha pedido es obligatorio")]
         [Column("Fecha_pedido", TypeName = "datetime")]
-        public DateTime FechaPedido { get; set; }
+        public DateTime? FechaPedido { get; set; }
 
         [Required(ErrorMessage ="El campo Total es obligatorio")]
-        public int Total { get; set; }
+        public int? Total { get; set; }
 
         [Required(ErrorMessage = "El campo Descripcion es obligatorio")]
         [StringLength(500)]
