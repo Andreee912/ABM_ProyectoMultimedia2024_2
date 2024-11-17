@@ -19,6 +19,10 @@ public partial class DetallePedido
     [Column("id_pedido")]
     public int IdPedido { get; set; }
 
+    public int? PrecioUnitario { get; set; }
+
+    public int? Cantidad { get; set; }
+
     [ForeignKey("IdPedido")]
     [InverseProperty("DetallePedido")]
     public virtual Pedido IdPedidoNavigation { get; set; }

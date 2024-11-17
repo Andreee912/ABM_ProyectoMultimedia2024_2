@@ -19,13 +19,18 @@ namespace ABM_ProyectoMultimedia2024.Controllers
         private readonly ICliente _cliente;
         private readonly IDireccion _direccion;
         private readonly IPelicula _pelicula;
+        private readonly IPedido _pedido;
+        private readonly IDetallePedidos _detallepedido;
 
-        public FormularioController(ICliente cliente, IDireccion direccion, IPelicula pelicula)
+        public FormularioController(ICliente cliente, IDireccion direccion, IPelicula pelicula, IPedido pedido, IDetallePedidos detallepedido)
         {
             _cliente = cliente;
             _direccion = direccion;
             _pelicula = pelicula;
+            _pedido = pedido;
+            _detallepedido = detallepedido;
         }
+
 
 
 
@@ -101,5 +106,9 @@ namespace ABM_ProyectoMultimedia2024.Controllers
             }
             return Json(null);
         }
+
+       
+
     }
+
 }

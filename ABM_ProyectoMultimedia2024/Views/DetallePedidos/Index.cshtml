@@ -20,6 +20,8 @@
             <th>
                 Nombre de Pelicula
             </th>
+            <th>Precio Unitario</th>
+            <th>Cantidad</th>
             <th></th>
         </tr>
     </thead>
@@ -32,6 +34,12 @@
             <td>
                 @Html.DisplayFor(modelItem => item.IdPeliculaNavigation.Titulo)
             </td>
+            <td>
+                    @Html.DisplayFor(modelItem => item.PrecioUnitario)
+            </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Cantidad)
+                </td>
             <td>
                     <div class="text-end">
                     <a asp-action="Edit" asp-route-id="@item.IdDetallePedido" class="btn btn-primary btn-sm">Editar</a> 

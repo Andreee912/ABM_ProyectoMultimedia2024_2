@@ -10,19 +10,19 @@ namespace ABM_ProyectoMultimedia2024.Models.DTOs
         [Column("id_Direccion")]
         public int IdDireccion { get; set; }
 
-        [Required(ErrorMessage = "El campo Nombre es obligatorio")]
+        [Required(ErrorMessage = "El campo Ciudad es obligatorio")]
         [StringLength(50)]
         public string Ciudad { get; set; }
 
-        [Required(ErrorMessage = "El campo Nombre es obligatorio")]
+        [Required(ErrorMessage = "El campo Region es obligatorio")]
         [StringLength(50)]
         public string Region { get; set; }
 
-        [Required(ErrorMessage = "El campo Nombre es obligatorio")]
+        [Required(ErrorMessage = "El campo Pais es obligatorio")]
         [StringLength(50)]
         public string Pais { get; set; }
 
-        [Required(ErrorMessage = "El campo Nombre es obligatorio")]
+        [Required(ErrorMessage = "El campo Codigo Postal es obligatorio")]
         [StringLength(30)]
         public string CodigoPostal { get; set; }
 
