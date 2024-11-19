@@ -8,7 +8,7 @@ namespace ABM_ProyectoMultimedia2024.Services.Interfaces
         Task<Pedido> GetPedidoDetallsAsync(int id);
 
         Task<bool> createPedido(Pedido p);
-
+        Task<bool> createDetallesPedido(List<DetallePedido> detalles);
         Task<Pedido> updatePedido(Pedido Pedido);
 
         Task<bool> DeletePedidoAsync(int id);

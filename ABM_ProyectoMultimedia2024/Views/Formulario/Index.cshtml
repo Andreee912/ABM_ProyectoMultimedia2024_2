@@ -1,236 +1,342 @@
-﻿@model ABM_ProyectoMultimedia2024.Models.FormularioView
+﻿@model ABM_ProyectoMultimedia2024.Models.DTOs.FormularioDTO
 
-@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@{
-}
+<body class="bg-light">
 
+    <!-- Contenedor principal -->
+    <div class="container py-4">
 
-        
-<body>
-
-    <!-- Lista desplegable de clientes -->
-    <div class="mb-3">
-        <div class="form-group">
-            <label asp-for="IdCliente" class="control-label">Cliente</label>
-            <select asp-for="IdCliente" class="form-control form-select" asp-items="ViewBag.IdCliente" id="IdCliente">
-                <option value="">Seleccione un cliente</option>
-            </select>
+        <!-- Encabezado -->
+        <div class="mb-4 text-center">
+            <h1 class="h3">Gestión de Pedidos</h1>
+            <p class="text-muted">Rellene los detalles para completar su pedido</p>
         </div>
+
+        <!-- Selección de Cliente -->
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">Información del Cliente</div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label asp-for="IdCliente" class="form-label">Cliente</label>
+                    <select asp-for="IdCliente" class="form-control form-select" asp-items="ViewBag.IdCliente" id="IdCliente">
+                        <option value="">Seleccione un cliente</option>
+                    </select>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label for="Nombre" class="form-label">Nombre Completo</label>
+                        <input type="text" id="Nombre" class="form-control" placeholder="Nombre Completo" readonly>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="Correo" class="form-label">Correo</label>
+                        <input type="text" id="Correo" class="form-control" placeholder="Correo" readonly>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="Telefono" class="form-label">Teléfono</label>
+                        <input type="text" id="Telefono" class="form-control" placeholder="Teléfono" readonly>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dirección -->
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">Dirección del Cliente</div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label asp-for="IdDireccion" class="form-label">Dirección</label>
+                    <select asp-for="IdDireccion" class="form-control form-select" id="IdDireccion" disabled></select>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label for="direccionCliente" class="form-label">País</label>
+                        <input type="text" id="direccionCliente" class="form-control" placeholder="País" readonly>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="ciudadCliente" class="form-label">Ciudad</label>
+                        <input type="text" id="ciudadCliente" class="form-control" placeholder="Ciudad" readonly>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="codigoPostalCliente" class="form-label">Código Postal</label>
+                        <input type="text" id="codigoPostalCliente" class="form-control" placeholder="Código Postal" readonly>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Selección de Películas -->
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">Seleccionar Películas</div>
+            <div class="card-body">
+                <label for="Peliculas" class="form-label">Películas:</label>
+                <div class="input-group">
+                    <select asp-for="IdPelicula" class="form-control form-select" asp-items="ViewBag.Peliculas" id="IdPelicula" onchange="cargarPrecioPelicula()"></select>
+                    <input type="text" id="valorUnitario" class="form-control" placeholder="Precio" readonly>
+                    <input type="number" id="cantidadProducto" class="form-control" placeholder="Cantidad">
+                    <button class="btn btn-success" onclick="agregarPelicula()">Agregar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabla de detalles de la factura -->
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">Detalles de la Factura</div>
+            <div class="card-body table-responsive">
+                <table class="table table-bordered table-striped" id="tablaProductos">
+                    <thead class="table-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Cantidad</th>
+                            <th>Valor Unitario</th>
+                            <th>Total</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="detalleFactura">
+                        <!-- Filas de productos agregados aquí -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Totales -->
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">Totales</div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label for="valorSubtotal" class="form-label">Subtotal</label>
+                        <input type="text" id="valorSubtotal" class="form-control" readonly>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="valorIVA" class="form-label">IVA</label>
+                        <input type="text" id="valorIVA" class="form-control" readonly>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="valorTotal" class="form-label">Total</label>
+                        <input type="text" id="valorTotal" class="form-control" readonly>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Botón de acción -->
+        <div class="text-center">
+            <button type="button" class="btn btn-primary btn-lg" onclick="crearPedido()">Guardar Pedido</button>
+        </div>
+
     </div>
-    <div class="row mt-2">
-        <div class="col-md-4">
-            Nombre Completo:
-            <input type="text" id="Nombre" class="form-control" placeholder="Nombre Completo" readonly>
-        </div>
-        <div class="col-md-4">
-            Correo:
-            <input type="text" id="Correo" class="form-control" placeholder="Correo" readonly>
-        </div>
-        <div class="col-md-4">
-            Numero:
-            <input type="text" id="Telefono" class="form-control" placeholder="Numero" readonly>
-        </div>
-    </div>
 
-    <div class="form-group mt-3">
-        <label asp-for="IdDireccion" class="control-label">Direccion</label>
-        <select asp-for="IdDireccion" class="form-control form-select" id="IdDireccion"></select>
-    </div>
-
-    <div class="row mt-2">
-        <div class="col-md-4">
-            Pais
-            <input type="text" id="direccionCliente" class="form-control" placeholder="Pais" readonly>
-        </div>
-        <div class="col-md-4">
-            Ciudad
-            <input type="text" id="ciudadCliente" class="form-control" placeholder="Ciudad" readonly>
-        </div>
-        <div class="col-md-4">
-            Codigo Postal
-            <input type="text" id="codigoPostalCliente" class="form-control" placeholder="Código Postal" readonly>
-        </div>
-    </div>
-
-    <!-- Lista de Peliculas -->
-    <div class="mb-3 mt-3">
-        <label for="Peliculas" class="form-label">Peliculas:</label>
-        <div class="input-group">
-            <select asp-for="IdPelicula" class="form-control form-select" asp-items="ViewBag.Peliculas" id="IdPelicula" onchange="cargarPrecioPelicula()"></select>
-            <input type="text" id="valorUnitario" class="form-control" placeholder="Precio" readonly>
-            <input type="number" id="cantidadProducto" class="form-control" placeholder="Cantidad">
-            <button class="btn btn-primary" onclick="agregarPelicula()">Agregar</button>
-        </div>
-    </div>
-
-    <!-- Tabla de detalles de la factura -->
-    <div class="table-responsive mb-4">
-        <table class="table table-bordered">
-            <thead class="table-light">
-                <tr>
-                    <th>ID</th>
-                    <th>Nombre</th>
-                    <th>Cantidad</th>
-                    <th>Valor Unitario</th>
-                    <th>Total</th>
-                    <th>Acciones</th>
-                </tr>
-            </thead>
-            <tbody id="detalleFactura">
-                <!-- Filas de productos agregados aquí -->
-            </tbody>
-        </table>
-    </div>
-
-    <!-- Totales -->
-    <div class="row">
-        <div class="col-md-4">
-            <label for="valorSubtotal" class="form-label">Subtotal:</label>
-            <input type="text" id="valorSubtotal" class="form-control" readonly>
-        </div>
-        <div class="col-md-4">
-            <label for="valorIVA" class="form-label">IVA:</label>
-            <input type="text" id="valorIVA" class="form-control" readonly>
-        </div>
-        <div class="col-md-4">
-            <label for="valorTotal" class="form-label">Total:</label>
-            <input type="text" id="valorTotal" class="form-control" readonly>
-        </div>
-    </div>
-    <button type="button" id="guardarPedido" class="btn btn-primary">Guardar Pedido</button>
 </body>
 
+
 <script>
-    $(document).ready(function () {
-        $('#IdCliente').change(function () {
-            var clienteId = $(this).val();
+    // Esperar a que el DOM esté completamente cargado
+    $(function () {
+        // Evento: Cambiar cliente
+        $('#IdCliente').on('change', function () {
+            const clienteId = $(this).val(); // Obtener el ID del cliente seleccionado
+            const direccionSelect = $('#IdDireccion');
 
-            // Cargar direcciones del cliente
-            $.ajax({
-                url: '@Url.Action("GetDireccionesByCliente", "Formulario")',
-                type: 'GET',
-                data: { clienteId: clienteId },
-                success: function (direcciones) {
-                    var direccionSelect = $('#IdDireccion');
-                    direccionSelect.empty();
-                    direccionSelect.append(new Option("Seleccione una dirección", ""));
+            if (!clienteId) {
+                // Si no hay cliente seleccionado, desactivar el campo de dirección y limpiar datos
+                resetClienteInfo(direccionSelect);
+            } else {
+                // Activar el campo de dirección y cargar datos relacionados al cliente
+                direccionSelect.prop('disabled', false);
 
-                    $.each(direcciones, function (index, direccion) {
-                        direccionSelect.append(new Option(direccion.text, direccion.value));
-                    });
-                }
-            });
+                // Cargar direcciones del cliente
+                cargarOpciones(
+                    '@Url.Action("GetDireccionesByCliente", "Formulario")',
+                    { clienteId },
+                    direccionSelect,
+                    "Seleccione una dirección"
+                );
 
-            // Cargar datos del cliente
-            $.ajax({
-                url: '@Url.Action("GetClienteDetails", "Formulario")',
-                type: 'GET',
-                data: { clienteId: clienteId },
-                success: function (cliente) {
-                    if (cliente) {
-                        $('#Nombre').val(cliente.nombre);
-                        $('#Correo').val(cliente.correo);
-                        $('#Telefono').val(cliente.telefono);
-                    } else {
-                        $('#Nombre').val('');
-                        $('#Correo').val('');
-                        $('#Telefono').val('');
+                // Cargar detalles del cliente
+                cargarDatos(
+                    '@Url.Action("GetClienteDetails", "Formulario")',
+                    { clienteId },
+                    function (cliente) {
+                        $('#Nombre').val(cliente?.nombre || '');
+                        $('#Correo').val(cliente?.correo || '');
+                        $('#Telefono').val(cliente?.telefono || '');
                     }
-                }
-            });
-        });
-
-        $('#IdDireccion').change(function () {
-            var direccionId = $(this).val();
-
-            $.ajax({
-                url: '@Url.Action("GetDireccionDetails", "Formulario")',
-                type: 'GET',
-                data: { direccionId: direccionId },
-                success: function (direccion) {
-                    if (direccion) {
-                        $('#direccionCliente').val(direccion.pais);
-                        $('#ciudadCliente').val(direccion.ciudad);
-                        $('#codigoPostalCliente').val(direccion.codigoPostal);
-                    } else {
-                        $('#direccionCliente').val('');
-                        $('#ciudadCliente').val('');
-                        $('#codigoPostalCliente').val('');
-                    }
-                }
-            });
-        });
-    });
-
-    function cargarPrecioPelicula() {
-        var peliculaId = $('#IdPelicula').val();
-
-        $.ajax({
-            url: '@Url.Action("GetPeliculaDetails", "Formulario")',
-            type: 'GET',
-            data: { peliculaId: peliculaId },
-            success: function (pelicula) {
-                if (pelicula) {
-                    $('#valorUnitario').val(`$${pelicula.valorUnitario}`);
-                } else {
-                    $('#valorUnitario').val('');
-                }
+                );
             }
         });
+
+        // Evento: Cambiar dirección
+        $('#IdDireccion').on('change', function () {
+            const direccionId = $(this).val();
+
+            cargarDatos(
+                '@Url.Action("GetDireccionDetails", "Formulario")',
+                { direccionId },
+                function (direccion) {
+                    $('#direccionCliente').val(direccion?.pais || '');
+                    $('#ciudadCliente').val(direccion?.ciudad || '');
+                    $('#codigoPostalCliente').val(direccion?.codigoPostal || '');
+                }
+            );
+        });
+
+        // Desactivar el campo de dirección inicialmente
+        $('#IdDireccion').prop('disabled', true);
+    });
+
+    // Resetea información de cliente y dirección
+    function resetClienteInfo(direccionSelect) {
+        direccionSelect.prop('disabled', true).empty().append(new Option("Seleccione una dirección", ""));
+        $('#Nombre, #Correo, #Telefono').val('');
     }
 
-    const tasaIVA = 0.19;
+    // Función genérica para cargar datos mediante AJAX
+    function cargarDatos(url, data, callback) {
+        $.get(url, data)
+            .done(callback)
+            .fail(() => alert("Error al cargar datos."));
+    }
 
+    // Función genérica para cargar opciones en un select
+    function cargarOpciones(url, data, select, placeholder) {
+        $.get(url, data)
+            .done(function (opciones) {
+                select.empty().append(new Option(placeholder, ""));
+                opciones.forEach(opcion => select.append(new Option(opcion.text, opcion.value)));
+            })
+            .fail(() => alert("Error al cargar opciones."));
+    }
+
+    // Evento: Cargar precio de la película seleccionada
+    function cargarPrecioPelicula() {
+        const peliculaId = $('#IdPelicula').val();
+
+        cargarDatos(
+            '@Url.Action("GetPeliculaDetails", "Formulario")',
+            { peliculaId },
+            function (pelicula) {
+                $('#valorUnitario').val(pelicula ? `$${pelicula.valorUnitario}` : '');
+            }
+        );
+    }
+
+    // Variables globales
+    const TASA_IVA = 0.19;
+
+    // Evento: Agregar película al detalle de la factura
     function agregarPelicula() {
-        var peliculaId = $('#IdPelicula').val();
-        var peliculaNombre = $('#IdPelicula option:selected').text();
-        var cantidad = parseInt($('#cantidadProducto').val());
-        var valorUnitario = parseInt($('#valorUnitario').val().replace('$', ''));
-        var detalleFactura = $('#detalleFactura');
+        const peliculaId = $('#IdPelicula').val();
+        const peliculaNombre = $('#IdPelicula option:selected').text();
+        const cantidad = parseInt($('#cantidadProducto').val());
+        const valorUnitario = parseInt($('#valorUnitario').val().replace('$', ''));
+        const detalleFactura = $('#detalleFactura');
 
         if (cantidad > 0 && !isNaN(valorUnitario)) {
-            var totalFila = valorUnitario * cantidad;
-
-            var fila = `
-                        <tr>
-                            <td>${peliculaId}</td>
-                            <td>${peliculaNombre}</td>
-                            <td>${cantidad}</td>
-                            <td>$${valorUnitario}</td>
-                            <td>$${totalFila}</td>
-                            <td><button class="btn btn-danger btn-sm" onclick="eliminarFila(this)">Eliminar</button></td>
-                        </tr>
-                    `;
-            detalleFactura.append(fila);
-
+            const totalFila = valorUnitario * cantidad;
+            detalleFactura.append(generarFilaFactura(peliculaId, peliculaNombre, cantidad, valorUnitario, totalFila));
             calcularTotales();
             $('#cantidadProducto').val('');
         } else {
-            alert("Por favor, ingrese una cantidad válida y asegúrese de que el valor unitario esté disponible.");
+            alert("Ingrese una cantidad válida y asegúrese de que el valor unitario esté disponible.");
         }
     }
 
+    // Generar una fila para la tabla de factura
+    function generarFilaFactura(id, nombre, cantidad, valorUnitario, total) {
+        return `
+            <tr>
+                <td>${id}</td>
+                <td>${nombre}</td>
+                <td>${cantidad}</td>
+                <td>$${valorUnitario}</td>
+                <td>$${total}</td>
+                <td><button class="btn btn-danger btn-sm" onclick="eliminarFila(this)">Eliminar</button></td>
+            </tr>`;
+    }
+
+    // Calcular totales de la factura
     function calcularTotales() {
-        var subtotal = 0;
+        let subtotal = 0;
 
         $('#detalleFactura tr').each(function () {
-            var totalFila = parseInt($(this).find('td').eq(4).text().replace('$', ''));
+            const totalFila = parseInt($(this).find('td').eq(4).text().replace('$', ''));
             subtotal += totalFila;
         });
 
-        var iva = Math.round(subtotal * tasaIVA);
-        var total = subtotal + iva;
+        const iva = Math.round(subtotal * TASA_IVA);
+        const total = subtotal + iva;
 
         $('#valorSubtotal').val(`$${subtotal}`);
         $('#valorIVA').val(`$${iva}`);
         $('#valorTotal').val(`$${total}`);
     }
 
+    // Eliminar una fila de la tabla de factura
     function eliminarFila(boton) {
         $(boton).closest('tr').remove();
         calcularTotales();
     }
-</script>
 
+    // Crear pedido y enviarlo al servidor
+    function crearPedido() {
+        const detallesPedido = obtenerDetallesPedido();
+        const formulario = {
+            IdCliente: parseInt($('#IdCliente').val()),
+            IdDireccion: parseInt($('#IdDireccion').val()),
+            Total: parseFloat($('#valorTotal').val().replace('$', '')),
+            Descripcion: "Se compraron películas",
+            DetallesPedido: detallesPedido
+        };
+
+        if (!formulario.IdCliente || !formulario.IdDireccion || detallesPedido.length === 0) {
+            alert("Complete todos los campos y añada al menos una película.");
+            return;
+        }
+
+        enviarFormulario(formulario);
+    }
+
+    // Obtener detalles de los productos en la tabla
+    function obtenerDetallesPedido() {
+        const detalles = [];
+        $('#detalleFactura tr').each(function () {
+            const columnas = $(this).find('td');
+            detalles.push({
+                IdPelicula: parseInt(columnas.eq(0).text()),
+                PrecioUnitario: parseFloat(columnas.eq(3).text().replace('$', '')),
+                Cantidad: parseInt(columnas.eq(2).text()),
+                Total: parseFloat(columnas.eq(4).text().replace('$', ''))
+            });
+        });
+        return detalles;
+    }
+
+    // Enviar el formulario al servidor
+    function enviarFormulario(formulario) {
+        $('#guardarPedido').prop('disabled', true);
+
+        fetch('/Formulario/CreateOrder', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(formulario)
+        })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    alert(`Pedido creado: ID ${data.pedidoId}`);
+                    location.reload();
+                } else {
+                    alert(`Error: ${data.message}`);
+                    $('#guardarPedido').prop('disabled', false);
+                }
+            })
+            .catch(err => {
+                console.error('Error:', err);
+                alert("Ocurrió un error al crear el pedido.");
+                $('#guardarPedido').prop('disabled', false);
+            });
+    }
+
+
+</script>

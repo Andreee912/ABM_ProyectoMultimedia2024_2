@@ -14,9 +14,16 @@ namespace ABM_ProyectoMultimedia2024.Services.Repository
             _context = context;
         }
 
-        public async Task<bool> createPedido(Pedido p)
+        public async Task<bool> createPedido(Pedido pedido)
         {
-            _context.Add(p);
+            _context.Pedido.Add(pedido);
+            await _context.SaveChangesAsync();
+            return true;
+        }
+
+        public async Task<bool> createDetallesPedido(List<DetallePedido> detalles)
+        {
+            _context.DetallePedido.AddRange(detalles);
             await _context.SaveChangesAsync();
             return true;
         }
